@@ -73,6 +73,7 @@
 .nfl [hidden]{display:none !important}
 .nfl .btn-ghost{align-self:end;min-height:44px;padding:0 20px;border-radius:9999px;background:transparent;color:var(--fg);border:1px solid var(--fg);font:600 15px var(--sans);cursor:pointer}
 .nfl .btn-ghost:hover{background:var(--fg);color:#fff}
+.nfl .btn-ghost:disabled{opacity:.35;cursor:default;background:transparent;color:var(--fg)}
 .nfl .qbp-chart.qbp-big{min-height:360px}
 .nfl .tabs{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;border-bottom:1px solid var(--border)}
 .nfl .tabs::-webkit-scrollbar{display:none}

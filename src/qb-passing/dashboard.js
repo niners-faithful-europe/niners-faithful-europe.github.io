@@ -38,7 +38,7 @@
   };
   const good = (k, d) => (M[k].low ? d < 0 : d > 0);
   const enc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
-  const S = window.NFL = { metric: 'RTG', a: '2004', b: '2025', player: 'P.Manning', ts: '2026', sortKey: 'Rank', asc: true, rel: 'abs', diag: 'on' };
+  const S = window.NFL = { metric: 'RTG', a: '2004', b: '2025', player: 'P.Manning', ts: '2026', sortKey: 'Rank', asc: true, rel: 'abs', diag: 'on', zoom: null };
 
   dash.calc('season_avg', {
     inputs: ['passing'],
@@ -682,6 +682,7 @@
     sel.value = S.diag;
     sel.addEventListener('change', () => { S.diag = sel.value; dash.draw('scatter'); });
   });
+  document.querySelectorAll('[data-nfl="zoom-reset"]').forEach((b) => b.addEventListener('click', () => { S.zoom = null; dash.draw('scatter'); }));
   document.querySelectorAll('[data-nfl="swap"]').forEach((b) => b.addEventListener('click', () => {
     const p = dash.params();
     dash.setParams({ sx: p.sy, sy: p.sx });
@@ -715,9 +716,13 @@
     const p = dash.params();
     const sx = p.sx || 'EPA_per_Play', sy = p.sy || 'CPOE';
     const relative = p.s_val === 'rel';
+    // a zoom belongs to one choice of axes and points; any other choice shows everything again
+    const zkey = [sx, sy, p.s_val, p.s_lvl, p.s_from, p.s_to, p.s_min].join('|');
+    if (S.zoom && S.zoom.key !== zkey) S.zoom = null;
     const pts = dash.data('streu').data;
     const st = dash.data('streu_stats').data[0] || {};
     el.replaceChildren();
+    document.querySelectorAll('[data-nfl="zoom-reset"]').forEach((b) => { b.disabled = !S.zoom; });
     if (!pts.length) { el.append(mk('p', 'qbp-empty', TT('Für diese Auswahl gibt es keine Punkte. CPOE, aDOT und QBR gibt es erst ab 2006.', 'No points for this selection. CPOE, aDOT and QBR start in 2006.'))); return; }
     const fx = (v) => (relative ? fmtD(sx, v) : fmt(sx, v)), fy = (v) => (relative ? fmtD(sy, v) : fmt(sy, v));
     const W = Math.max(260, el.clientWidth);
@@ -725,78 +730,110 @@
     const mt = 12, mr = 16, mb = 52;
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
       .attr('aria-label', TT(`Streudiagramm: ${M[sx].l} auf der X-Achse gegen ${M[sy].l} auf der Y-Achse, ${pts.length} Punkte`, `Scatter plot: ${M[sx].l} on the x-axis against ${M[sy].l} on the y-axis, ${pts.length} points`));
-    const xd = d3.extent(pts, (q) => q.x), yd = d3.extent(pts, (q) => q.y);
-    if (relative) { xd.push(0); yd.push(0); }
-    const y = d3.scaleLinear().domain(d3.extent(yd)).nice().range([H - mb, mt]);
+    let xd, yd;
+    if (S.zoom) { xd = S.zoom.x; yd = S.zoom.y; } else {
+      xd = d3.extent(pts, (q) => q.x); yd = d3.extent(pts, (q) => q.y);
+      if (relative) { xd = d3.extent(xd.concat(0)); yd = d3.extent(yd.concat(0)); }
+    }
+    const y = d3.scaleLinear().domain(yd).range([H - mb, mt]);
+    if (!S.zoom) y.nice();
     const yAx = svg.append('g').attr('class', 'ax').call(d3.axisLeft(y).ticks(6).tickFormat(fy).tickSize(0));
     const ml = Math.ceil(yAx.node().getBBox().width) + 34;
-    const x = d3.scaleLinear().domain(d3.extent(xd)).nice().range([ml, W - mr]);
+    const x = d3.scaleLinear().domain(xd).range([ml, W - mr]);
+    if (!S.zoom) x.nice();
     yAx.attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(fy).tickSize(-(W - ml - mr)).tickPadding(8));
     svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - mb})`)
       .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - ml) / 80))).tickFormat(fx).tickSize(-(H - mb - mt)).tickPadding(8));
     const axl = svg.append('g').attr('class', 'ax');
     axl.append('text').attr('x', (ml + W - mr) / 2).attr('y', H - 8).attr('text-anchor', 'middle').style('font-weight', '700')
-      .text(M[sx].l + (relative ? TT(' (± Saisonmedian)', ' (± season median)') : ''));
+      .text(M[sx].l + (relative ? TT(' (± Saisonmedian)', ' (± season median)') : '') + (S.zoom ? TT(' · gezoomt', ' · zoomed') : ''));
     axl.append('text').attr('transform', `translate(12,${(mt + H - mb) / 2}) rotate(-90)`).attr('text-anchor', 'middle').style('font-weight', '700')
       .text(M[sy].l + (relative ? TT(' (± Saisonmedian)', ' (± season median)') : ''));
+    // everything inside the plot is clipped to it, so a zoom cuts lines and dots at the edge
+    const clipId = 'sc-clip-' + Math.random().toString(36).slice(2, 8);
+    svg.append('clipPath').attr('id', clipId).append('rect').attr('x', ml).attr('y', mt).attr('width', W - mr - ml).attr('height', H - mb - mt);
+    const plot = svg.append('g').attr('clip-path', `url(#${clipId})`);
+    const [x0, x1] = x.domain(), [y0, y1] = y.domain();
     // reference lines: median 0 when relative, else mean of all points
     const rx = relative ? 0 : st.mean_x, ry = relative ? 0 : st.mean_y;
-    if (rx != null) svg.append('line').attr('x1', x(rx)).attr('x2', x(rx)).attr('y1', mt).attr('y2', H - mb).style('stroke', C.grey).attr('stroke-dasharray', '3 4');
-    if (ry != null) svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(ry)).attr('y2', y(ry)).style('stroke', C.grey).attr('stroke-dasharray', '3 4');
+    if (rx != null) plot.append('line').attr('x1', x(rx)).attr('x2', x(rx)).attr('y1', mt).attr('y2', H - mb).style('stroke', C.grey).attr('stroke-dasharray', '3 4');
+    if (ry != null) plot.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(ry)).attr('y2', y(ry)).style('stroke', C.grey).attr('stroke-dasharray', '3 4');
     // diagonals: equal combined level, in standard deviations from the mean of all dots (lower is better for INT and sacks)
     if (S.diag !== 'off' && st.sd_x && st.sd_y) {
       const dx = M[sx].low ? -1 : 1, dy = M[sy].low ? -1 : 1;
-      const [x0, x1] = x.domain(), [y0, y1] = y.domain();
-      const clipId = 'sc-clip-' + Math.random().toString(36).slice(2, 8);
-      svg.append('clipPath').attr('id', clipId).append('rect').attr('x', ml).attr('y', mt).attr('width', W - mr - ml).attr('height', H - mb - mt);
-      const g = svg.append('g').attr('clip-path', `url(#${clipId})`);
+      const level = (xv, yv) => (dx * (xv - st.mean_x)) / st.sd_x + (dy * (yv - st.mean_y)) / st.sd_y;
+      const corners = [level(x0, y0), level(x0, y1), level(x1, y0), level(x1, y1)];
+      const span = d3.max(corners) - d3.min(corners);
+      const step = span > 16 ? 2 : span > 6 ? 1 : span > 3 ? 0.5 : 0.25;
+      const kLo = Math.ceil(d3.min(corners) / step) * step, kHi = Math.floor(d3.max(corners) / step) * step;
       const yAt = (k, xv) => st.mean_y + ((k - (dx * (xv - st.mean_x)) / st.sd_x) * st.sd_y) / dy;
       const xAt = (k, yv) => st.mean_x + ((k - (dy * (yv - st.mean_y)) / st.sd_y) * st.sd_x) / dx;
-      for (let k = -4; k <= 4; k++) {
-        g.append('line').attr('x1', x(x0)).attr('y1', y(yAt(k, x0))).attr('x2', x(x1)).attr('y2', y(yAt(k, x1)))
+      const yLo = Math.min(y0, y1), yHi = Math.max(y0, y1), xLo = Math.min(x0, x1), xHi = Math.max(x0, x1);
+      const lab = (k) => (k > 0 ? '+' : k < 0 ? '−' : '±') + loc.format(step < 1 ? '.2~f' : 'd')(Math.abs(k)) + ' σ';
+      for (let i = 0; kLo + i * step <= kHi + 1e-9; i++) {
+        const k = Math.round((kLo + i * step) * 100) / 100;
+        plot.append('line').attr('x1', x(x0)).attr('y1', y(yAt(k, x0))).attr('x2', x(x1)).attr('y2', y(yAt(k, x1)))
           .style('stroke', k === 0 ? C.grey : C.muted).attr('stroke-width', k === 0 ? 1.4 : 1).attr('stroke-dasharray', k === 0 ? null : '2 4');
         // label at the end of the line on the "better" side of the x axis, kept inside the plot
-        if (k !== 0) {
-          const yLo = Math.min(y0, y1), yHi = Math.max(y0, y1);
-          let lx = dx > 0 ? x1 : x0, ly = yAt(k, lx);
-          if (ly < yLo || ly > yHi) { ly = ly > yHi ? yHi : yLo; lx = xAt(k, ly); }
-          if (lx >= Math.min(x0, x1) && lx <= Math.max(x0, x1)) {
-            const atTop = Math.abs(y(ly) - y(yHi)) < 2;
-            g.append('text').attr('x', x(lx) + (dx > 0 ? -4 : 4)).attr('y', y(ly) + (atTop ? 12 : -5)).attr('text-anchor', dx > 0 ? 'end' : 'start')
-              .style('font-size', '10px').style('fill', C.grey).style('font-family', 'var(--sans)').text((k > 0 ? '+' : '−') + Math.abs(k) + ' σ');
-          }
+        let lx = dx > 0 ? xHi : xLo, ly = yAt(k, lx);
+        if (ly < yLo || ly > yHi) { ly = ly > yHi ? yHi : yLo; lx = xAt(k, ly); }
+        if (lx >= xLo && lx <= xHi) {
+          const atTop = Math.abs(y(ly) - y(yHi)) < 2;
+          plot.append('text').attr('x', x(lx) + (dx > 0 ? -4 : 4)).attr('y', y(ly) + (atTop ? 12 : -5)).attr('text-anchor', dx > 0 ? 'end' : 'start')
+            .style('font-size', '10px').style('fill', C.grey).style('font-family', 'var(--sans)').text(lab(k));
         }
       }
     }
     const hl = S.hl || '';
+    const inView = (q) => q.x >= Math.min(x0, x1) && q.x <= Math.max(x0, x1) && q.y >= Math.min(y0, y1) && q.y <= Math.max(y0, y1);
     const base = pts.filter((q) => q.Player !== hl), mine = pts.filter((q) => q.Player === hl);
-    svg.append('g').selectAll('circle').data(base).join('circle').attr('cx', (q) => x(q.x)).attr('cy', (q) => y(q.y)).attr('r', 4)
-      .style('fill', C.gold).style('opacity', 0.55);
+    const zr = S.zoom ? 5 : 4;
+    plot.append('g').selectAll('circle').data(base).join('circle').attr('cx', (q) => x(q.x)).attr('cy', (q) => y(q.y)).attr('r', zr)
+      .style('fill', C.gold).style('opacity', S.zoom ? 0.7 : 0.55);
     if (st.slope != null) {
-      const [a, b] = x.domain();
-      const clampY = (v) => Math.max(y.domain()[0], Math.min(y.domain()[1], v));
-      svg.append('line').attr('x1', x(a)).attr('y1', y(clampY(st.intercept + st.slope * a))).attr('x2', x(b)).attr('y2', y(clampY(st.intercept + st.slope * b)))
+      plot.append('line').attr('x1', x(x0)).attr('y1', y(st.intercept + st.slope * x0)).attr('x2', x(x1)).attr('y2', y(st.intercept + st.slope * x1))
         .style('stroke', C.ink).attr('stroke-width', 1.8).attr('stroke-dasharray', '6 4');
     }
-    svg.append('g').selectAll('circle').data(mine).join('circle').attr('cx', (q) => x(q.x)).attr('cy', (q) => y(q.y)).attr('r', 6)
+    plot.append('g').selectAll('circle').data(mine).join('circle').attr('cx', (q) => x(q.x)).attr('cy', (q) => y(q.y)).attr('r', 6)
       .style('fill', C.red).style('stroke', '#fff').attr('stroke-width', 1.5);
-    svg.append('g').selectAll('text').data(mine).join('text').attr('x', (q) => x(q.x) + 9).attr('y', (q) => y(q.y) + 4)
+    plot.append('g').selectAll('text').data(mine).join('text').attr('x', (q) => x(q.x) + 9).attr('y', (q) => y(q.y) + 4)
       .style('font-size', '11px').style('font-weight', '700').style('fill', C.red).style('font-family', 'var(--sans)')
       .text((q) => q.Zeitraum);
+    // when zoomed in, name the dots so the close-up is readable
+    if (S.zoom) {
+      const shown = base.filter(inView);
+      if (shown.length <= 40) {
+        plot.append('g').selectAll('text').data(shown).join('text').attr('x', (q) => x(q.x) + 7).attr('y', (q) => y(q.y) + 3)
+          .style('font-size', '10px').style('fill', C.ink).style('font-family', 'var(--sans)')
+          .text((q) => `${q.Player} ${q.Zeitraum}`);
+      }
+    }
     const tip = mk('div', 'tip'); el.append(tip);
-    svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - ml).attr('height', H - mb).style('fill', 'transparent')
-      .on('pointermove', (e) => {
-        const [mx, my] = d3.pointer(e);
-        const n = d3.least(pts, (q) => (x(q.x) - mx) ** 2 + (y(q.y) - my) ** 2);
-        if (!n || (x(n.x) - mx) ** 2 + (y(n.y) - my) ** 2 > 400) { tip.style.display = 'none'; return; }
-        tip.replaceChildren(mk('div', null, `${n.Player} (${n.Team}), ${n.Zeitraum}`),
-          mk('div', 's', `${M[sx].a}: ${fx(n.x)} · ${M[sy].a}: ${fy(n.y)}`),
-          mk('div', 's', TT(`${loc.format(',')(n.Dropbacks)} Dropbacks${n.Saisons > 1 ? ' · ' + n.Saisons + ' Saisons' : ''}`, `${loc.format(',')(n.Dropbacks)} dropbacks${n.Saisons > 1 ? ' · ' + n.Saisons + ' seasons' : ''}`)));
-        tip.style.display = 'block';
-        tip.style.left = Math.min(Math.max(0, x(n.x) + 12), W - tip.offsetWidth) + 'px';
-        tip.style.top = Math.max(0, y(n.y) - 64) + 'px';
-      })
-      .on('pointerleave', () => { tip.style.display = 'none'; });
+    const showTip = (e) => {
+      const [mx, my] = d3.pointer(e, svg.node());
+      const n = d3.least(pts.filter(inView), (q) => (x(q.x) - mx) ** 2 + (y(q.y) - my) ** 2);
+      if (!n || (x(n.x) - mx) ** 2 + (y(n.y) - my) ** 2 > 400) { tip.style.display = 'none'; return; }
+      tip.replaceChildren(mk('div', null, `${n.Player} (${n.Team}), ${n.Zeitraum}`),
+        mk('div', 's', `${M[sx].a}: ${fx(n.x)} · ${M[sy].a}: ${fy(n.y)}`),
+        mk('div', 's', TT(`${loc.format(',')(n.Dropbacks)} Dropbacks${n.Saisons > 1 ? ' · ' + n.Saisons + ' Saisons' : ''}`, `${loc.format(',')(n.Dropbacks)} dropbacks${n.Saisons > 1 ? ' · ' + n.Saisons + ' seasons' : ''}`)));
+      tip.style.display = 'block';
+      tip.style.left = Math.min(Math.max(0, x(n.x) + 12), W - tip.offsetWidth) + 'px';
+      tip.style.top = Math.max(0, y(n.y) - 64) + 'px';
+    };
+    // drag a rectangle to zoom in, double-click to show everything again
+    const brush = d3.brush().extent([[ml, mt], [W - mr, H - mb]])
+      .on('start', () => { tip.style.display = 'none'; })
+      .on('end', (e) => {
+        if (!e.selection) return;
+        const [[bx0, by0], [bx1, by1]] = e.selection;
+        if (Math.abs(bx1 - bx0) < 8 || Math.abs(by1 - by0) < 8) { bg.call(brush.move, null); return; }
+        S.zoom = { key: zkey, x: [x.invert(bx0), x.invert(bx1)], y: [y.invert(by1), y.invert(by0)] };
+        dash.draw('scatter');
+      });
+    const bg = svg.append('g').attr('class', 'brush').call(brush);
+    bg.selectAll('.selection').style('fill', C.red).style('fill-opacity', 0.08).style('stroke', C.red);
+    bg.on('pointermove.tip', showTip).on('pointerleave.tip', () => { tip.style.display = 'none'; })
+      .on('dblclick.zoom', () => { if (S.zoom) { S.zoom = null; dash.draw('scatter'); } });
   });
 
   // table: two columns that follow the chosen metric
