@@ -38,7 +38,7 @@
   };
   const good = (k, d) => (M[k].low ? d < 0 : d > 0);
   const enc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
-  const S = window.NFL = { metric: 'RTG', a: '2004', b: '2025', player: 'P.Manning', ts: '2026', sortKey: 'Rank', asc: true, rel: 'abs', diag: 'on', zoom: null };
+  const S = window.NFL = { metric: 'RTG', a: '2004', b: '2025', player: 'P.Manning', ts: '2026', sortKey: 'Rank', asc: true, rel: 'abs', diag: 'on', zoom: null, lbl: '40' };
 
   dash.calc('season_avg', {
     inputs: ['passing'],
@@ -682,6 +682,10 @@
     sel.value = S.diag;
     sel.addEventListener('change', () => { S.diag = sel.value; dash.draw('scatter'); });
   });
+  document.querySelectorAll('[data-nfl="lbl"]').forEach((sel) => {
+    sel.value = S.lbl;
+    sel.addEventListener('change', () => { S.lbl = sel.value; dash.draw('scatter'); });
+  });
   document.querySelectorAll('[data-nfl="zoom-reset"]').forEach((b) => b.addEventListener('click', () => { S.zoom = null; dash.draw('scatter'); }));
   document.querySelectorAll('[data-nfl="swap"]').forEach((b) => b.addEventListener('click', () => {
     const p = dash.params();
@@ -799,13 +803,24 @@
     plot.append('g').selectAll('text').data(mine).join('text').attr('x', (q) => x(q.x) + 9).attr('y', (q) => y(q.y) + 4)
       .style('font-size', '11px').style('font-weight', '700').style('fill', C.red).style('font-family', 'var(--sans)')
       .text((q) => q.Zeitraum);
-    // when zoomed in, name the dots so the close-up is readable
-    if (S.zoom) {
+    // name the dots once few enough are in view (threshold chosen by the reader); overlapping names are skipped
+    {
       const shown = base.filter(inView);
-      if (shown.length <= 40) {
-        plot.append('g').selectAll('text').data(shown).join('text').attr('x', (q) => x(q.x) + 7).attr('y', (q) => y(q.y) + 3)
-          .style('font-size', '10px').style('fill', C.ink).style('font-family', 'var(--sans)')
-          .text((q) => `${q.Player} ${q.Zeitraum}`);
+      const limit = S.lbl === 'all' ? Infinity : Number(S.lbl || 0);
+      if (limit > 0 && shown.length <= limit) {
+        const placed = [];
+        const free = (bx) => placed.every((o) => bx.x1 < o.x0 || bx.x0 > o.x1 || bx.y1 < o.y0 || bx.y0 > o.y1);
+        const lg = plot.append('g');
+        for (const q of shown.slice().sort((a, b) => b.y - a.y)) {
+          const t = `${q.Player} ${q.Zeitraum}`;
+          const w = t.length * 5.6, py = y(q.y) + 3;
+          const left = x(q.x) + 7 + w > W - mr;
+          const px = left ? x(q.x) - 7 : x(q.x) + 7;
+          const box = left ? { x0: px - w, x1: px, y0: py - 9, y1: py + 2 } : { x0: px, x1: px + w, y0: py - 9, y1: py + 2 };
+          if (!free(box)) continue;
+          placed.push(box);
+          lg.append('text').attr('x', px).attr('y', py).attr('text-anchor', left ? 'end' : 'start').style('font-size', '10px').style('fill', C.ink).style('font-family', 'var(--sans)').text(t);
+        }
       }
     }
     const tip = mk('div', 'tip'); el.append(tip);

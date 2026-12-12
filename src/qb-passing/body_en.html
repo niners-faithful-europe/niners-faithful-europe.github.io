@@ -154,12 +154,15 @@
             <option value="on">On</option><option value="off">Off</option>
           </select>
         </label>
+        <label class="f">Show names
+          <select class="dash-select" data-nfl="lbl" aria-label="Up to how many visible dots names appear"><option value="0">Off</option><option value="20">Up to 20 dots</option><option value="40">Up to 40 dots</option><option value="80">Up to 80 dots</option><option value="150">Up to 150 dots</option><option value="all">Always</option></select>
+        </label>
         <label class="f">Highlight <select class="dash-select" data-draw="sc-player" data-source="passing" aria-label="Highlight a player"></select></label>
       </div>
       <div class="panel">
         <p class="qbp-note">Relationship: <b data-draw="sc-word" data-source="streu_stats" data-field="r" data-row="0">–</b> (correlation r = <b data-draw="sc-r" data-source="streu_stats" data-field="r" data-row="0">–</b>, <span data-draw="sc-n" data-source="streu_stats" data-field="n" data-row="0">–</span> dots).</p>
         <div class="qbp-chart qbp-big dash-skeleton" data-draw="scatter" data-source="streu streu_stats"></div>
-        <p class="qbp-note small" id="diagramm-erklaerung">Drag a rectangle in the chart to zoom in, double-click to see everything again. The dashed black line is the trend line, the grey lines mark the average of all dots or the season median. The diagonal lines connect points with the same combined level across both metrics, measured in standard deviations (σ) from the average of all dots: the further a dot lies beyond the higher σ lines, the better it is on both axes together.</p>
+        <p class="qbp-note small" id="diagramm-erklaerung">Drag a rectangle in the chart to zoom in, double-click to see everything again. Names and years appear next to the dots once no more dots are visible than set under “Show names”; overlapping names are skipped. The dashed black line is the trend line, the grey lines mark the average of all dots or the season median. The diagonal lines connect points with the same combined level across both metrics, measured in standard deviations (σ) from the average of all dots: the further a dot lies beyond the higher σ lines, the better it is on both axes together.</p>
       </div>
     </section>
 
