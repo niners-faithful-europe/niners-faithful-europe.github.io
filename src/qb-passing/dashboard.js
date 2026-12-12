@@ -38,7 +38,7 @@
   };
   const good = (k, d) => (M[k].low ? d < 0 : d > 0);
   const enc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
-  const S = window.NFL = { metric: 'RTG', a: '2004', b: '2025', player: 'P.Manning', ts: '2026', sortKey: 'Rank', asc: true, rel: 'abs' };
+  const S = window.NFL = { metric: 'RTG', a: '2004', b: '2025', player: 'P.Manning', ts: '2026', sortKey: 'Rank', asc: true, rel: 'abs', diag: 'on' };
 
   dash.calc('season_avg', {
     inputs: ['passing'],
@@ -223,13 +223,13 @@
     description: 'Anzahl der Punkte, Pearson-Korrelation r zwischen X und Y, Mittelwerte und die lineare Trendlinie (kleinste Quadrate).',
     fn: (streu) => {
       const n = streu.length;
-      if (n < 3) return [{ n, r: null, slope: null, intercept: null, mean_x: null, mean_y: null }];
+      if (n < 3) return [{ n, r: null, slope: null, intercept: null, mean_x: null, mean_y: null, sd_x: null, sd_y: null }];
       const mx = d3.mean(streu, (p) => p.x), my = d3.mean(streu, (p) => p.y);
       let sxy = 0, sxx = 0, syy = 0;
       for (const p of streu) { sxy += (p.x - mx) * (p.y - my); sxx += (p.x - mx) ** 2; syy += (p.y - my) ** 2; }
       const r = sxx && syy ? sxy / Math.sqrt(sxx * syy) : null;
       const slope = sxx ? sxy / sxx : null;
-      return [{ n, r: r == null ? null : Math.round(r * 100) / 100, slope, intercept: slope == null ? null : my - slope * mx, mean_x: mx, mean_y: my }];
+      return [{ n, r: r == null ? null : Math.round(r * 100) / 100, slope, intercept: slope == null ? null : my - slope * mx, mean_x: mx, mean_y: my, sd_x: Math.sqrt(sxx / (n - 1)), sd_y: Math.sqrt(syy / (n - 1)) }];
     }
   });
 
@@ -678,6 +678,10 @@
   });
 
   // own chart: X against Y
+  document.querySelectorAll('[data-nfl="diag"]').forEach((sel) => {
+    sel.value = S.diag;
+    sel.addEventListener('change', () => { S.diag = sel.value; dash.draw('scatter'); });
+  });
   document.querySelectorAll('[data-nfl="swap"]').forEach((b) => b.addEventListener('click', () => {
     const p = dash.params();
     dash.setParams({ sx: p.sy, sy: p.sx });
@@ -739,6 +743,31 @@
     const rx = relative ? 0 : st.mean_x, ry = relative ? 0 : st.mean_y;
     if (rx != null) svg.append('line').attr('x1', x(rx)).attr('x2', x(rx)).attr('y1', mt).attr('y2', H - mb).style('stroke', C.grey).attr('stroke-dasharray', '3 4');
     if (ry != null) svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(ry)).attr('y2', y(ry)).style('stroke', C.grey).attr('stroke-dasharray', '3 4');
+    // diagonals: equal combined level, in standard deviations from the mean of all dots (lower is better for INT and sacks)
+    if (S.diag !== 'off' && st.sd_x && st.sd_y) {
+      const dx = M[sx].low ? -1 : 1, dy = M[sy].low ? -1 : 1;
+      const [x0, x1] = x.domain(), [y0, y1] = y.domain();
+      const clipId = 'sc-clip-' + Math.random().toString(36).slice(2, 8);
+      svg.append('clipPath').attr('id', clipId).append('rect').attr('x', ml).attr('y', mt).attr('width', W - mr - ml).attr('height', H - mb - mt);
+      const g = svg.append('g').attr('clip-path', `url(#${clipId})`);
+      const yAt = (k, xv) => st.mean_y + ((k - (dx * (xv - st.mean_x)) / st.sd_x) * st.sd_y) / dy;
+      const xAt = (k, yv) => st.mean_x + ((k - (dy * (yv - st.mean_y)) / st.sd_y) * st.sd_x) / dx;
+      for (let k = -4; k <= 4; k++) {
+        g.append('line').attr('x1', x(x0)).attr('y1', y(yAt(k, x0))).attr('x2', x(x1)).attr('y2', y(yAt(k, x1)))
+          .style('stroke', k === 0 ? C.grey : C.muted).attr('stroke-width', k === 0 ? 1.4 : 1).attr('stroke-dasharray', k === 0 ? null : '2 4');
+        // label at the end of the line on the "better" side of the x axis, kept inside the plot
+        if (k !== 0) {
+          const yLo = Math.min(y0, y1), yHi = Math.max(y0, y1);
+          let lx = dx > 0 ? x1 : x0, ly = yAt(k, lx);
+          if (ly < yLo || ly > yHi) { ly = ly > yHi ? yHi : yLo; lx = xAt(k, ly); }
+          if (lx >= Math.min(x0, x1) && lx <= Math.max(x0, x1)) {
+            const atTop = Math.abs(y(ly) - y(yHi)) < 2;
+            g.append('text').attr('x', x(lx) + (dx > 0 ? -4 : 4)).attr('y', y(ly) + (atTop ? 12 : -5)).attr('text-anchor', dx > 0 ? 'end' : 'start')
+              .style('font-size', '10px').style('fill', C.grey).style('font-family', 'var(--sans)').text((k > 0 ? '+' : '−') + Math.abs(k) + ' σ');
+          }
+        }
+      }
+    }
     const hl = S.hl || '';
     const base = pts.filter((q) => q.Player !== hl), mine = pts.filter((q) => q.Player === hl);
     svg.append('g').selectAll('circle').data(base).join('circle').attr('cx', (q) => x(q.x)).attr('cy', (q) => y(q.y)).attr('r', 4)
