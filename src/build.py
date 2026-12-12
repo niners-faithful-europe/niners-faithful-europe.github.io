@@ -11,6 +11,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'site')
 P = os.environ.get('NFE_BASE', '').rstrip('/')
 
 PAGES = {'kickoff': '', 'playbook': 'playbook/', 'stats': 'stat-sheet/', 'lineup': 'line-up/', 'roster': 'roster/', 'plan': 'game-plan/'}
+QBP = 'stat-sheet/qb-passing/'  # interaktives QB-Passing-Dashboard
 def url(lang, key): return f'{P}/{lang}/{PAGES[key]}'
 
 T = {
@@ -256,13 +257,13 @@ def stats(lang):
                  alt='Balkendiagramm: Brock Purdy führt mit 8,00 vor Patrick Mahomes (7,39), Lamar Jackson (7,32), Peyton Manning (7,17) und Aaron Rodgers (7,14).',
                  src='Quelle: Pro Football Reference  |  Datenstand: 20. Oktober 2026', note='Purdys Vorsprung von 0,61 auf Mahomes ist fast so groß wie der Abstand zwischen Mahomes auf Platz 2 und Russell Wilson auf Platz 16. Die 1.500er-Marke hat er aber erst im Oktober 2026 überschritten.',
                  credit='Beim Teilen bitte die Quelle nennen: Niners Faithful Europe, Chris Pracher, mit Link zu dieser Seite.', copy='Link kopieren', copied='Link kopiert', more='Zur Analyse', table='Daten als Tabelle', col='Quarterback',
-                 inter='Interaktive Grafiken', c1='Karriere-QBR aller Quarterbacks mit mehr als 1.500 Pässen seit 2006, mit Streudiagramm und Saisonverlauf.', c2='Success Rate, Explosive Rate und EPA/Play als Index für alle 32 Teams, mit verstellbarer Gewichtung.', open='Öffnen'),
+                 inter='Interaktive Grafiken', c0t='QB Passing 2000–2026', c0='Rating, QBR, EPA, CPOE und mehr für jede qualifizierte QB-Saison seit 2000: Saisons vergleichen, Epochen über den Saisonmedian einordnen, eigene Diagramme bauen.', c1='Karriere-QBR aller Quarterbacks mit mehr als 1.500 Pässen seit 2006, mit Streudiagramm und Saisonverlauf.', c2='Success Rate, Explosive Rate und EPA/Play als Index für alle 32 Teams, mit verstellbarer Gewichtung.', open='Öffnen'),
       'en': dict(title='Stat Sheet', intro='Stat graphics with a short explanation, made for sharing. Every graphic names its source and data date.',
                  ct='The all-time ANY/A leaderboard', cs='Adjusted net yards per pass attempt, career, minimum 1,500 attempts',
                  alt='Bar chart: Brock Purdy leads with 8.00 ahead of Patrick Mahomes (7.39), Lamar Jackson (7.32), Peyton Manning (7.17) and Aaron Rodgers (7.14).',
                  src='Source: Pro Football Reference  |  Data as of: October 20, 2026', note='Purdy’s margin of 0.61 over Mahomes is almost as large as the gap between Mahomes in second and Russell Wilson in 16th. He only passed the 1,500-attempt mark in October 2026, though.',
                  credit='When sharing, please credit Niners Faithful Europe, Chris Pracher, with a link to this page.', copy='Copy link', copied='Link copied', more='Read the analysis', table='Data as a table', col='Quarterback',
-                 inter='Interactive graphics', c1='Career QBR of every quarterback with more than 1,500 passes since 2006, with scatter plot and season view.', c2='Success rate, explosive rate and EPA/play as an index for all 32 teams, with adjustable weights.', open='Open'),
+                 inter='Interactive graphics', c0t='QB Passing 2000–2026', c0='Rating, QBR, EPA, CPOE and more for every qualified QB season since 2000: compare seasons, place eras against the season median, build your own charts.', c1='Career QBR of every quarterback with more than 1,500 passes since 2006, with scatter plot and season view.', c2='Success rate, explosive rate and EPA/play as an index for all 32 teams, with adjustable weights.', open='Open'),
     }[lang]
     body = f'''<main id="main" class="wrap page">
 <h1 class="page-title">{L['title']}</h1><p class="lead-text">{L['intro']}</p>
@@ -279,6 +280,7 @@ def stats(lang):
 </div>
 <section style="margin-top:88px"><div class="section-head"><h2>{L['inter']}</h2></div>
 <div class="cards">
+<a class="card spot" href="{P}/{lang}/{QBP}"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>{L['c0t']}</h3><p>{L['c0']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
 <a class="card spot" href="https://cp7.beer/projects/qbr-career-stats/" rel="noopener" target="_blank"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>QBR Career Stats</h3><p>{L['c1']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
 <a class="card spot" href="https://cp7.beer/projects/supplex-index-2026/" rel="noopener" target="_blank"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>SUPPLEX+ Index 2026</h3><p>{L['c2']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
 </div></section>
@@ -403,6 +405,26 @@ def plan(lang):
     return page(lang, 'plan', 'Game Plan', D['intro'], body)
 
 
+# ---------------- QB Passing Dashboard ----------------
+QBP_DIR = os.path.join(HERE, 'qb-passing')
+QBP_PARAMS = {'mode': 'range', 'a_from': 2000, 'a_to': 2009, 'b_from': 2017, 'b_to': 2026, 'min_s': 3, 'k_n': 3,
+              'sx': 'EPA_per_Play', 'sy': 'CPOE', 's_from': 2006, 's_to': 2026, 's_val': 'abs', 's_lvl': 'season', 's_min': 3}
+def qb_passing_data():
+    """Daten aus data/stats/qb-passing.csv als Skript (leere Zellen werden null)."""
+    import csv
+    rows = [{k: (v if v != '' else None) for k, v in r.items()} for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'stats', 'qb-passing.csv'), encoding='utf-8'))]
+    return ('window.NFL_DATA = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n'
+            'window.NFL_PARAMS = ' + json.dumps(QBP_PARAMS) + ';\n')
+def qb_passing(lang):
+    L = {'de': ('QB Passing 2000–2026', 'Interaktive Passing-Statistiken aller qualifizierten NFL-Quarterbacks seit 2000.'),
+         'en': ('QB Passing 2000–2026', 'Interactive passing stats for every qualified NFL quarterback since 2000.')}[lang]
+    html = open(os.path.join(QBP_DIR, f'body_{lang}.html'), encoding='utf-8').read().replace('<div class="nfl">', '<div class="nfl" id="main">', 1)
+    body = (f'<link rel="stylesheet" href="{P}/assets/qb-passing.css">\n' + html +
+            '<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>\n'
+            f'<script src="{P}/assets/qb-passing-data.js"></script>\n<script src="{P}/assets/qb-passing-runtime.js"></script>\n'
+            f'<script src="{P}/assets/qb-passing.js"></script>\n<script>window.NFL_START();</script>\n')
+    return page(lang, 'stats', L[0], L[1], body, path=QBP)
+
 # ---------------- Ausgabe ----------------
 if os.path.isdir(OUT):
     for name in os.listdir(OUT):
@@ -412,6 +434,10 @@ os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
 shutil.copy(os.path.join(HERE, 'site.css'), os.path.join(OUT, 'assets', 'site.css'))
 shutil.copy(os.path.join(HERE, 'site.js'), os.path.join(OUT, 'assets', 'site.js'))
 shutil.copy(os.path.join(HERE, 'watermark.svg'), os.path.join(OUT, 'assets', 'watermark.svg'))
+shutil.copy(os.path.join(QBP_DIR, 'dashboard.css'), os.path.join(OUT, 'assets', 'qb-passing.css'))
+shutil.copy(os.path.join(QBP_DIR, 'runtime.js'), os.path.join(OUT, 'assets', 'qb-passing-runtime.js'))
+shutil.copy(os.path.join(QBP_DIR, 'dashboard.js'), os.path.join(OUT, 'assets', 'qb-passing.js'))
+open(os.path.join(OUT, 'assets', 'qb-passing-data.js'), 'w', encoding='utf-8').write(qb_passing_data())
 for lang in ('de', 'en'):
     for a in ART:
         if has_en(a) or (lang == 'de' and a.get('body_de') and not a['de']):
@@ -420,6 +446,8 @@ for lang in ('de', 'en'):
     for key, fn in [('kickoff', kickoff), ('playbook', playbook), ('stats', stats), ('lineup', lineup), ('roster', roster), ('plan', plan)]:
         d = os.path.join(OUT, lang, PAGES[key]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn(lang))
+    d = os.path.join(OUT, lang, QBP); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(qb_passing(lang))
 # Redaktion: Sveltia CMS unter /admin/
 shutil.copytree(os.path.join(ROOT, 'admin'), os.path.join(OUT, 'admin'))
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(f'''<!doctype html>

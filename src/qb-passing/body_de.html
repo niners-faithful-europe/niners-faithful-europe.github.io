@@ -1,0 +1,214 @@
+<div class="nfl">
+
+  <header class="wrap qbp-hero" id="kopf">
+    <span class="meta"><b>Stat Sheet</b>  |  Chris Pracher, cp7  |  Stand 12. Dez. 2026</span>
+    <h1 class="page-title" id="titel">NFL Passing Rating <span class="red">2000–2026</span></h1>
+    <div class="keybox" id="fazit">
+      <div class="k">Auf einen Blick</div>
+      <p>Der Rating-Schnitt der qualifizierten Quarterbacks stieg von <b data-draw="lede-start" data-source="season_avg" data-field="avg_RTG" data-where="Season=2000">–</b> im Jahr 2000 auf <b data-draw="lede-end" data-source="season_avg" data-field="avg_RTG" data-where="Season=2026">–</b> in der laufenden Saison 2026. Das beste Rating einer einzelnen Saison erzielte <b data-draw="rek-name" data-source="rekord" data-field="Player" data-row="0">–</b> (<span class="gd" data-draw="rek-season" data-source="rekord" data-field="Season" data-row="0">–</span>) mit <b data-draw="rek-val" data-source="rekord" data-field="RTG" data-row="0">–</b>.</p>
+    </div>
+  </header>
+
+  <div class="controls" id="steuerung"><div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Bereiche des Dashboards"><button type="button" role="tab" id="tab-trend-karte" data-tab="trend-karte" aria-controls="trend-karte" aria-selected="true" tabindex="0">Überblick</button><button type="button" role="tab" id="tab-vergleich" data-tab="vergleich" aria-controls="vergleich" aria-selected="false" tabindex="-1">Saisonvergleich</button><button type="button" role="tab" id="tab-karriere" data-tab="karriere" aria-controls="karriere" aria-selected="false" tabindex="-1">Karriere</button><button type="button" role="tab" id="tab-zeitraeume" data-tab="zeitraeume" aria-controls="zeitraeume" aria-selected="false" tabindex="-1">Zeiträume</button><button type="button" role="tab" id="tab-eigenes-diagramm" data-tab="eigenes-diagramm" aria-controls="eigenes-diagramm" aria-selected="false" tabindex="-1">Eigenes Diagramm</button><button type="button" role="tab" id="tab-tabelle-karte" data-tab="tabelle-karte" aria-controls="tabelle-karte" aria-selected="false" tabindex="-1">Tabelle</button></nav>
+    <div class="qbp-bar">
+    <label class="f" data-nfl="metric-box">Kennzahl
+      <select class="dash-select" data-nfl="metric" aria-label="Kennzahl">
+        <option value="RTG">Passer Rating</option>
+        <option value="QBR">ESPN Total QBR (ab 2006)</option>
+        <option value="EPA_per_Play">EPA pro Play</option>
+        <option value="Total_EPA">Total EPA</option>
+        <option value="CPOE">CPOE</option>
+        <option value="Success_pct">Success Rate</option>
+        <option value="CMP_pct">Completion %</option>
+        <option value="YDS">Passing Yards</option>
+        <option value="TD">Touchdowns</option>
+        <option value="INT">Interceptions</option>
+        <option value="SK">Sacks</option>
+        <option value="ADOT">aDOT</option>
+        <option value="FPTS">Fantasy-Punkte</option>
+        <option value="FP_per_G">Fantasy-Punkte pro Spiel</option>
+        <option value="Dropbacks">Dropbacks</option>
+      </select>
+    </label>
+  </div></div></div>
+
+  <main class="wrap qbp-body">
+    <section id="trend-karte" data-embeddable role="tabpanel" aria-labelledby="tab-trend-karte">
+      <div class="section-head"><h2 id="trend-titel">Entwicklung über die Saisons: <span class="red" data-draw="mname">–</span></h2></div>
+      <p class="qbp-note">Jeder Punkt ist ein qualifizierter Quarterback einer Saison. Die Linien zeigen Schnitt, Median und besten Wert pro Saison. Bis 2025 zählt ein QB ab 300 Dropbacks, in der laufenden Saison 2026 ab 229, deshalb sind Summen wie Yards oder TDs für 2026 noch Teilwerte. CPOE, aDOT und QBR gibt es erst ab 2006.</p>
+      <div class="panel">
+        <div class="legend" data-draw="trend-legend"></div>
+        <div class="qbp-chart dash-skeleton" data-draw="trend" data-source="passing season_avg"></div>
+      </div>
+    </section>
+
+    <section id="vergleich" data-embeddable role="tabpanel" aria-labelledby="tab-vergleich" hidden>
+      <div class="section-head"><h2 id="vergleich-titel">Saison gegen Saison</h2></div>
+      <div class="qbp-bar">
+        <label class="f">Saison A
+          <select class="dash-select" data-draw="sel-a" data-source="season_avg" aria-label="Saison A"></select>
+        </label>
+        <label class="f">Saison B
+          <select class="dash-select" data-draw="sel-b" data-source="season_avg" aria-label="Saison B"></select>
+        </label>
+      </div>
+      <div class="two dash-skeleton" data-draw="cmp-cards" data-source="season_avg passing"></div>
+      <div class="panel">
+        <p class="qbp-note">Jeder Punkt ist ein QB, der Strich zeigt den Saisonmedian.</p>
+        <div class="qbp-chart sm dash-skeleton" data-draw="cmp-strip" data-source="passing season_avg"></div>
+      </div>
+      <p class="qbp-note">Top 10 jeder Saison nach der gewählten Kennzahl:</p>
+      <div class="two dash-skeleton" data-draw="cmp-top" data-source="passing"></div>
+    </section>
+
+    <section id="karriere" data-embeddable role="tabpanel" aria-labelledby="tab-karriere" hidden>
+      <div class="section-head"><h2 id="karriere-titel">Karriereverlauf</h2></div>
+      <div class="qbp-bar">
+        <label class="f">Spieler
+          <select class="dash-select" data-draw="sel-player" data-source="passing" aria-label="Spieler"></select>
+        </label>
+        <label class="f">Darstellung
+          <select class="dash-select" data-nfl="rel" aria-label="Darstellung des Karriereverlaufs">
+            <option value="abs">Absolutwerte</option>
+            <option value="rel">Abstand zum Saisonmedian</option>
+          </select>
+        </label>
+      </div>
+      <p class="qbp-note">Nur Saisons, in denen der Spieler qualifiziert war. Die gestrichelte Linie ist der Liga-Schnitt derselben Saisons.</p>
+      <div class="panel">
+        <div class="legend" data-draw="career-legend"></div>
+        <div class="qbp-chart dash-skeleton" data-draw="career" data-source="passing season_avg"></div>
+      </div>
+    </section>
+
+    <section id="zeitraeume" data-embeddable role="tabpanel" aria-labelledby="tab-zeitraeume" hidden>
+      <div class="section-head"><h2 id="zeitraeume-titel">Zeiträume und Karrierephasen</h2></div>
+      <p class="qbp-note">Weil sich das Niveau der Liga über die Jahre verschiebt, sind die QBs hier nach ihrem Abstand zum Median der jeweiligen Saison gereiht. So lassen sich auch Spieler aus verschiedenen Epochen vergleichen. Raten wie Rating, QBR oder EPA/Play sind nach Dropbacks gewichtet, Summen wie Yards oder TDs sind ein Schnitt pro Saison.</p>
+      <div class="qbp-bar">
+        <label class="f">Vergleich
+          <select class="dash-select" data-nfl-param="mode" aria-label="Art des Vergleichs">
+            <option value="range">Zwei Zeiträume (von–bis)</option>
+            <option value="career">Erste Saisons der Karriere</option>
+          </select>
+        </label>
+      </div>
+      <div class="qbp-bar" data-nfl-mode="range">
+        <label class="f">A von <select class="dash-select" data-draw="y-a_from" aria-label="Zeitraum A von"></select></label>
+        <label class="f">A bis <select class="dash-select" data-draw="y-a_to" aria-label="Zeitraum A bis"></select></label>
+        <label class="f">B von <select class="dash-select" data-draw="y-b_from" aria-label="Zeitraum B von"></select></label>
+        <label class="f">B bis <select class="dash-select" data-draw="y-b_to" aria-label="Zeitraum B bis"></select></label>
+        <label class="f">Mindestens
+          <select class="dash-select" data-nfl-param="min_s" data-num="1" aria-label="Mindestzahl Saisons im Zeitraum">
+            <option value="1">1 Saison</option><option value="2">2 Saisons</option><option value="3">3 Saisons</option><option value="4">4 Saisons</option><option value="5">5 Saisons</option>
+          </select>
+        </label>
+      </div>
+      <div class="qbp-bar" data-nfl-mode="career" hidden>
+        <label class="f">Erste
+          <select class="dash-select" data-nfl-param="k_n" data-num="1" aria-label="Anzahl der ersten Karrieresaisons">
+            <option value="1">1 Saison</option><option value="2">2 Saisons</option><option value="3">3 Saisons</option><option value="4">4 Saisons</option><option value="5">5 Saisons</option><option value="6">6 Saisons</option><option value="7">7 Saisons</option><option value="8">8 Saisons</option><option value="10">10 Saisons</option>
+          </select>
+        </label>
+      </div>
+      <div data-nfl-mode="range" class="stack">
+        <div class="two dash-skeleton" data-draw="z-liga" data-source="zeitraum_liga"></div>
+        <p class="qbp-note">Top 15 je Zeitraum, gereiht nach dem Abstand zum Saisonmedian (rechts). Daneben steht der Wert im Zeitraum.</p>
+        <div class="two dash-skeleton" data-draw="z-top" data-source="zeitraum"></div>
+      </div>
+      <div data-nfl-mode="career" class="stack" hidden>
+        <p class="qbp-note">Gezählt werden nur qualifizierte Saisons, eine Saison als Backup zählt also nicht als Karrierejahr. QBs, die schon 2000 qualifiziert waren, fehlen, weil ihre Karriere vor Beginn der Daten begann. Snaps und Spiele pro QB enthält die Datei nicht.</p>
+        <div class="panel"><div class="qbp-chart dash-skeleton" data-draw="k-bars" data-source="karriere_n"></div></div>
+      </div>
+    </section>
+
+    <section id="eigenes-diagramm" data-embeddable role="tabpanel" aria-labelledby="tab-eigenes-diagramm" hidden>
+      <div class="section-head"><h2 id="eigenes-diagramm-titel">Eigenes Diagramm</h2></div>
+      <p class="qbp-note">Wähle zwei Kennzahlen und einen Zeitraum. Jeder Punkt ist eine QB-Saison oder, zusammengefasst, ein QB über den ganzen Zeitraum. Mit „Abstand zum Saisonmedian“ werden Werte aus verschiedenen Epochen vergleichbar.</p>
+      <div class="qbp-bar">
+        <label class="f">X-Achse <select class="dash-select" data-nfl-param="sx" aria-label="Kennzahl auf der X-Achse"><option value="RTG">Passer Rating</option><option value="QBR">ESPN Total QBR (ab 2006)</option><option value="EPA_per_Play">EPA pro Play</option><option value="Total_EPA">Total EPA</option><option value="CPOE">CPOE (ab 2006)</option><option value="Success_pct">Success Rate</option><option value="CMP_pct">Completion %</option><option value="YDS">Passing Yards</option><option value="TD">Touchdowns</option><option value="INT">Interceptions</option><option value="SK">Sacks</option><option value="ADOT">aDOT (ab 2006)</option><option value="FPTS">Fantasy-Punkte</option><option value="FP_per_G">Fantasy-Punkte pro Spiel</option><option value="Dropbacks">Dropbacks</option></select></label>
+        <label class="f">Y-Achse <select class="dash-select" data-nfl-param="sy" aria-label="Kennzahl auf der Y-Achse"><option value="RTG">Passer Rating</option><option value="QBR">ESPN Total QBR (ab 2006)</option><option value="EPA_per_Play">EPA pro Play</option><option value="Total_EPA">Total EPA</option><option value="CPOE">CPOE (ab 2006)</option><option value="Success_pct">Success Rate</option><option value="CMP_pct">Completion %</option><option value="YDS">Passing Yards</option><option value="TD">Touchdowns</option><option value="INT">Interceptions</option><option value="SK">Sacks</option><option value="ADOT">aDOT (ab 2006)</option><option value="FPTS">Fantasy-Punkte</option><option value="FP_per_G">Fantasy-Punkte pro Spiel</option><option value="Dropbacks">Dropbacks</option></select></label>
+        <button type="button" class="btn-ghost" data-nfl="swap">Achsen tauschen</button>
+      </div>
+      <div class="qbp-bar">
+        <label class="f">Von <select class="dash-select" data-draw="y-s_from" aria-label="Diagramm von Saison"></select></label>
+        <label class="f">Bis <select class="dash-select" data-draw="y-s_to" aria-label="Diagramm bis Saison"></select></label>
+        <label class="f">Werte
+          <select class="dash-select" data-nfl-param="s_val" aria-label="Absolutwerte oder Abstand zum Saisonmedian">
+            <option value="abs">Absolutwerte</option><option value="rel">Abstand zum Saisonmedian</option>
+          </select>
+        </label>
+        <label class="f">Punkte
+          <select class="dash-select" data-nfl-param="s_lvl" aria-label="Einzelne Saisons oder pro QB">
+            <option value="season">Jede QB-Saison</option><option value="career">Pro QB zusammengefasst</option>
+          </select>
+        </label>
+        <label class="f">Mind. Saisons (pro QB)
+          <select class="dash-select" data-nfl-param="s_min" data-num="1" aria-label="Mindestzahl Saisons pro QB">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="8">8</option>
+          </select>
+        </label>
+        <label class="f">Hervorheben <select class="dash-select" data-draw="sc-player" data-source="passing" aria-label="Spieler hervorheben"></select></label>
+      </div>
+      <div class="panel">
+        <p class="qbp-note">Zusammenhang: <b data-draw="sc-word" data-source="streu_stats" data-field="r" data-row="0">–</b> (Korrelation r = <b data-draw="sc-r" data-source="streu_stats" data-field="r" data-row="0">–</b>, <span data-draw="sc-n" data-source="streu_stats" data-field="n" data-row="0">–</span> Punkte). Die gestrichelte schwarze Linie ist die Trendlinie, die grauen Linien markieren den Schnitt aller Punkte bzw. den Saisonmedian.</p>
+        <div class="qbp-chart qbp-big dash-skeleton" data-draw="scatter" data-source="streu streu_stats"></div>
+      </div>
+    </section>
+
+    <section id="tabelle-karte" role="tabpanel" aria-labelledby="tab-tabelle-karte" hidden>
+      <div class="section-head"><h2 id="tabelle-titel">Alle Daten</h2></div>
+      <div class="qbp-bar">
+        <label class="f">Saison
+          <select class="dash-select" data-draw="sel-table" data-source="season_avg" aria-label="Saison der Tabelle"></select>
+        </label>
+      </div>
+      <p class="qbp-note">Rang „n.q.“ heißt nicht qualifiziert: nachgetragen, aber nicht in Schnitt und Median der Saison eingerechnet (Brock Purdy 2025, 295 Dropbacks). Klick auf eine Spaltenüberschrift sortiert die Tabelle. Die beiden hervorgehobenen Spalten folgen der Kennzahl oben: Abstand zum Median der Saison und Perzentil in der Saison (100 = bester Wert).</p>
+      <div class="tw">
+        <table id="tabelle" data-source="passing" data-row-key="Season,Rank">
+          <thead><tr>
+          <th data-field="Season">Saison</th>
+          <th data-field="Rank">Rang</th>
+          <th class="l" data-field="Player">Spieler</th>
+          <th class="l" data-field="Team">Team</th>
+          <th class="hl" data-draw="th-d" data-rel="d" data-source="vergleich" data-field="d_med_RTG">–</th>
+          <th class="hl" data-draw="th-p" data-rel="p" data-source="vergleich" data-field="pct_RTG">–</th>
+          <th data-field="Dropbacks">DB</th>
+          <th data-field="RTG">RTG</th>
+          <th data-field="QBR">QBR</th>
+          <th data-field="YDS">YDS</th>
+          <th data-field="CMP_pct">CMP %</th>
+          <th data-field="TD">TD</th>
+          <th data-field="INT">INT</th>
+          <th data-field="SK">SK</th>
+          <th data-field="FPTS">FPTS</th>
+          <th data-field="FP_per_G">FP/G</th>
+          <th data-field="EPA_per_Play">EPA/P</th>
+          <th data-field="Total_EPA">TOT EPA</th>
+          <th data-field="CPOE">CPOE</th>
+          <th data-field="Success_pct">SUCC %</th>
+          <th data-field="ADOT">aDOT</th>
+        </tr></thead>
+          <tbody data-draw="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details id="definitionen">
+      <summary>Was die Kennzahlen bedeuten</summary>
+      <dl>
+      <dt>RTG</dt><dd>NFL Passer Rating aus Completion %, Yards, TDs und INTs pro Versuch (max. 158,3).</dd>
+      <dt>QBR</dt><dd>ESPN Total QBR (0–100) laut Pro Football Reference, ab 2006. Bei Saisons mit zwei Teams fehlt der Wert.</dd>
+      <dt>EPA/P, TOT EPA</dt><dd>Expected Points Added pro Dropback bzw. als Summe, inklusive Sacks.</dd>
+      <dt>CPOE</dt><dd>Completion % über dem Wert, den Wurftiefe und Situation erwarten lassen.</dd>
+      <dt>SUCC %</dt><dd>Anteil der Plays mit positivem EPA.</dd>
+      <dt>aDOT</dt><dd>Durchschnittliche Wurftiefe in Yards.</dd>
+      <dt>FPTS, FP/G</dt><dd>Fantasy-Punkte gesamt und pro Spiel.</dd>
+      <dt>DB</dt><dd>Dropbacks; die Mindestzahl für die Wertung steht in der Datei als Min_Dropbacks.</dd>
+    </dl>
+    </details>
+    <p class="meta" id="quellen">Daten: nextlevelstats.com (Play-by-Play, reguläre Saison)  |  ESPN Total QBR laut Pro Football Reference  |  Stand: 12. Dezember 2026. Beim Teilen bitte die Quelle nennen: Niners Faithful Europe, Chris Pracher, mit Link zu dieser Seite.</p>
+  </main>
+
+</div>
+
