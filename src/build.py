@@ -341,7 +341,7 @@ def roster(lang):
     i = I(lang)
     st = {'in': ('Im Roster', 'On the roster', 'badge-ink'), 'talks': ('Im Gespräch', 'In talks', 'badge-soft'), 'open': ('Platz frei', 'Open spot', 'badge-open')}
     b = lambda k: f'<span class="badge {st[k][2]}">{st[k][i]}</span>'
-    n_neg = sum(1 for a in ART if a['src'] == 'Niner Empire Germany'); n_cp7 = sum(1 for a in ART if a['src'] == 'cp7')
+    n_neg = sum(1 for a in ART if a['src'] == 'Niner Empire Germany'); n_cp7 = sum(1 for a in ART if a['src'] == 'cp7'); n_ggs = sum(1 for a in ART if a['src'] == 'Golden Gate Stats')
     cnt = lambda n: f'{n} ' + (('Beitrag', 'article') if n == 1 else ('Beiträge', 'articles'))[i]
     lu, pb = ('Im Line-up', 'In the line-up')[i], ('Im Playbook', 'In the playbook')[i]
     items = [
@@ -353,7 +353,7 @@ def roster(lang):
            href='https://cp7.beer/', cta=('Zur Seite', 'Visit site')[i], facts=[(lu, 'Chris Pracher'), (pb, cnt(n_cp7))], posts=posts_of(src='cp7', lang=lang)),
       dict(id='ggs', mono='GGS', cls='m-gold', name='Golden Gate Stats', sub=('Statistik-Grafiken  |  Deutschland', 'Stat graphics  |  Germany')[i], right=b('talks'),
            bio=('Zweisprachige Seite mit Statistik-Grafiken zu den 49ers: Spielvorschauen, Nachberichte, Team- und Spieler-Stats.', 'Bilingual site with 49ers stat graphics: game previews, game reviews, team and player stats.')[i],
-           href='https://goldengatestats.com/', cta=('Zur Seite', 'Visit site')[i], facts=[(pb, ('Noch keine Beiträge', 'No articles yet')[i])], posts=[]),
+           href='https://goldengatestats.com/', cta=('Zur Seite', 'Visit site')[i], facts=[(lu, 'Hendrik Funke'), (pb, cnt(n_ggs) if n_ggs else ('Noch keine Beiträge', 'No articles yet')[i])], posts=posts_of(src='Golden Gate Stats', lang=lang)),
       dict(id='you', mono='+', cls='m-tint', name=('Dein Kanal', 'Your channel')[i], sub=('Blog, Podcast, Newsletter', 'Blog, podcast, newsletter')[i], right=b('open'),
            bio=('Fanclub, Blog, Podcast, Newsletter oder Statistik-Projekt aus dem deutschsprachigen Raum: Hier ist Platz für dich im Roster.', 'A fan club, blog, podcast, newsletter or stats project from the German-speaking world? There is a spot for you on the roster.')[i],
            href=url(lang, 'plan') + '#tryout', cta=('Zum Tryout', 'Sign up for a tryout')[i], facts=[], posts=[]),
