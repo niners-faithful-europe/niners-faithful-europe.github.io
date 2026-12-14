@@ -287,6 +287,47 @@
     document.getElementById('schClaim').innerHTML = T(`${de}: Bester Wert eines anderen Shanahan-QBs ist ${best.n} ${best.y} mit ${fmt(best.v, d, pct)}. Purdy 2026 liegt bei <b>${fmt(p26.v, d, pct)}</b>.`, `${en}: The best mark by another Shanahan QB is ${best.n} ${best.y} at ${fmt(best.v, d, pct)}. Purdy 2026 is at <b>${fmt(p26.v, d, pct)}</b>.`);
     document.getElementById('schAxis').textContent = axMin !== null ? T(`Achse beginnt bei ${fmt(axMin, 0, pct)}`, `Axis starts at ${fmt(axMin, 0, pct)}`) : '';
   }
+
+  // ================= Splits im System (Sumer Brain, Weeks 1–14) =================
+  const SS = [['Garoppolo', 2022, 31, 4, 1], ['Purdy', 2023, 28, 0, 1], ['Purdy', 2024, 31, 1, 1], ['Mac Jones', 2025, 29, 5, 1], ['Purdy', 2025, 30, 2, 0], ['Purdy', 2026, 29, 3, 1]]; // Name, Saison, Feld, Index in SP, qualifiziert
+  // je Split: [Plays, EPA, EPA-Rang, Success %, SR-Rang] in der Reihenfolge Purdy 23, 24, 25, 26, Garoppolo 22, Jones 25
+  const SP = [
+    ['all', 'Alle Dropbacks', 'All dropbacks', [[401, .301, 1, 54.1, 1], [412, .184, 5, 51.5, 5], [170, .087, 11, 50.0, 7], [396, .362, 1, 58.1, 1], [329, .154, 4, 49.8, 9], [313, .106, 10, 52.7, 2]]],
+    ['pd', 'Ohne Play Action', 'Pure dropback', [[306, .223, 2, 50.7, 2], [322, .139, 6, 51.6, 2], [123, .279, 1, 51.2, 3], [295, .450, 1, 58.3, 1], [256, .213, 3, 50.0, 5], [252, .097, 8, 50.8, 4]]],
+    ['pa', 'Play Action', 'Play action', [[94, .550, 1, 64.9, 1], [89, .355, 6, 51.7, 14], [47, -.417, 30, 46.8, 19], [101, .105, 12, 57.4, 2], [73, -.053, 27, 49.3, 17], [61, .140, 13, 60.7, 2]]],
+    ['clean', 'Saubere Pocket', 'Clean pocket', [[242, .677, 1, 65.3, 1], [236, .397, 4, 58.1, 6], [94, .432, 6, 63.8, 1], [264, .563, 1, 65.2, 1], [225, .396, 3, 56.4, 8], [213, .361, 7, 62.0, 5]]],
+    ['press', 'Unter Pressure', 'Pressured', [[159, -.273, 9, 37.1, 4], [176, -.101, 5, 42.6, 3], [76, -.340, 13, 32.9, 14], [132, -.040, 1, 43.9, 1], [104, -.369, 19, 35.6, 11], [100, -.438, 22, 33.0, 11]]],
+    ['man', 'vs. Man', 'vs. man', [[109, .432, 1, 52.3, 2], [113, .071, 12, 46.0, 11], [46, .246, 5, 50.0, 7], [91, .539, 1, 56.0, 1], [85, .147, 8, 48.2, 9], [60, .001, 18, 43.3, 20]]],
+    ['zone', 'vs. Zone', 'vs. zone', [[279, .256, 1, 55.2, 1], [268, .246, 2, 54.5, 4], [115, .052, 15, 51.3, 9], [288, .294, 1, 59.0, 1], [228, .144, 5, 50.9, 9], [241, .115, 11, 55.2, 1]]],
+    ['short', 'Kurz (bis 9 Yds)', 'Short (to 9 yds)', [[227, .253, 1, 56.8, 1], [217, .022, 17, 49.3, 17], [113, .218, 1, 48.7, 16], [226, .254, 1, 58.8, 1], [227, .245, 1, 54.6, 4], [199, .094, 7, 56.3, 1]]],
+    ['inter', 'Mittel (10–19)', 'Intermediate (10–19)', [[91, .544, 9, 59.3, 9], [96, .706, 3, 64.6, 4], [27, -.080, 30, 55.6, 14], [97, .574, 6, 61.9, 3], [50, .721, 2, 62.0, 5], [68, .737, 1, 66.2, 2]]],
+    ['deep', 'Tief (20+)', 'Deep (20+)', [[41, 1.320, 1, 58.5, 1], [36, .771, 2, 47.2, 2], [20, .086, 24, 50.0, 2], [29, 1.299, 2, 58.6, 1], [31, -.177, 29, 25.8, 29], [22, -.341, 29, 18.2, 29]]],
+    ['sg', 'Shotgun', 'Shotgun', [[316, .265, 1, 52.8, 1], [312, .103, 6, 49.4, 6], [122, .231, 2, 50.0, 7], [275, .388, 1, 55.3, 1], [278, .151, 4, 49.3, 7], [229, .076, 8, 51.1, 4]]],
+    ['uc', 'Under Center', 'Under center', [[78, .414, 2, 59.0, 3], [89, .402, 4, 59.6, 6], [47, -.297, 29, 48.9, 16], [117, .283, 4, 64.1, 1], [49, .082, 21, 51.0, 18], [81, .221, 9, 59.3, 1]]]
+  ];
+  // Spielprofil: aDOT, Rang, TTT, Rang, Sack %, Rang, Air %, Rang (Reihenfolge wie SS)
+  const PROF = [[6.9, 26, 2.49, 23, 5.5, 11, 40.8, 31], [8.1, 9, 2.61, 16, 6.8, 19, 51.6, 19], [8.7, 6, 2.84, 4, 6.2, 14, 60.2, 3], [7.4, 22, 2.59, 24, 5.2, 9, 55.5, 11], [7.5, 21, 3.02, 2, 2.4, 1, 56.5, 9], [7.8, 14, 2.88, 4, 4.9, 6, 53.2, 14]];
+  let spk = 1, spm = 'epa';
+  function splits() {
+    const ep = spm === 'epa', [, de, en, vals] = SP[spk], d = ep ? 3 : 1, pct = !ep;
+    const rows = SS.map(([n, y, f, k, q]) => { const r = vals[k]; return { n, y, f, q, pl: r[0], v: ep ? r[1] : r[3], rk: ep ? r[2] : r[4], me: n === 'Purdy' }; });
+    const vs = rows.map((r) => r.v), lo = ep ? Math.min(0, ...vs) : 0, hi = Math.max(...vs);
+    const X = (v) => (v - lo) / (hi - lo) * 84, z = X(Math.max(lo, 0));
+    document.getElementById('spl').innerHTML = rows.map((r) => {
+      const a = Math.min(X(r.v), z), w = Math.max(.6, Math.abs(X(r.v) - z));
+      return `<div class="m-srow${r.me ? ' me' : ''}${r.q ? '' : ' nq'}"><span class="nm"><b>${r.n}</b> ${r.y}${r.q ? '' : '*'}${r.pl < 30 ? `<span class="cnt">${r.pl}</span>` : ''}</span><div class="m-strk">${lo < 0 ? `<span class="m-zero" style="left:${z}%"></span>` : ''}<i class="m-sbar" style="left:${a}%;width:${w}%"></i><b class="m-sval" style="left:calc(${Math.max(X(r.v), z)}% + 6px)">${fmt(r.v, d, pct)}</b></div><span class="rk">${rankTxt(r.rk, r.f)}</span></div>`;
+    }).join('');
+    const p26 = rows[5], g = rows[0], j = rows[3];
+    document.getElementById('splClaim').innerHTML = T(`${de}: Purdy 2026 <b>${fmt(p26.v, d, pct)}</b> (Platz ${p26.rk}), Garoppolo 2022 ${fmt(g.v, d, pct)} (Platz ${g.rk}), Mac Jones 2025 ${fmt(j.v, d, pct)} (Platz ${j.rk}).`,
+      `${en}: Purdy 2026 <b>${fmt(p26.v, d, pct)}</b> (${ord(p26.rk)}), Garoppolo 2022 ${fmt(g.v, d, pct)} (${ord(g.rk)}), Mac Jones 2025 ${fmt(j.v, d, pct)} (${ord(j.rk)}).`);
+  }
+  function profile() {
+    const h = [T('QB', 'QB'), 'aDOT', 'Time to Throw', T('Sack-%', 'Sack %'), T('Air- / YAC-Anteil', 'Air / YAC share')];
+    document.getElementById('prof').innerHTML = `<thead><tr>${h.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>` + SS.map(([n, y, f, k, q], i) => {
+      const p = PROF[i];
+      return `<tr${n === 'Purdy' && y === 2026 ? ' class="me"' : ''}><td>${n} ${y}${q ? '' : '*'}</td><td>${fmt(p[0], 1)}<sup>${p[1]}</sup></td><td>${fmt(p[2], 2)} s<sup>${p[3]}</sup></td><td>${fmt(p[4], 1, true)}<sup>${p[5]}</sup></td><td><span class="m-mini"><i style="width:${p[6]}%"></i></span>${fmt(p[6], 1, true)} / ${fmt(100 - p[6], 1, true)}<sup>${p[7]}</sup></td></tr>`;
+    }).join('') + '</tbody>';
+  }
   // ================= Saisonverlauf =================
   let gmm = 'epa';
   function games() {
@@ -374,9 +415,11 @@
     chips(document.getElementById('rivalPick'), RIVALS.map((n) => [n, n]), rival, (k) => { rival = k; duel(true); });
     chips(document.getElementById('sitMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], sm, (k) => { sm = k; tiles(); });
     chips(document.getElementById('schMetric'), SM.map((m, i) => [String(i), T(m[1], m[2])]), String(schm), (k) => { schm = +k; scheme(); });
+    chips(document.getElementById('splPick'), SP.map((x, i) => [String(i), T(x[1], x[2])]), String(spk), (k) => { spk = +k; splits(); });
+    chips(document.getElementById('splMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], spm, (k) => { spm = k; splits(); });
     chips(document.getElementById('gameMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], gmm, (k) => { gmm = k; games(); });
     chips(document.getElementById('histMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], hm, (k) => { hm = k; hist(); });
-    strip(); duel(false); rivalsTable(); tiles(); scheme(); games(); hist(); scatter();
+    strip(); duel(false); rivalsTable(); tiles(); scheme(); splits(); profile(); games(); hist(); scatter();
   }
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.set; try { localStorage.setItem('nfe-lang', LANG); } catch (e) {} render(); }));
   render();

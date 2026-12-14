@@ -226,6 +226,7 @@ details.m-more summary { min-height: 44px; display: flex; align-items: center; c
 .m-split .st i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--fg); }
 .m-split .st i.p { background: var(--primary); }
 .m-split b { text-align: right; font-variant-numeric: tabular-nums; }
+.m-split .sr .air { height: 20px; }
 .m-split .air { display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; font-size: 12px; font-weight: 700; }
 .m-split .air span { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; }
 </style>
@@ -235,8 +236,8 @@ details.m-more summary { min-height: 44px; display: flex; align-items: center; c
     <p><span class="de">Das häufigste Gegenargument: Shanahans Scheme und Yards nach dem Catch machen ihn gut. 2026 hält keiner dieser Punkte den Daten stand. Und in den Momenten, die Spiele entscheiden, legt er noch zu.</span><span class="en">The most common objection: Shanahan's scheme and yards after the catch make him look good. In 2026 none of that holds up. And in the moments that decide games, he gets even better.</span></p>
   </div>
   <div class="m-facts">
-    <div class="m-fact"><span class="big"><span data-n="53.2" data-d="1" data-u="1">53.2 %</span></span><div><h3><span class="de">seiner Yards kommen durch die Luft, Platz 1</span><span class="en">of his yards come through the air, 1st</span></h3><p><span class="de">Der höchste Air-Yards-Anteil aller 29 QBs. Seine Receiver tragen ihn nicht.</span><span class="en">The highest air-yards share of all 29 QBs. His receivers aren't carrying him.</span></p>
-      <div class="m-split" aria-hidden="true"><div class="air"><span style="width:53.2%;background:var(--primary);color:#fff">Air <span data-n="53.2" data-d="1" data-u="1"></span></span><span style="width:46.8%;background:var(--tint);color:var(--muted)">YAC <span data-n="46.8" data-d="1" data-u="1"></span></span></div></div></div></div>
+    <div class="m-fact"><span class="big"><span data-n="53.2" data-d="1" data-u="1">53.2 %</span></span><div><h3><span class="de">seiner Yards kommen durch die Luft</span><span class="en">of his yards come through the air</span></h3><p><span class="de">Bei Garoppolo 2022 im selben System waren es nur 40,8 %, der niedrigste Wert der Liga. Purdy lebt deutlich weniger vom YAC.</span><span class="en">For Garoppolo in 2022, in the same system, it was just 40.8%, the lowest in the league. Purdy relies far less on YAC.</span></p>
+      <div class="m-split" aria-hidden="true"><div class="sr"><span>Purdy 2026</span><div class="air"><span style="width:53.2%;background:var(--primary);color:#fff">Air <span data-n="53.2" data-d="1" data-u="1"></span></span><span style="width:46.8%;background:var(--tint);color:var(--muted)">YAC</span></div><b></b></div><div class="sr"><span>Garoppolo 2022</span><div class="air"><span style="width:40.8%;background:var(--fg);color:#fff">Air <span data-n="40.8" data-d="1" data-u="1"></span></span><span style="width:59.2%;background:var(--tint);color:var(--muted)">YAC</span></div><b></b></div></div></div></div>
     <div class="m-fact"><span class="big"><span data-n="0.450" data-d="3">0.450</span></span><div><h3><span class="de">EPA/Play ohne Play Action, Platz 1</span><span class="en">EPA/play without play action, 1st</span></h3><p><span class="de">Mit Play Action liegt er bei 0,105 und nur auf Platz 12. Seine Bestwerte holt er ohne Play Action.</span><span class="en">With play action he's at 0.105 and only 12th. He posts his best numbers without play action.</span></p>
       <div class="m-split" aria-hidden="true"><div class="sr"><span>Pure Dropback</span><div class="st"><i class="p" style="width:100%"></i></div><b data-n="0.450" data-d="3"></b></div><div class="sr"><span>Play Action</span><div class="st"><i style="width:23.3%"></i></div><b data-n="0.105" data-d="3"></b></div></div></div></div>
     <div class="m-fact"><span class="big"><span data-n="0.224" data-d="3">0.224</span></span><div><h3><span class="de">EPA/Play gegen Top-10-Defenses, Platz 1</span><span class="en">EPA/play vs top-10 defenses, 1st</span></h3><p><span class="de">Über 130 Plays gegen die zehn Defenses mit dem niedrigsten EPA-Wert pro Play, dazu Platz 1 in Success Rate (55,4 %).</span><span class="en">Over 130 plays against the ten defenses allowing the lowest EPA per play, plus 1st in success rate (55.4%).</span></p></div></div>
@@ -263,6 +264,11 @@ details.m-more summary { min-height: 44px; display: flex; align-items: center; c
 .m-zero { position: absolute; top: -6px; bottom: -6px; width: 1px; background: #B9B4A8; }
 .m-snote { padding: 12px 16px; border-left: 4px solid var(--gold-hi); background: #fff; border-radius: 0 10px 10px 0; font-size: 15px; color: var(--muted); max-width: 80ch; }
 .m-snote b { color: var(--fg); font-weight: 700; }
+.m-srow .cnt { font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+.m-tw td.nm2 { text-align: left; }
+.m-mini { display: inline-flex; width: 90px; height: 10px; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 8px; background: var(--tint); }
+.m-mini i { display: block; height: 100%; background: var(--fg); }
+.m-tw tr.me .m-mini i { background: var(--primary); }
 .m-sclaim { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; max-width: 44ch; }
 .m-sclaim b { font-weight: 400; color: var(--primary); }
 @media (max-width: 560px) { .m-srow { grid-template-columns: 8.6em minmax(0, 1fr); font-size: 13px; } .m-srow .rk { grid-column: 2; text-align: left; margin-top: -4px; } }
@@ -276,8 +282,18 @@ details.m-more summary { min-height: 44px; display: flex; align-items: center; c
     <div class="m-ctl"><div class="m-chips" id="schMetric" role="group" aria-label="Metrik"></div><span class="m-small" id="schAxis"></span></div>
     <p class="m-sclaim" id="schClaim" aria-live="polite"></p>
     <div class="m-sch" id="sch"></div>
-    <p class="m-snote"><span class="de"><b>Einordnung Garoppolo:</b> Der größte Unterschied zeigt sich in QBR, 56,3 bis 60,8 in seinen Jahren gegen 85,0 bei Purdy 2026. Dazu war das Passspiel unter Shanahan damals deutlich eindimensionaler angelegt als heute oder unter Matt Ryan 2016.</span><span class="en"><b>Garoppolo in context:</b> The biggest gap shows in QBR, 56.3 to 60.8 in his seasons against Purdy's 85.0 in 2026. Shanahan's passing game was also far more one-dimensional back then than it is today or was under Matt Ryan in 2016.</span></p>
+    <p class="m-snote"><span class="de"><b>Einordnung Garoppolo:</b> Der größte Unterschied zeigt sich in QBR, 56,3 bis 60,8 in seinen Jahren gegen 85,0 bei Purdy 2026. Dazu war das Passspiel unter Shanahan damals deutlich eindimensionaler angelegt als heute oder unter Matt Ryan 2016. Die Sumer-Daten passen dazu: 2022 kamen 59,2 % seiner Yards nach dem Catch, der höchste YAC-Anteil aller 31 QBs, bei einem aDOT von nur 6,9 Yards (Platz 26).</span><span class="en"><b>Garoppolo in context:</b> The biggest gap shows in QBR, 56.3 to 60.8 in his seasons against Purdy's 85.0 in 2026. Shanahan's passing game was also far more one-dimensional back then than it is today or was under Matt Ryan in 2016. The Sumer data fits: in 2022, 59.2% of his yards came after the catch, the highest YAC share of all 31 QBs, with an aDOT of just 6.9 yards (26th).</span></p>
     <p class="m-small"><span class="de">Goldenes Band: Spanne der anderen Shanahan-QBs (Ryan, Garoppolo, Mullens, Mac Jones). Ryan 2016 mit Shanahan als Offensive Coordinator der Falcons. Rang jeweils unter den qualifizierten QBs der Saison. Purdy 2025 gestreift: nicht qualifiziert (295 Dropbacks). Mac Jones 2026 und Garoppolo 2017/18 hatten zu wenige Dropbacks. Quelle: QB-Passing-Dashboard (nextlevelstats.com); Purdy 2026 dort nach 341 Dropbacks.</span><span class="en">Gold band: range of the other Shanahan QBs (Ryan, Garoppolo, Mullens, Mac Jones). Ryan 2016 with Shanahan as the Falcons' offensive coordinator. Rank among that season's qualified QBs. Purdy 2025 striped: did not qualify (295 dropbacks). Mac Jones 2026 and Garoppolo 2017/18 had too few dropbacks. Source: QB Passing dashboard (nextlevelstats.com); Purdy 2026 there after 341 dropbacks.</span></p>
+  </div>
+
+  <div class="m-panel">
+    <div class="m-ctl"><h3><span class="de">Splits im Vergleich: Purdy, Garoppolo, Mac Jones</span><span class="en">Splits compared: Purdy, Garoppolo, Mac Jones</span></h3><div class="m-chips" id="splMetric" role="group" aria-label="Metrik"></div></div>
+    <div class="m-chips" id="splPick" role="group" aria-label="Split"></div>
+    <p class="m-sclaim" id="splClaim" aria-live="polite"></p>
+    <div class="m-sch" id="spl"></div>
+    <h3 style="margin-top:10px"><span class="de">Spielprofil</span><span class="en">Playing profile</span></h3>
+    <div class="m-tw"><table id="prof"></table></div>
+    <p class="m-small"><span class="de">Quelle: Sumer Brain, jeweils nur Weeks 1–14 der Regular Season, damit 2026 vergleichbar ist; 2022 bis 2025 sind deshalb keine Gesamtsaisons. Rang unter den QBs mit mindestens 250 Dropbacks der Saison. Purdy 2025* gestreift: nur 170 Dropbacks in Weeks 1–14. Splits unter 30 Plays sind mit Zahl markiert. aDOT und Time to Throw: Rang 1 = am tiefsten bzw. am längsten; Sack-%: Rang 1 = am niedrigsten; Air-Anteil: Rang 1 = am höchsten.</span><span class="en">Source: Sumer Brain, Weeks 1–14 of the regular season only so 2026 compares like for like; 2022 to 2025 are therefore not full seasons. Rank among QBs with at least 250 dropbacks that season. Purdy 2025* striped: only 170 dropbacks in Weeks 1–14. Splits under 30 plays show their count. aDOT and time to throw: rank 1 = deepest or longest; sack %: rank 1 = lowest; air share: rank 1 = highest.</span></p>
   </div>
 </div></section>
 
@@ -364,7 +380,7 @@ details.m-src dt { font-weight: 700; } details.m-src dd { margin: 0; color: var(
   <ul>
     <li><span class="de"><b>Platz 1</b> in EPA/Play, Success Rate, Passer Rating, QBR, ANY/A, Y/A, Completion Rate und TD:INT</span><span class="en"><b>1st</b> in EPA/play, success rate, passer rating, QBR, ANY/A, Y/A, completion rate and TD:INT</span></li>
     <li><span class="de"><b>23 von 42</b> Situationsfiltern auf Platz 1 in EPA/Play, 29 in Success Rate</span><span class="en"><b>1st in 23 of 42</b> situational filters in EPA/play, 29 in success rate</span></li>
-    <li><span class="de"><b>Kein System-Produkt:</b> höchster Air-Yards-Anteil, Platz 1 ohne Play Action und gegen Top-10-Defenses</span><span class="en"><b>Not a system product:</b> highest air-yards share, 1st without play action and against top-10 defenses</span></li>
+    <li><span class="de"><b>Kein System-Produkt:</b> Platz 1 ohne Play Action und gegen Top-10-Defenses, klar vor Garoppolo und Mac Jones im selben System</span><span class="en"><b>Not a system product:</b> 1st without play action and against top-10 defenses, well ahead of Garoppolo and Mac Jones in the same system</span></li>
     <li><span class="de"><b>Clutch:</b> Platz 1 im 4. Viertel knapper Spiele, in der Red Zone und auf Late Downs</span><span class="en"><b>Clutch:</b> 1st in the 4th quarter of close games, in the red zone and on late downs</span></li>
     <li><span class="de"><b>11–1</b> in seinen Starts, mit einer Effizienz auf dem Niveau der besten MVP-Saisons seit 2000</span><span class="en"><b>11–1</b> in his starts, with efficiency on par with the best MVP seasons since 2000</span></li>
   </ul>
