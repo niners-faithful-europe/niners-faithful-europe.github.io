@@ -11,21 +11,21 @@
   const rankTxt = (r, f) => T('Platz ' + r + ' von ' + f, ord(r) + ' of ' + f);
 
   // ---------- Daten: Sumer Brain, 2026 bis Week 14 ----------
-  // Name, EPA/Play, Success %, Rating, ANY/A, Y/A, Cmp %
+  // Name, EPA/Play, Success %, Rating, ANY/A, Y/A, Cmp %, QBR (ESPN, aus dem QB-Passing-Dashboard; null = nicht qualifiziert)
   const QB = [
-    ['Brock Purdy', .362, 58.1, 120.3, 9.22, 8.95, 71.3], ['Jared Goff', .197, 51.1, 107.2, 8.02, 8.31, 68.1], ['Joe Burrow', .191, 52.2, 108.9, 7.67, 7.90, 70.8],
-    ['Dak Prescott', .185, 49.3, 100.0, 7.28, 7.49, 65.9], ['Josh Allen', .165, 50.3, 92.1, 6.66, 7.94, 64.4], ['Patrick Mahomes', .163, 50.3, 99.3, 7.54, 7.77, 65.2],
-    ['Trevor Lawrence', .133, 48.9, 96.9, 7.12, 7.98, 63.7], ['C.J. Stroud', .125, 45.9, 98.6, 7.05, 7.31, 63.8], ['Caleb Williams', .113, 47.1, 97.7, 6.97, 7.88, 65.1],
-    ['Jordan Love', .112, 44.3, 98.2, 7.26, 7.91, 63.3], ['Drake Maye', .097, 49.7, 97.0, 7.04, 8.44, 65.6], ['Bryce Young', .068, 44.5, 98.5, 6.92, 7.57, 63.0],
-    ['Kirk Cousins', .060, 47.6, 91.8, 6.54, 7.33, 64.9], ['J.J. McCarthy', .044, 39.3, 82.1, 5.90, 7.72, 58.3], ['Geno Smith', .042, 46.4, 100.3, 6.79, 7.53, 66.0],
-    ['Matthew Stafford', .038, 48.5, 88.8, 5.82, 6.93, 66.1], ['Jayden Daniels', -.015, 45.2, 92.5, 6.06, 6.78, 64.9], ['Bo Nix', -.017, 41.0, 84.4, 5.68, 6.33, 61.5],
-    ['Sam Darnold', -.019, 44.7, 90.4, 5.70, 7.63, 63.0], ['Tyler Shough', -.029, 45.2, 86.5, 5.21, 6.22, 64.8], ['Deshaun Watson', -.037, 44.6, 89.9, 5.85, 7.33, 65.0],
-    ['Cameron Ward', -.050, 43.2, 91.2, 5.85, 6.59, 66.7], ['Jacoby Brissett', -.073, 41.9, 83.7, 5.52, 6.47, 63.3], ['Malik Willis', -.088, 42.4, 76.1, 4.84, 6.71, 58.2],
-    ['Baker Mayfield', -.105, 43.8, 86.4, 5.10, 6.68, 64.7], ['Aaron Rodgers', -.119, 40.0, 86.6, 5.19, 6.21, 60.9], ['Michael Penix', -.138, 42.1, 79.8, 5.58, 7.22, 61.0],
-    ['Justin Herbert', -.142, 40.5, 77.2, 4.44, 7.05, 62.8], ['Daniel Jones', -.265, 38.6, 65.4, 3.58, 5.62, 58.4]
+    ['Brock Purdy', .362, 58.1, 120.3, 9.22, 8.95, 71.3, 85.0], ['Jared Goff', .197, 51.1, 107.2, 8.02, 8.31, 68.1, 61.8], ['Joe Burrow', .191, 52.2, 108.9, 7.67, 7.90, 70.8, 76.0],
+    ['Dak Prescott', .185, 49.3, 100.0, 7.28, 7.49, 65.9, 80.8], ['Josh Allen', .165, 50.3, 92.1, 6.66, 7.94, 64.4, 68.5], ['Patrick Mahomes', .163, 50.3, 99.3, 7.54, 7.77, 65.2, 64.2],
+    ['Trevor Lawrence', .133, 48.9, 96.9, 7.12, 7.98, 63.7, 65.0], ['C.J. Stroud', .125, 45.9, 98.6, 7.05, 7.31, 63.8, 68.1], ['Caleb Williams', .113, 47.1, 97.7, 6.97, 7.88, 65.1, 70.3],
+    ['Jordan Love', .112, 44.3, 98.2, 7.26, 7.91, 63.3, 70.1], ['Drake Maye', .097, 49.7, 97.0, 7.04, 8.44, 65.6, 73.5], ['Bryce Young', .068, 44.5, 98.5, 6.92, 7.57, 63.0, 61.9],
+    ['Kirk Cousins', .060, 47.6, 91.8, 6.54, 7.33, 64.9, null], ['J.J. McCarthy', .044, 39.3, 82.1, 5.90, 7.72, 58.3, null], ['Geno Smith', .042, 46.4, 100.3, 6.79, 7.53, 66.0, 58.0],
+    ['Matthew Stafford', .038, 48.5, 88.8, 5.82, 6.93, 66.1, 61.5], ['Jayden Daniels', -.015, 45.2, 92.5, 6.06, 6.78, 64.9, 58.1], ['Bo Nix', -.017, 41.0, 84.4, 5.68, 6.33, 61.5, 50.8],
+    ['Sam Darnold', -.019, 44.7, 90.4, 5.70, 7.63, 63.0, 47.7], ['Tyler Shough', -.029, 45.2, 86.5, 5.21, 6.22, 64.8, 60.0], ['Deshaun Watson', -.037, 44.6, 89.9, 5.85, 7.33, 65.0, 42.6],
+    ['Cameron Ward', -.050, 43.2, 91.2, 5.85, 6.59, 66.7, 59.6], ['Jacoby Brissett', -.073, 41.9, 83.7, 5.52, 6.47, 63.3, null], ['Malik Willis', -.088, 42.4, 76.1, 4.84, 6.71, 58.2, 53.9],
+    ['Baker Mayfield', -.105, 43.8, 86.4, 5.10, 6.68, 64.7, 44.5], ['Aaron Rodgers', -.119, 40.0, 86.6, 5.19, 6.21, 60.9, 45.2], ['Michael Penix', -.138, 42.1, 79.8, 5.58, 7.22, 61.0, 47.9],
+    ['Justin Herbert', -.142, 40.5, 77.2, 4.44, 7.05, 62.8, 36.7], ['Daniel Jones', -.265, 38.6, 65.4, 3.58, 5.62, 58.4, 28.9]
   ];
   // Kennzahlen im Kopf: Spalte, Name de/en, Nachkommastellen, Prozent
-  const GM = [[1, 'EPA/Play', 'EPA/play', 3, false], [2, 'Success Rate', 'Success rate', 1, true], [3, 'Passer Rating', 'Passer rating', 1, false], [4, 'ANY/A', 'ANY/A', 2, false], [5, 'Yards/Versuch', 'Yards/attempt', 2, false], [6, 'Completion %', 'Completion %', 1, true]];
+  const GM = [[1, 'EPA/Play', 'EPA/play', 3, false], [2, 'Success Rate', 'Success rate', 1, true], [3, 'Passer Rating', 'Passer rating', 1, false], [4, 'ANY/A', 'ANY/A', 2, false], [5, 'Yards/Versuch', 'Yards/attempt', 2, false], [6, 'Completion %', 'Completion %', 1, true], [7, 'QBR', 'QBR', 1, false]];
 
   // Duell: key, de, en, Nachkommastellen, Prozent, niedriger besser
   const CAT = [
@@ -124,7 +124,10 @@
     const box = document.getElementById('strip');
     const W = box.clientWidth; if (!W) return;
     const [col, nd, ne, d, pct] = GM[gm];
-    const data = QB.map((q, i) => ({ i, n: q[0], v: q[col] })).sort((a, b) => b.v - a.v);
+    const data = QB.map((q, i) => ({ i, n: q[0], v: q[col] })).filter((x) => x.v !== null).sort((a, b) => b.v - a.v);
+    const N = data.length;
+    box.querySelectorAll('.m-dotq').forEach((b) => { b.hidden = QB[+b.dataset.i][col] === null; });
+    document.getElementById('qbrNote').hidden = col !== 7;
     const vals = data.map((x) => x.v), lo = Math.min(...vals), hi = Math.max(...vals);
     const pad = (hi - lo) * .03, x0 = lo - pad, x1 = hi + pad;
     const pl = 8, pr = W < 600 ? 18 : 28;
@@ -148,14 +151,15 @@
       const show = (e) => {
         const b = e.target.closest && e.target.closest('.m-dotq'); if (!b) return;
         const i = +b.dataset.i, g = GM[gm], c = g[0];
-        const rk = QB.map((q) => q[c]).sort((a, z) => z - a).indexOf(QB[i][c]) + 1;
+        const vs = QB.map((q) => q[c]).filter((x) => x !== null).sort((a, z) => z - a), rk = vs.indexOf(QB[i][c]) + 1;
         const r = b.getBoundingClientRect();
-        tipAt(tip, box, `<b>${esc(QB[i][0])}</b><br><span class="s">${T(g[1], g[2])}</span> ${fmt(QB[i][c], g[3], g[4])} · ${rankTxt(rk, 29)}`, r.left + r.width / 2, r.top);
+        tipAt(tip, box, `<b>${esc(QB[i][0])}</b><br><span class="s">${T(g[1], g[2])}</span> ${fmt(QB[i][c], g[3], g[4])} · ${rankTxt(rk, vs.length)}`, r.left + r.width / 2, r.top);
       };
       box.addEventListener('pointerover', show); box.addEventListener('focusin', show); box.addEventListener('click', show);
       box.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
       box.addEventListener('focusout', () => { tip.style.display = 'none'; });
     }
+    if (!box.querySelector('.m-dotq')) return;
     data.forEach((p) => { box.querySelector(`.m-dotq[data-i="${p.i}"]`).style.transform = `translate(${p.x}px, ${p.y}px)`; });
     box.querySelectorAll('.m-dotq').forEach((b) => b.classList.toggle('two', +b.dataset.i === data[1].i));
     const me = box.querySelector('.m-lab.me'), two = box.querySelector('.m-lab.two');
@@ -174,7 +178,7 @@
     gv.style.transform = `translate(${Math.max(0, Math.min(W - gw, (data[0].x + data[1].x) / 2 - gw / 2))}px, ${gy - 32}px)`;
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
     const avg = box.querySelector('.m-avg'); avg.style.left = X(mean) + 'px';
-    avg.querySelector('span').textContent = T('Ø 29 QBs ', 'Avg of 29 QBs ') + fmt(mean, d, pct);
+    avg.querySelector('span').textContent = T(`Ø ${N} QBs `, `Avg of ${N} QBs `) + fmt(mean, d, pct);
     box.querySelectorAll('.m-tick').forEach((t) => t.remove());
     const step = niceStep((x1 - x0) / (W < 600 ? 4 : 7));
     const sd = step < .1 ? 2 : step < 1 ? 1 : 0;
@@ -182,7 +186,10 @@
     const lead = data[0].v - data[1].v;
     let k = 2; while (k < data.length && data[1].v - data[k].v <= lead) k++;
     const nm = T(nd, ne);
-    document.getElementById('gapClaim').innerHTML = k >= data.length
+    const n2 = data[1].n.split(' ').pop();
+    document.getElementById('gapClaim').innerHTML = k <= 2
+      ? T(`${nm}: Purdy führt <b>mit ${fmt(lead, d, pct)} vor ${n2}</b> und hat Platz 1 sicher.`, `${nm}: Purdy leads <b>by ${fmt(lead, d, pct)} over ${n2}</b> and holds 1st place.`)
+      : k >= data.length
       ? T(`${nm}: Purdys Vorsprung auf Platz 2 ist <b>größer als der Abstand von Platz 2 zum Letzten</b>.`, `${nm}: Purdy's lead over No. 2 is <b>bigger than the gap from No. 2 to last place</b>.`)
       : T(`${nm}: Purdys Vorsprung auf Platz 2 ist <b>so groß wie der Abstand von Platz 2 bis Platz ${k}</b>.`, `${nm}: Purdy's lead over No. 2 is <b>as big as the gap from No. 2 down to No. ${k}</b>.`);
   }

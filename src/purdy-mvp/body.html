@@ -22,6 +22,7 @@
 .m-dotq:hover, .m-dotq:focus-visible { background: var(--on-ink); z-index: 3; }
 .m-dotq.me { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--primary); border: 3px solid var(--ink); box-shadow: 0 0 0 1px var(--primary), 0 0 28px rgb(200 16 46 / .55); z-index: 4; }
 .m-dotq.two { background: var(--on-ink-muted); }
+.m-dotq[hidden] { display: none; }
 .m-lab { position: absolute; left: 0; top: 0; font-size: 13px; white-space: nowrap; color: var(--on-ink-muted); transition: transform .8s var(--ease-out); pointer-events: none; }
 .m-lab.me { color: #fff; font-weight: 700; font-size: 15px; }
 .m-gap { position: absolute; left: 0; top: 0; height: 14px; border: 2px solid var(--gold-hi); border-bottom: 0; transition: transform .8s var(--ease-out), width .8s var(--ease-out); }
@@ -43,6 +44,7 @@
         <span class="m-small"><span class="de">Regular Season 2026 bis Week 14, 29 QBs mit mindestens 250 Dropbacks</span><span class="en">2026 regular season through Week 14, 29 QBs with at least 250 dropbacks</span></span>
       </div>
       <p class="m-claim" id="gapClaim" aria-live="polite"></p>
+      <p class="m-small" id="qbrNote" hidden><span class="de">QBR (ESPN) stammt aus dem QB-Passing-Dashboard mit anderem Datenstand (Purdy nach 341 Dropbacks). Dort sind 26 der 29 QBs qualifiziert; Cousins, McCarthy und Brissett fehlen.</span><span class="en">QBR (ESPN) comes from the QB Passing dashboard with a different data cut (Purdy after 341 dropbacks). 26 of the 29 QBs qualify there; Cousins, McCarthy and Brissett are missing.</span></p>
       <div class="m-strip" id="strip"><div class="m-axis"></div><div class="m-tip"></div></div>
       <div class="m-wins">
         <span><b>11–1</b> <span class="de">in seinen Starts</span><span class="en">in his starts</span></span>
