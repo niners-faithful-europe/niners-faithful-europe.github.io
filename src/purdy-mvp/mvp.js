@@ -264,6 +264,29 @@
       (f[2] < 30 ? `<p class="warn">${T('Weniger als 30 Plays, nur bedingt aussagekräftig.', 'Fewer than 30 plays, read with caution.')}</p>` : '');
   }
 
+
+  // ================= Gleiches System (QB-Passing-Dashboard) =================
+  // Name, Saison, Dropbacks, qualifiziert, dann je Kennzahl: Wert, Rang, Feld (EPA, Success, QBR, CPOE, Rating)
+  const SCH = [["Garoppolo", 2019, 512, true, 0.141, 9, 29, 50.4, 4, 29, 60.8, 12, 29, 2.4, 9, 29, 102.0, 8, 29], ["Mullens", 2020, 345, true, 0.024, 24, 32, 48.4, 16, 32, 36.3, 30, 32, -2.6, 30, 32, 84.1, 26, 32], ["Garoppolo", 2021, 470, true, 0.174, 2, 31, 49.4, 8, 31, 59.2, 13, 31, 2.6, 7, 31, 98.7, 9, 31], ["Garoppolo", 2022, 326, true, 0.179, 3, 31, 50.6, 2, 31, 56.3, 15, 30, -1.0, 24, 31, 103.0, 3, 31], ["Purdy", 2023, 472, true, 0.252, 1, 29, 54.2, 1, 29, 73.4, 1, 28, 5.4, 1, 29, 113.0, 1, 29], ["Purdy", 2024, 486, true, 0.131, 7, 31, 49.6, 9, 31, 64.8, 7, 31, 2.1, 13, 31, 96.1, 12, 31], ["Mac Jones", 2025, 305, true, 0.135, 7, 27, 53.4, 2, 27, 62.3, 9, 26, 3.7, 4, 27, 97.4, 11, 27], ["Purdy", 2025, 295, false, 0.17, null, 27, 53.6, null, 27, 72.8, null, 26, 7.2, null, 27, 100.5, null, 27], ["Purdy", 2026, 341, true, 0.336, 1, 28, 56.6, 1, 28, 85.0, 1, 26, 7.0, 2, 28, 120.6, 1, 28]];
+  const SM = [['epa', 'EPA/Play', 'EPA/play', 3, false, null], ['sr', 'Success Rate', 'Success rate', 1, true, 40], ['qbr', 'QBR', 'QBR', 1, false, 30], ['cpoe', 'CPOE', 'CPOE', 1, false, null], ['rtg', 'Passer Rating', 'Passer rating', 1, false, 75]];
+  let schm = 0;
+  function scheme() {
+    const [key, de, en, d, pct, axMin] = SM[schm], o = 4 + schm * 3;
+    const rows = SCH.map((r) => ({ n: r[0], y: r[1], db: r[2], q: r[3], v: r[o], rk: r[o + 1], f: r[o + 2], me: r[0] === 'Purdy' }));
+    const others = rows.filter((r) => !r.me).map((r) => r.v);
+    const vs = rows.map((r) => r.v);
+    const lo = axMin !== null ? axMin : Math.min(0, ...vs), hi = Math.max(...vs);
+    const X = (v) => (v - lo) / (hi - lo) * 84;
+    const z = X(Math.max(lo, 0));
+    const bl = Math.min(...others), bh = Math.max(...others);
+    document.getElementById('sch').innerHTML = rows.map((r) => {
+      const a = Math.min(X(r.v), z), w = Math.max(.6, Math.abs(X(r.v) - z));
+      return `<div class="m-srow${r.me ? ' me' : ''}${r.q ? '' : ' nq'}"><span class="nm"><b>${r.n}</b> ${r.y}${r.q ? '' : '*'}</span><div class="m-strk"><span class="m-band" style="left:${X(bl)}%;width:${X(bh) - X(bl)}%"></span>${lo < 0 ? `<span class="m-zero" style="left:${z}%"></span>` : ''}<i class="m-sbar" style="left:${a}%;width:${w}%"></i><b class="m-sval" style="left:calc(${Math.max(X(r.v), z)}% + 6px)">${fmt(r.v, d, pct)}</b></div><span class="rk">${r.rk ? rankTxt(r.rk, r.f) : T('nicht qualifiziert', 'not qualified')}</span></div>`;
+    }).join('');
+    const best = rows.filter((r) => !r.me).sort((a, b) => b.v - a.v)[0], p26 = rows[rows.length - 1];
+    document.getElementById('schClaim').innerHTML = T(`${de}: Bester Wert eines anderen 49ers-QBs ist ${best.n} ${best.y} mit ${fmt(best.v, d, pct)}. Purdy 2026 liegt bei <b>${fmt(p26.v, d, pct)}</b>.`, `${en}: The best mark by another 49ers QB is ${best.n} ${best.y} at ${fmt(best.v, d, pct)}. Purdy 2026 is at <b>${fmt(p26.v, d, pct)}</b>.`);
+    document.getElementById('schAxis').textContent = axMin !== null ? T(`Achse beginnt bei ${fmt(axMin, 0, pct)}`, `Axis starts at ${fmt(axMin, 0, pct)}`) : '';
+  }
   // ================= Saisonverlauf =================
   let gmm = 'epa';
   function games() {
@@ -350,9 +373,10 @@
     chips(document.getElementById('gapMetric'), GM.map((g, i) => [String(i), T(g[1], g[2])]), String(gm), (k) => { gm = +k; strip(); });
     chips(document.getElementById('rivalPick'), RIVALS.map((n) => [n, n]), rival, (k) => { rival = k; duel(true); });
     chips(document.getElementById('sitMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], sm, (k) => { sm = k; tiles(); });
+    chips(document.getElementById('schMetric'), SM.map((m, i) => [String(i), T(m[1], m[2])]), String(schm), (k) => { schm = +k; scheme(); });
     chips(document.getElementById('gameMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], gmm, (k) => { gmm = k; games(); });
     chips(document.getElementById('histMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], hm, (k) => { hm = k; hist(); });
-    strip(); duel(false); rivalsTable(); tiles(); games(); hist(); scatter();
+    strip(); duel(false); rivalsTable(); tiles(); scheme(); games(); hist(); scatter();
   }
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.set; try { localStorage.setItem('nfe-lang', LANG); } catch (e) {} render(); }));
   render();
