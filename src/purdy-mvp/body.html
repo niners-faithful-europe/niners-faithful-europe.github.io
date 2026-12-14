@@ -1,149 +1,346 @@
 <main class="mvp" id="main">
-<div class="wrap">
-  <div class="mhero">
-    <div>
-      <div class="kicker"><span class="de">Stat Sheet · MVP-Debatte 2026</span><span class="en">Stat Sheet · 2026 MVP debate</span></div>
-      <h1><span class="de">Der MVP-Case für <span class="hl">Brock Purdy</span></span><span class="en">The MVP case for <span class="hl">Brock Purdy</span></span></h1>
-      <p class="lead-text"><span class="de">Kein Quarterback der Liga spielt 2026 effizienter. Purdy führt in EPA/Play, Success Rate, Passer Rating, ANY/A und Yards per Attempt und liegt in 23 von 42 Situationsfiltern auf Platz 1. Hier ist der Case in Zahlen.</span><span class="en">No quarterback in the league is playing more efficiently in 2026. Purdy leads in EPA/play, success rate, passer rating, ANY/A and yards per attempt, and ranks 1st in 23 of 42 situational filters. Here is the case in numbers.</span></p>
-      <p class="meta"><span class="de">Stand: <b>Week 14</b>, Regular Season 2026 · Vergleichsgruppe: 29 QBs mit mindestens 250 Dropbacks</span><span class="en">Through <b>Week 14</b>, 2026 regular season · Comparison pool: 29 QBs with at least 250 dropbacks</span></p>
+
+<!-- ===== Kopf: die Lücke ===== -->
+<style>
+.m-hero { background: var(--ink); color: var(--on-ink); position: relative; isolation: isolate; overflow: hidden; }
+.m-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.m-hero .wrap { padding-block: clamp(48px, 7vw, 88px) 40px; display: flex; flex-direction: column; gap: 28px; }
+.m-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; }
+@media (max-width: 860px) { .m-head { grid-template-columns: minmax(0, 1fr); } }
+.m-hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.2rem); line-height: 1.02; letter-spacing: -0.025em; color: #fff; }
+.m-hero .m-lede { font-size: 19px; line-height: 1.55; color: var(--on-ink-muted); max-width: 46ch; }
+.m-stage { border-top: 1px solid var(--ink-line); padding-top: 22px; display: flex; flex-direction: column; gap: 18px; }
+.m-stagebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.m-claim { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 28px); line-height: 1.3; color: #fff; max-width: 42ch; min-height: 2.6em; }
+.m-claim b { font-weight: 400; color: var(--gold-hi); }
+.m-strip { position: relative; height: 250px; margin: 8px 0 0; }
+.m-axis { position: absolute; left: 0; right: 0; bottom: 30px; height: 1px; background: var(--ink-line); }
+.m-tick { position: absolute; bottom: 6px; transform: translateX(-50%); font-size: 12px; color: #8E8A80; font-variant-numeric: tabular-nums; }
+.m-avg { position: absolute; bottom: 30px; width: 0; height: 170px; border-left: 1px dashed #6B675F; transition: left .7s var(--ease-out); }
+.m-avg span { position: absolute; top: -2px; left: 6px; font-size: 12px; color: #A6A29A; white-space: nowrap; }
+.m-dotq { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; padding: 0; border-radius: 50%; background: var(--dot); border: 2px solid var(--ink); transition: transform .8s var(--ease-out), background-color .3s; cursor: pointer; }
+.m-dotq:hover, .m-dotq:focus-visible { background: var(--on-ink); z-index: 3; }
+.m-dotq.me { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--primary); border: 3px solid var(--ink); box-shadow: 0 0 0 1px var(--primary), 0 0 28px rgb(200 16 46 / .55); z-index: 4; }
+.m-dotq.two { background: var(--on-ink-muted); }
+.m-lab { position: absolute; left: 0; top: 0; font-size: 13px; white-space: nowrap; color: var(--on-ink-muted); transition: transform .8s var(--ease-out); pointer-events: none; }
+.m-lab.me { color: #fff; font-weight: 700; font-size: 15px; }
+.m-gap { position: absolute; left: 0; top: 0; height: 14px; border: 2px solid var(--gold-hi); border-bottom: 0; transition: transform .8s var(--ease-out), width .8s var(--ease-out); }
+.m-gapv { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 22px; color: var(--gold-hi); white-space: nowrap; transition: transform .8s var(--ease-out); }
+.m-hero .m-small { color: #A6A29A; }
+.m-wins { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 14px; color: var(--on-ink-muted); border-top: 1px solid var(--ink-line); padding-top: 16px; }
+.m-wins b { color: #fff; font-weight: 600; }
+@media (max-width: 600px) { .m-strip { height: 260px; } }
+</style>
+<section class="m-hero m-dark" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div class="m-head">
+      <h1 id="t-hero"><span class="de">Der MVP-Case für Brock Purdy</span><span class="en">The MVP case for Brock Purdy</span></h1>
+      <p class="m-lede"><span class="de">Kein Quarterback spielt 2026 effizienter. In fast jeder Kennzahl steht Purdy allein vorne, mit einem Abstand, den die Liga selten sieht.</span><span class="en">No quarterback is playing more efficiently in 2026. In almost every metric Purdy stands alone at the top, by a margin the league rarely sees.</span></p>
     </div>
-    <aside class="keybox" aria-label="Kernaussage">
-      <div class="k"><span class="de">Die Kernzahl</span><span class="en">The key number</span></div>
-      <p><span class="de">Purdy liegt bei <b data-n="0.362" data-d="3">0.362</b> EPA/Play. Sein Vorsprung auf Platz 2 ist größer als der Abstand von Platz 2 zu Platz 15.</span><span class="en">Purdy sits at <b data-n="0.362" data-d="3">0.362</b> EPA/play. His lead over No. 2 is bigger than the gap between No. 2 and No. 15.</span></p>
-      <div class="gap" aria-hidden="true">
-        <div class="grow"><span><span class="de">Purdy − Platz 2</span><span class="en">Purdy − No. 2</span></span><div class="tr"><i class="r" style="left:0;width:100%"></i></div></div>
-        <div class="grow"><span><span class="de">Platz 2 − Platz 15</span><span class="en">No. 2 − No. 15</span></span><div class="tr"><i style="left:0;width:93.9%"></i></div></div>
+    <div class="m-stage">
+      <div class="m-stagebar">
+        <div class="m-chips" id="gapMetric" role="group" aria-label="Kennzahl / Metric"></div>
+        <span class="m-small"><span class="de">Regular Season 2026 bis Week 14, 29 QBs mit mindestens 250 Dropbacks</span><span class="en">2026 regular season through Week 14, 29 QBs with at least 250 dropbacks</span></span>
       </div>
-      <p class="small" style="margin-top:12px;color:var(--on-ink-muted);font-family:var(--sans);font-size:13px"><span class="de">Purdy 0,362 · Goff (2.) 0,197 · Geno Smith (15.) 0,042 → Abstände 0,165 und 0,155</span><span class="en">Purdy 0.362 · Goff (2nd) 0.197 · Geno Smith (15th) 0.042 → gaps of 0.165 and 0.155</span></p>
-    </aside>
-  </div>
-
-  <div class="kpis" aria-label="Kennzahlen">
-    <div class="kpi"><span class="v" data-n="0.362" data-d="3">0.362</span><span class="l">EPA/Play</span><span class="rk"><span class="de">Platz 1 von 29</span><span class="en">1st of 29</span></span></div>
-    <div class="kpi"><span class="v" data-n="58.1" data-d="1" data-u=" %">58.1 %</span><span class="l">Success Rate</span><span class="rk"><span class="de">Platz 1 von 29</span><span class="en">1st of 29</span></span></div>
-    <div class="kpi"><span class="v" data-n="120.3" data-d="1">120.3</span><span class="l">Passer Rating</span><span class="rk"><span class="de">Platz 1 von 29</span><span class="en">1st of 29</span></span></div>
-    <div class="kpi"><span class="v" data-n="9.22" data-d="2">9.22</span><span class="l">ANY/A</span><span class="rk"><span class="de">Platz 1 von 29</span><span class="en">1st of 29</span></span></div>
-    <div class="kpi"><span class="v" data-n="8.95" data-d="2">8.95</span><span class="l"><span class="de">Yards pro Versuch</span><span class="en">Yards per attempt</span></span><span class="rk"><span class="de">Platz 1 von 29</span><span class="en">1st of 29</span></span></div>
-    <div class="kpi"><span class="v">29 : 5</span><span class="l">TD : INT</span><span class="rk"><span class="de">Platz 1 (Quote)</span><span class="en">1st (ratio)</span></span></div>
-    <div class="kpi"><span class="v" data-n="71.3" data-d="1" data-u=" %">71.3 %</span><span class="l"><span class="de">Completion Rate</span><span class="en">Completion rate</span></span><span class="rk"><span class="de">Platz 1 von 29</span><span class="en">1st of 29</span></span></div>
-    <div class="kpi"><span class="v">11–1</span><span class="l"><span class="de">Bilanz in seinen Starts</span><span class="en">Record in his starts</span></span><span class="rk soft"><span class="de">12 Spiele</span><span class="en">12 games</span></span></div>
-  </div>
-
-  <!-- 1 Liga -->
-  <section class="s" id="liga">
-    <div class="section-head"><h2><span class="de">Allein an der Spitze</span><span class="en">Alone at the top</span></h2><span class="n">01</span></div>
-    <p class="intro"><span class="de">EPA/Play misst, wie viele Punkte ein Quarterback pro Dropback im Schnitt zur Erwartung hinzufügt. Purdy liegt fast doppelt so hoch wie der nächstbeste QB. Der Ligaschnitt der Vergleichsgruppe liegt bei 0,043. Auch in Success Rate, also dem Anteil erfolgreicher Plays, führt er mit 58,1 % klar vor Burrow (52,2 %). Der Ligaschnitt liegt hier bei 46,0 %.</span><span class="en">EPA/play measures how many expected points a quarterback adds per dropback. Purdy is nearly double the next-best QB. The pool's league average is 0.043. In success rate, the share of successful plays, he also leads clearly at 58.1% ahead of Burrow (52.2%). The league average there is 46.0%.</span></p>
-    <div class="panel">
-      <div class="ctl"><div class="seg" id="rseg" role="group" aria-label="Metrik"><button type="button" data-r="epa" aria-pressed="true">EPA/Play</button><button type="button" data-r="sr" aria-pressed="false">Success Rate</button></div>
-        <span class="small rnote" hidden><span class="de">Achse beginnt bei 35 %</span><span class="en">Axis starts at 35%</span></span></div>
-      <div class="rank" id="rank"></div>
-      <p class="small"><span class="de">Alle 29 qualifizierten QBs, Regular Season 2026 bis Week 14. Quelle: Sumer Brain.</span><span class="en">All 29 qualified QBs, 2026 regular season through Week 14. Source: Sumer Brain.</span></p></div>
-  </section>
-
-  <!-- 2 Rivalen -->
-  <section class="s" id="rivalen">
-    <div class="section-head"><h2><span class="de">Purdy gegen die MVP-Konkurrenz</span><span class="en">Purdy vs. the MVP field</span></h2><span class="n">02</span></div>
-    <p class="intro"><span class="de">Die fünf QBs hinter ihm in EPA/Play. Purdy führt diese Gruppe in jeder Effizienzkategorie an. Mehr Volumen haben vor allem Burrow und Goff, beide mit deutlich mehr Dropbacks.</span><span class="en">The five QBs behind him in EPA/play. Purdy leads this group in every efficiency category. Burrow and Goff have more volume, both on far more dropbacks.</span></p>
-    <div class="tw"><table id="rivals"></table></div>
-    <p class="small"><span class="de">Hochgestellte Zahl = Rang unter allen 29 QBs. Rote Linie = bester Wert der sechs. Sack-% und INT: weniger ist besser. *QBR (ESPN) stammt aus dem QB-Passing-Dashboard mit anderem Datenstand (Purdy nach 341 Dropbacks), Rang dort unter 26 qualifizierten QBs.</span><span class="en">Superscript = rank among all 29 QBs. Red underline = best of the six. Sack % and INT: lower is better. *QBR (ESPN) comes from the QB Passing dashboard with a different data cut (Purdy after 341 dropbacks), ranked there among 26 qualified QBs.</span></p>
-  </section>
-
-  <!-- 3 Filter -->
-  <section class="s" id="filter">
-    <div class="section-head"><h2><span class="de">Egal welche Situation: Platz 1</span><span class="en">Whatever the situation: No. 1</span></h2><span class="n">03</span></div>
-    <p class="intro"><span class="de">Wir haben Purdy durch 42 Refinement-Filter von Sumer Brain geschickt: Coverage, Pressure, Wurftiefe, Down, Spielstand und Formation. Jede Kachel zeigt seinen Rang im jeweiligen Filter.</span><span class="en">We ran Purdy through 42 Sumer Brain refinement filters: coverage, pressure, throw depth, down, game state and formation. Each tile shows his rank in that filter.</span></p>
-    <div class="tally">
-      <div><div class="v">23</div><div class="l"><span class="de">Filter auf Platz 1 in EPA/Play</span><span class="en">filters ranked 1st in EPA/play</span></div></div>
-      <div><div class="v">29</div><div class="l"><span class="de">Filter auf Platz 1 in Success Rate</span><span class="en">filters ranked 1st in success rate</span></div></div>
-      <div><div class="v" id="top5n">–</div><div class="l"><span class="de">Filter in den Top 5 (EPA/Play)</span><span class="en">filters in the top 5 (EPA/play)</span></div></div>
-    </div>
-    <div class="panel">
-      <div class="ctl">
-        <div class="seg" id="fseg" role="group" aria-label="Metrik"><button type="button" data-m="epa" aria-pressed="true">EPA/Play</button><button type="button" data-m="sr" aria-pressed="false">Success Rate</button></div>
-        <div class="legend"><span><i style="background:var(--primary);border-color:var(--primary)"></i><span class="de">Platz 1</span><span class="en">1st</span></span><span><i style="background:var(--ink);border-color:var(--ink)"></i><span class="de">Platz 2–5</span><span class="en">2nd–5th</span></span><span><i style="background:#EFE3C4"></i><span class="de">Platz 6–10</span><span class="en">6th–10th</span></span><span><i style="background:#fff"></i><span class="de">ab Platz 11</span><span class="en">11th or lower</span></span><span><i style="background:repeating-linear-gradient(135deg,#ddd 0 3px,#fff 3px 6px)"></i><span class="de">unter 30 Plays</span><span class="en">under 30 plays</span></span></div>
+      <p class="m-claim" id="gapClaim" aria-live="polite"></p>
+      <div class="m-strip" id="strip"><div class="m-axis"></div><div class="m-tip"></div></div>
+      <div class="m-wins">
+        <span><b>11–1</b> <span class="de">in seinen Starts</span><span class="en">in his starts</span></span>
+        <span><b>29 TD, 5 INT</b></span>
+        <span><b data-n="85.0" data-d="1">85.0</b> QBR, <span class="de">Platz 1</span><span class="en">1st</span></span>
+        <span><b>23 / 42</b> <span class="de">Situationsfilter auf Platz 1</span><span class="en">situational filters ranked 1st</span></span>
       </div>
-      <div id="tiles" style="display:flex;flex-direction:column;gap:22px"></div>
-      <p class="small"><span class="de">Gestreifte Kacheln haben weniger als 30 Plays und sind nur bedingt aussagekräftig. Bei seltenen Filtern (z. B. 13 Personnel, Pistol) ist das Feld kleiner als 29 QBs.</span><span class="en">Striped tiles have fewer than 30 plays and should be read with caution. Rare filters (e.g. 13 personnel, Pistol) have fewer than 29 QBs in the field.</span></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 4 System -->
-  <section class="s" id="system">
-    <div class="section-head"><h2><span class="de">„Nur ein System-QB?“ Die Zahlen sagen nein</span><span class="en">“Just a system QB?” The numbers say no</span></h2><span class="n">04</span></div>
-    <p class="intro"><span class="de">Das häufigste Argument gegen Purdy: Shanahans Scheme und Yards nach dem Catch machen ihn gut. 2026 hält keiner dieser Punkte den Daten stand.</span><span class="en">The most common argument against Purdy: Shanahan's scheme and yards after the catch make him look good. In 2026, none of those points hold up against the data.</span></p>
-    <div class="cards">
-      <div class="card"><span class="big"><span data-n="53.2" data-d="1" data-u=" %">53.2 %</span></span><h3><span class="de">seiner Passing Yards kommen durch die Luft</span><span class="en">of his passing yards come through the air</span></h3><p><span class="de">Der höchste Air-Yards-Anteil aller 29 QBs (Platz 1). Nur 46,8 % stammen aus YAC. Seine Receiver tragen ihn nicht.</span><span class="en">The highest air-yards share of all 29 QBs (1st). Only 46.8% comes after the catch. His receivers are not carrying him.</span></p></div>
-      <div class="card"><span class="big"><span data-n="0.450" data-d="3">0.450</span></span><h3><span class="de">EPA/Play ohne Play Action (Pure Dropback)</span><span class="en">EPA/play without play action (pure dropback)</span></h3><p><span class="de">Platz 1, mit 0,234 Vorsprung auf Burrow. Mit Play Action, dem Herzstück des Shanahan-Systems, liegt er nur auf Platz 12. Seine besten Snaps sind die, bei denen das Scheme am wenigsten hilft.</span><span class="en">1st, 0.234 ahead of Burrow. With play action, the heart of the Shanahan system, he ranks just 12th. His best snaps are the ones where the scheme helps the least.</span></p>
-        <div class="duo" aria-hidden="true"><div class="grow"><span>Pure Dropback</span><div class="tr"><i class="r" style="width:100%"></i></div><b data-n="0.450" data-d="3">0.450</b></div><div class="grow"><span>Play Action</span><div class="tr"><i style="width:23.3%"></i></div><b data-n="0.105" data-d="3">0.105</b></div></div></div>
-      <div class="card"><span class="big"><span data-n="0.224" data-d="3">0.224</span></span><h3><span class="de">EPA/Play gegen Top-10-Defenses</span><span class="en">EPA/play against top-10 defenses</span></h3><p><span class="de">Platz 1 in EPA und Success Rate (55,4 %) gegen die zehn Defenses mit dem geringsten EPA-Wert pro Play, über 130 Plays. Er spielt nicht nur gegen schwache Gegner gut.</span><span class="en">1st in EPA and success rate (55.4%) against the ten defenses allowing the lowest EPA per play, on 130 plays. He doesn't just feast on weak opponents.</span></p></div>
-      <div class="card"><span class="big"><span data-n="0.539" data-d="3">0.539</span></span><h3><span class="de">EPA/Play gegen Man Coverage</span><span class="en">EPA/play against man coverage</span></h3><p><span class="de">Platz 1, 0,194 vor Josh Allen. Gegen Man Coverage müssen Wurf und Timing sitzen, da gibt es keine freien Zonen. Unter Pressure ist er ebenfalls Platz 1, wenn auch knapp.</span><span class="en">1st, 0.194 ahead of Josh Allen. Against man coverage the throw and timing have to be right, there are no open zones. He also ranks 1st under pressure, if narrowly.</span></p></div>
+<!-- ===== Abschnittsnavigation ===== -->
+<style>
+.m-toc { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.m-toc .wrap { display: flex; gap: 4px 26px; overflow-x: auto; scrollbar-width: none; }
+.m-toc .wrap::-webkit-scrollbar { display: none; }
+.m-toc a { flex: none; min-height: 50px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .2s; }
+.m-toc a:hover { color: var(--fg); }
+.m-toc a.on { color: var(--fg); border-bottom-color: var(--primary); }
+</style>
+<nav class="m-toc" aria-label="Abschnitte / Sections"><div class="wrap">
+  <a href="#duell"><span class="de">Duell</span><span class="en">Head to head</span></a>
+  <a href="#situationen"><span class="de">Situationen</span><span class="en">Situations</span></a>
+  <a href="#system"><span class="de">System-QB?</span><span class="en">System QB?</span></a>
+  <a href="#saison"><span class="de">Saisonverlauf</span><span class="en">Season</span></a>
+  <a href="#historie"><span class="de">Historie</span><span class="en">History</span></a>
+  <a href="#fazit"><span class="de">Fazit</span><span class="en">Verdict</span></a>
+</div></nav>
+
+<!-- ===== gemeinsame Abschnittsregeln ===== -->
+<style>
+.m-sec { padding-top: clamp(64px, 8vw, 104px); }
+.m-sec > .wrap { display: flex; flex-direction: column; gap: 24px; }
+.m-sh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 48px; align-items: end; border-bottom: 3px solid var(--fg); padding-bottom: 16px; }
+@media (max-width: 860px) { .m-sh { grid-template-columns: minmax(0, 1fr); } }
+.m-sh h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.05; letter-spacing: -0.02em; }
+.m-sh p { font-size: 17px; color: var(--muted); max-width: 56ch; }
+.m-panel { background: var(--tint); border-radius: var(--radius-2xl); padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.m-ctl { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+</style>
+
+<!-- ===== Duell ===== -->
+<style>
+.m-duel-score { display: flex; align-items: baseline; justify-content: center; gap: 18px; font-family: var(--serif); }
+.m-duel-score .n { font-size: clamp(44px, 7vw, 72px); line-height: 1; font-variant-numeric: tabular-nums; }
+.m-duel-score .n.p { color: var(--primary); }
+.m-duel-score .who { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--muted); }
+.m-duel-score .c { font-size: 40px; color: var(--muted); }
+.m-duel { display: flex; flex-direction: column; }
+.m-drow { display: grid; grid-template-columns: minmax(0, 1fr) 9.5em minmax(0, 1fr); align-items: center; gap: 12px; padding: 7px 0; border-top: 1px solid var(--border); }
+.m-drow:first-child { border-top: 0; }
+.m-dlab { text-align: center; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.m-dlab small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.m-dside { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.m-dside.l { flex-direction: row-reverse; }
+.m-dtrack { flex: 1; height: 18px; position: relative; }
+.m-dbar { position: absolute; top: 0; bottom: 0; width: 100%; border-radius: 4px; background: #B9B4A8; transition: transform .6s var(--ease-out); }
+.m-dside.l .m-dbar { right: 0; transform-origin: right; }
+.m-dside.r .m-dbar { left: 0; transform-origin: left; }
+.m-dside.l .m-dbar.win { background: var(--primary); }
+.m-dside.r .m-dbar.win { background: var(--fg); }
+.m-dval { min-width: 4.2em; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.m-dside.l .m-dval { text-align: right; }
+.m-dval.win { color: var(--fg); font-weight: 700; }
+.m-dval sup { font-size: 10px; color: var(--muted); font-weight: 500; margin: 0 2px; }
+.m-dhead { display: grid; grid-template-columns: minmax(0, 1fr) 9.5em minmax(0, 1fr); gap: 12px; font-weight: 700; font-size: 15px; }
+.m-dhead span:first-child { text-align: right; color: var(--primary); }
+@media (max-width: 560px) { .m-drow, .m-dhead { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; } .m-dlab { grid-column: 1 / -1; grid-row: 1; } .m-dlab small { display: inline; margin-left: 6px; } .m-dhead span:nth-child(2) { display: none; } .m-dval { min-width: 3.6em; font-size: 13px; } }
+details.m-more { border-top: 1px solid var(--border); padding-top: 6px; }
+details.m-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--primary); }
+.m-tw { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-xl); background: #fff; margin-top: 8px; }
+.m-tw table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.m-tw th, .m-tw td { padding: 10px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.m-tw th { background: var(--ink); color: var(--on-ink); font-weight: 700; font-size: 13px; border-bottom: 3px solid var(--gold-hi); }
+.m-tw th:first-child, .m-tw td:first-child { text-align: left; position: sticky; left: 0; }
+.m-tw td:first-child { background: #fff; }
+.m-tw tr.me td { background: #FBF3F4; } .m-tw tr.me td:first-child { color: var(--primary); font-weight: 700; }
+.m-tw td.best { font-weight: 700; box-shadow: inset 0 -3px 0 var(--primary); }
+.m-tw sup { color: var(--muted); font-size: 10px; margin-left: 2px; }
+</style>
+<section class="m-sec" id="duell" aria-labelledby="t-duell"><div class="wrap">
+  <div class="m-sh">
+    <h2 id="t-duell"><span class="de">Purdy gegen die MVP-Konkurrenz</span><span class="en">Purdy vs. the MVP field</span></h2>
+    <p><span class="de">Wähle einen Rivalen. Jede Zeile ist eine Kategorie, der längere Balken gewinnt. Burrow und Goff haben mehr Volumen, Purdy gewinnt fast alles, was pro Play gemessen wird.</span><span class="en">Pick a rival. Each row is a category, the longer bar wins. Burrow and Goff have more volume, Purdy wins nearly everything measured per play.</span></p>
+  </div>
+  <div class="m-panel">
+    <div class="m-ctl"><div class="m-chips" id="rivalPick" role="group" aria-label="Rivale / Rival"></div></div>
+    <div class="m-duel-score" aria-live="polite"><span class="who">Purdy</span><span class="n p" id="scoreP">0</span><span class="c">:</span><span class="n" id="scoreR">0</span><span class="who" id="scoreName"></span></div>
+    <div class="m-dhead"><span>Brock Purdy</span><span></span><span id="duelName"></span></div>
+    <div class="m-duel" id="duel"></div>
+    <p class="m-small"><span class="de">Hochgestellte Zahl = Rang unter allen 29 QBs. Bei INT und Sack-% gewinnt der niedrigere Wert. *QBR (ESPN) stammt aus dem QB-Passing-Dashboard mit anderem Datenstand (Purdy nach 341 Dropbacks), Rang unter 26 QBs.</span><span class="en">Superscript = rank among all 29 QBs. For INT and sack % the lower value wins. *QBR (ESPN) comes from the QB Passing dashboard with a different data cut (Purdy after 341 dropbacks), ranked among 26 QBs.</span></p>
+    <details class="m-more"><summary><span class="de">Alle sechs als Tabelle</span><span class="en">All six as a table</span></summary><div class="m-tw"><table id="rivals"></table></div></details>
+  </div>
+</div></section>
+
+<!-- ===== Situationen ===== -->
+<style>
+.m-sit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .m-sit { grid-template-columns: minmax(0, 1fr); } .m-detail { order: -1; } }
+.m-grp { display: flex; flex-direction: column; gap: 10px; }
+.m-grp + .m-grp { margin-top: 22px; }
+.m-grp h3 { font-family: var(--sans); font-size: 15px; font-weight: 700; }
+.m-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
+.m-tile { position: relative; text-align: left; padding: 10px 11px 9px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px; min-height: 84px; border: 1px solid transparent; font: inherit; cursor: pointer; transition: transform .15s var(--ease-out), box-shadow .15s; }
+.m-tile:hover { transform: translateY(-2px); }
+.m-tile:active { transform: scale(.98); }
+.m-tile[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--tint), 0 0 0 5px var(--gold-hi); }
+.m-tile .f { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.m-tile .v { margin-top: auto; font-family: var(--serif); font-size: 20px; line-height: 1.1; }
+.m-tile .x { font-size: 12px; opacity: .85; }
+.m-tile.t1 { background: var(--primary); color: #fff; }
+.m-tile.t2 { background: var(--ink); color: var(--on-ink); }
+.m-tile.t3 { background: #EFE3C4; color: var(--fg); }
+.m-tile.t4 { background: #fff; color: var(--fg); border-color: var(--border); }
+.m-tile.ss { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / .14) 0 6px, transparent 6px 12px); }
+.m-tile.t3.ss, .m-tile.t4.ss { background-image: repeating-linear-gradient(135deg, rgb(0 0 0 / .045) 0 6px, transparent 6px 12px); }
+.m-tile .w { position: absolute; top: 8px; right: 9px; font-size: 11px; font-weight: 700; opacity: .8; }
+.m-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.m-legend i { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--border); }
+.m-detail { position: sticky; top: 70px; background: var(--ink); color: var(--on-ink); border-radius: var(--radius-2xl); border-top: 4px solid var(--gold-hi); padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; }
+.m-detail .g { font-size: 13px; color: var(--gold-hi); font-weight: 600; }
+.m-detail h3 { font-size: 28px; line-height: 1.1; color: #fff; }
+.m-detail .big { font-family: var(--serif); font-size: 56px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.m-detail .rk { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; background: var(--primary); color: #fff; }
+.m-detail .rk.soft { background: var(--ink-line); color: var(--on-ink); }
+.m-detail .cmp { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.m-detail .cr { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 4em; gap: 10px; align-items: center; font-size: 13px; color: var(--on-ink-muted); }
+.m-detail .ct { height: 12px; background: var(--ink-2); border-radius: 4px; position: relative; overflow: hidden; }
+.m-detail .ct i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; background: #6B675F; transform-origin: left; transition: transform .6s var(--ease-out); }
+.m-detail .ct i.p { background: var(--primary); }
+.m-detail .cr b { text-align: right; color: #fff; font-variant-numeric: tabular-nums; font-weight: 600; }
+.m-detail .lead { font-size: 15px; color: var(--on-ink-muted); }
+.m-detail .lead b { color: var(--gold-hi); font-weight: 600; }
+.m-detail .warn { font-size: 13px; color: #A6A29A; border-top: 1px solid var(--ink-line); padding-top: 10px; }
+.m-tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.m-tally > div { border-top: 3px solid var(--fg); padding-top: 10px; }
+.m-tally .v { font-family: var(--serif); font-size: clamp(32px, 4vw, 44px); line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.m-tally .l { font-size: 14px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 560px) { .m-tally { gap: 10px; } .m-tally .l { font-size: 12px; } }
+</style>
+<section class="m-sec" id="situationen" aria-labelledby="t-sit"><div class="wrap">
+  <div class="m-sh">
+    <h2 id="t-sit"><span class="de">Egal welche Situation</span><span class="en">Whatever the situation</span></h2>
+    <p><span class="de">42 Refinement-Filter von Sumer Brain: Coverage, Pressure, Wurftiefe, Down, Spielstand und Formation. Tippe eine Kachel an, um Wert, Ligaschnitt und Vorsprung zu sehen.</span><span class="en">42 Sumer Brain refinement filters: coverage, pressure, throw depth, down, game state and formation. Tap a tile to see the value, league average and lead.</span></p>
+  </div>
+  <div class="m-tally">
+    <div><div class="v" id="tal1">23</div><div class="l" id="tal1l"></div></div>
+    <div><div class="v" id="tal5">33</div><div class="l" id="tal5l"></div></div>
+    <div><div class="v" id="talL">40</div><div class="l" id="talLl"></div></div>
+  </div>
+  <div class="m-sit">
+    <div class="m-panel">
+      <div class="m-ctl">
+        <div class="m-chips" id="sitMetric" role="group" aria-label="Metrik"></div>
+        <div class="m-legend"><span><i style="background:var(--primary);border-color:var(--primary)"></i><span class="de">Platz 1</span><span class="en">1st</span></span><span><i style="background:var(--ink);border-color:var(--ink)"></i><span class="de">2–5</span><span class="en">2nd–5th</span></span><span><i style="background:#EFE3C4"></i><span class="de">6–10</span><span class="en">6th–10th</span></span><span><i style="background:#fff"></i><span class="de">ab 11</span><span class="en">11th+</span></span><span><i style="background:repeating-linear-gradient(135deg,#ddd 0 3px,#fff 3px 6px)"></i><span class="de">unter 30 Plays</span><span class="en">under 30 plays</span></span></div>
+      </div>
+      <div id="tiles"></div>
     </div>
-  </section>
+    <aside class="m-detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div></section>
 
-  <!-- 5 Clutch -->
-  <section class="s" id="clutch">
-    <div class="section-head"><h2><span class="de">Wenn es zählt</span><span class="en">When it matters</span></h2><span class="n">05</span></div>
-    <p class="intro"><span class="de">In den Situationen, in denen Spiele entschieden werden, wird Purdy noch besser.</span><span class="en">In the situations that decide games, Purdy gets even better.</span></p>
-    <div class="cards">
-      <div class="card"><span class="big"><span data-n="0.794" data-d="3">0.794</span></span><h3><span class="de">4. Viertel, Spiel innerhalb von 8 Punkten</span><span class="en">4th quarter, within 8 points</span></h3><p><span class="de">EPA/Play, Platz 1 von 29 (39 Plays). Mehr als doppelt so hoch wie sein Saisonwert.</span><span class="en">EPA/play, 1st of 29 (39 plays). More than double his season mark.</span></p></div>
-      <div class="card"><span class="big"><span data-n="0.705" data-d="3">0.705</span></span><h3>Red Zone</h3><p><span class="de">EPA/Play, Platz 1, mit 0,286 Vorsprung auf Caleb Williams. Success Rate 62,7 %, ebenfalls Platz 1.</span><span class="en">EPA/play, 1st, 0.286 ahead of Caleb Williams. Success rate 62.7%, also 1st.</span></p></div>
-      <div class="card"><span class="big"><span data-n="0.398" data-d="3">0.398</span></span><h3><span class="de">3rd und 4th Down</span><span class="en">3rd and 4th down</span></h3><p><span class="de">EPA/Play, Platz 1, mit 0,177 Vorsprung auf Mahomes. Auf 3rd Down allein ebenfalls Platz 1 (0,367).</span><span class="en">EPA/play, 1st, 0.177 ahead of Mahomes. On 3rd down alone, also 1st (0.367).</span></p></div>
-      <div class="card"><span class="big"><span data-n="0.347" data-d="3">0.347</span></span><h3><span class="de">Im Rückstand</span><span class="en">When trailing</span></h3><p><span class="de">EPA/Play, Platz 1 vor Josh Allen. Wenn die 49ers zurückliegen, zieht Purdy sie heraus, statt einzubrechen.</span><span class="en">EPA/play, 1st ahead of Josh Allen. When the 49ers fall behind, Purdy pulls them out instead of collapsing.</span></p></div>
+<!-- ===== System-QB ===== -->
+<style>
+.m-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); }
+@media (max-width: 760px) { .m-facts { grid-template-columns: minmax(0, 1fr); } }
+.m-fact { padding: 28px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 18px; align-items: start; }
+.m-facts > .m-fact:nth-child(odd) { padding-right: 32px; }
+.m-facts > .m-fact:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--border); }
+@media (max-width: 760px) { .m-facts > .m-fact:nth-child(n) { padding-inline: 0; border-left: 0; } }
+@media (max-width: 460px) { .m-fact { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+.m-fact .big { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 50px); line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.m-fact h3 { font-size: 21px; line-height: 1.25; }
+.m-fact p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.m-split { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.m-split .sr { display: grid; grid-template-columns: 8.6em minmax(0, 1fr) 3.4em; gap: 10px; align-items: center; font-size: 13px; }
+.m-split .st { height: 12px; background: var(--tint); border-radius: 4px; position: relative; }
+.m-split .st i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--fg); }
+.m-split .st i.p { background: var(--primary); }
+.m-split b { text-align: right; font-variant-numeric: tabular-nums; }
+.m-split .air { display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; font-size: 12px; font-weight: 700; }
+.m-split .air span { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; }
+</style>
+<section class="m-sec" id="system" aria-labelledby="t-sys"><div class="wrap">
+  <div class="m-sh">
+    <h2 id="t-sys"><span class="de">„Nur ein System-QB?“</span><span class="en">“Just a system QB?”</span></h2>
+    <p><span class="de">Das häufigste Gegenargument: Shanahans Scheme und Yards nach dem Catch machen ihn gut. 2026 hält keiner dieser Punkte den Daten stand. Und in den Momenten, die Spiele entscheiden, legt er noch zu.</span><span class="en">The most common objection: Shanahan's scheme and yards after the catch make him look good. In 2026 none of that holds up. And in the moments that decide games, he gets even better.</span></p>
+  </div>
+  <div class="m-facts">
+    <div class="m-fact"><span class="big"><span data-n="53.2" data-d="1" data-u="1">53.2 %</span></span><div><h3><span class="de">seiner Yards kommen durch die Luft, Platz 1</span><span class="en">of his yards come through the air, 1st</span></h3><p><span class="de">Der höchste Air-Yards-Anteil aller 29 QBs. Seine Receiver tragen ihn nicht.</span><span class="en">The highest air-yards share of all 29 QBs. His receivers aren't carrying him.</span></p>
+      <div class="m-split" aria-hidden="true"><div class="air"><span style="width:53.2%;background:var(--primary);color:#fff">Air <span data-n="53.2" data-d="1" data-u="1"></span></span><span style="width:46.8%;background:var(--tint);color:var(--muted)">YAC <span data-n="46.8" data-d="1" data-u="1"></span></span></div></div></div></div>
+    <div class="m-fact"><span class="big"><span data-n="0.450" data-d="3">0.450</span></span><div><h3><span class="de">EPA/Play ohne Play Action, Platz 1</span><span class="en">EPA/play without play action, 1st</span></h3><p><span class="de">Mit Play Action, dem Herzstück des Shanahan-Systems, nur Platz 12. Seine besten Snaps sind die, bei denen das Scheme am wenigsten hilft.</span><span class="en">With play action, the heart of the Shanahan system, just 12th. His best snaps are the ones where the scheme helps least.</span></p>
+      <div class="m-split" aria-hidden="true"><div class="sr"><span>Pure Dropback</span><div class="st"><i class="p" style="width:100%"></i></div><b data-n="0.450" data-d="3"></b></div><div class="sr"><span>Play Action</span><div class="st"><i style="width:23.3%"></i></div><b data-n="0.105" data-d="3"></b></div></div></div></div>
+    <div class="m-fact"><span class="big"><span data-n="0.224" data-d="3">0.224</span></span><div><h3><span class="de">EPA/Play gegen Top-10-Defenses, Platz 1</span><span class="en">EPA/play vs top-10 defenses, 1st</span></h3><p><span class="de">Über 130 Plays gegen die zehn Defenses mit dem niedrigsten EPA-Wert pro Play, dazu Platz 1 in Success Rate (55,4 %).</span><span class="en">Over 130 plays against the ten defenses allowing the lowest EPA per play, plus 1st in success rate (55.4%).</span></p></div></div>
+    <div class="m-fact"><span class="big"><span data-n="0.539" data-d="3">0.539</span></span><div><h3><span class="de">EPA/Play gegen Man Coverage, Platz 1</span><span class="en">EPA/play vs man coverage, 1st</span></h3><p><span class="de">0,194 vor Josh Allen. Gegen Man gibt es keine freien Zonen, Wurf und Timing müssen sitzen.</span><span class="en">0.194 ahead of Josh Allen. Against man there are no open zones, throw and timing have to be right.</span></p></div></div>
+    <div class="m-fact"><span class="big"><span data-n="0.794" data-d="3">0.794</span></span><div><h3><span class="de">EPA/Play im 4. Viertel knapper Spiele, Platz 1</span><span class="en">EPA/play in the 4th quarter of close games, 1st</span></h3><p><span class="de">Spielstand innerhalb von 8 Punkten, 39 Plays. Mehr als doppelt so hoch wie sein Saisonwert.</span><span class="en">Score within 8 points, 39 plays. More than double his season mark.</span></p></div></div>
+    <div class="m-fact"><span class="big"><span data-n="0.705" data-d="3">0.705</span></span><div><h3><span class="de">EPA/Play in der Red Zone, Platz 1</span><span class="en">EPA/play in the red zone, 1st</span></h3><p><span class="de">0,286 vor Caleb Williams. Dazu Platz 1 auf Late Downs (0,398) und im Rückstand (0,347).</span><span class="en">0.286 ahead of Caleb Williams. Also 1st on late downs (0.398) and when trailing (0.347).</span></p></div></div>
+  </div>
+</div></section>
+
+<!-- ===== Saisonverlauf ===== -->
+<style>
+.m-plot { position: relative; width: 100%; }
+.m-plot svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.m-plot text { font-family: var(--sans); fill: var(--muted); font-size: 12px; }
+@keyframes mgrow2 { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+</style>
+<section class="m-sec" id="saison" aria-labelledby="t-saison"><div class="wrap">
+  <div class="m-sh">
+    <h2 id="t-saison"><span class="de">Woche für Woche</span><span class="en">Week after week</span></h2>
+    <p><span class="de">10 von 12 Spielen mit positivem EPA, sechs über seinem eigenen ligabesten Schnitt. Die einzige Niederlage, Week 7 in Atlanta, war eines der beiden schwächeren Spiele.</span><span class="en">Positive EPA in 10 of 12 games, six above his own league-best average. The only loss, Week 7 at Atlanta, was one of the two weaker games.</span></p>
+  </div>
+  <div class="m-panel">
+    <div class="m-ctl"><div class="m-chips" id="gameMetric" role="group" aria-label="Metrik"></div></div>
+    <div class="m-plot" id="games"><div class="m-tip"></div></div>
+    <p class="m-small"><span class="de">Gestrichelte Linie: sein Saisonschnitt. Rot: über dem Schnitt, grau: Niederlage. Zeigen oder antippen für Details. Quelle: Sumer Brain.</span><span class="en">Dashed line: his season average. Red: above average, grey: loss. Hover or tap for details. Source: Sumer Brain.</span></p>
+  </div>
+</div></section>
+
+<!-- ===== Historie ===== -->
+<style>
+.m-rank { display: flex; flex-direction: column; gap: 3px; }
+.m-rank .r { display: grid; grid-template-columns: 2.2em 9em minmax(0, 1fr); align-items: center; gap: 10px; font-size: 14px; }
+.m-rank .r .p { color: var(--gold); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.m-rank .r .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-rank .r.me .nm { font-weight: 700; color: var(--primary); }
+.m-rank .bt { position: relative; height: 18px; }
+.m-rank .bt i { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 3px; background: #3B3833; transform-origin: left; animation: mgrow .7s var(--ease-out) both; }
+.m-rank .r.me .bt i { background: var(--primary); }
+.m-rank .bt b { position: absolute; top: 0; font-size: 12px; font-weight: 700; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@keyframes mgrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 560px) { .m-rank .r { grid-template-columns: 2em 7em minmax(0, 1fr); font-size: 13px; } }
+.m-two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .m-two { grid-template-columns: minmax(0, 1fr); } }
+.m-panel h3 { font-size: 22px; line-height: 1.2; }
+.m-legend2 { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.m-legend2 i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+</style>
+<section class="m-sec" id="historie" aria-labelledby="t-hist"><div class="wrap">
+  <div class="m-sh">
+    <h2 id="t-hist"><span class="de">Eine MVP-Saison, auch historisch</span><span class="en">An MVP season, historically too</span></h2>
+    <p><span class="de">Seit 2000 gibt es 790 qualifizierte QB-Saisons. Purdys 2026 liegt in EPA/Play auf Platz 6, in Passer Rating und Success Rate auf Platz 4. Von den MVP-Saisons seit 2001 waren nur vier effizienter.</span><span class="en">There are 790 qualified QB seasons since 2000. Purdy's 2026 ranks 6th in EPA/play and 4th in passer rating and success rate. Only four MVP seasons since 2001 were more efficient.</span></p>
+  </div>
+  <div class="m-two">
+    <div class="m-panel">
+      <div class="m-ctl"><h3><span class="de">Neben allen QB-MVPs seit 2001</span><span class="en">Next to every QB MVP since 2001</span></h3><div class="m-chips" id="histMetric" role="group" aria-label="Metrik"></div></div>
+      <div class="m-rank" id="mvp"></div>
+      <p class="m-small hnote" hidden><span class="de">Achse beginnt bei 45 %.</span><span class="en">Axis starts at 45%.</span></p>
     </div>
-  </section>
-
-  <!-- 6 Konstanz -->
-  <section class="s" id="konstanz">
-    <div class="section-head"><h2><span class="de">Woche für Woche</span><span class="en">Week after week</span></h2><span class="n">06</span></div>
-    <p class="intro"><span class="de">In 10 von 12 Spielen hatte Purdy einen positiven EPA-Wert. Die einzige Niederlage (Week 7 in Atlanta) war eines der beiden schwächeren Spiele. In sechs Spielen lag er über seinem eigenen, ligabesten Saisonschnitt.</span><span class="en">Purdy posted positive EPA in 10 of 12 games. The only loss (Week 7 at Atlanta) was one of the two weaker games. In six games he topped his own league-best season average.</span></p>
-    <div class="panel"><div class="mchart" id="games"><div class="tip"></div></div>
-      <p class="small"><span class="de">EPA/Play pro Spiel. Gestrichelte Linie: sein Saisonschnitt (0,362). Bewegen oder tippen für Details. Quelle: Sumer Brain.</span><span class="en">EPA/play per game. Dashed line: his season average (0.362). Hover or tap for details. Source: Sumer Brain.</span></p></div>
-  </section>
-
-  <!-- 7 Historie -->
-  <section class="s" id="historie">
-    <div class="section-head"><h2><span class="de">Historisch: eine MVP-Saison</span><span class="en">Historically: an MVP season</span></h2><span class="n">07</span></div>
-    <p class="intro"><span class="de">Im QB-Passing-Datensatz seit 2000 (790 qualifizierte Saisons) liegt Purdys 2026 in EPA/Play auf Platz 6. Unter allen MVP-Saisons von Quarterbacks seit 2001 waren nur vier effizienter, in Success Rate sogar nur zwei: Brady 2007 und Manning 2004.</span><span class="en">In the QB Passing dataset since 2000 (790 qualified seasons), Purdy's 2026 ranks 6th in EPA/play. Among all quarterback MVP seasons since 2001, only four were more efficient, and in success rate only two: Brady 2007 and Manning 2004.</span></p>
-    <div class="tally">
-      <div><div class="v">6.</div><div class="l"><span class="de">von 790 Saisons in EPA/Play seit 2000</span><span class="en">of 790 seasons in EPA/play since 2000</span></div></div>
-      <div><div class="v">4.</div><div class="l"><span class="de">in Passer Rating seit 2000, hinter Rodgers 2011 und 2020 sowie Manning 2004</span><span class="en">in passer rating since 2000, behind Rodgers 2011 and 2020 and Manning 2004</span></div></div>
-      <div><div class="v">4.</div><div class="l"><span class="de">in Success Rate seit 2000</span><span class="en">in success rate since 2000</span></div></div>
+    <div class="m-panel">
+      <h3><span class="de">Effizienz und Konstanz</span><span class="en">Efficiency and consistency</span></h3>
+      <div class="m-legend2"><span><i style="background:#B9B4A8"></i><span class="de">alle 790 Saisons</span><span class="en">all 790 seasons</span></span><span><i style="background:#111"></i><span class="de">MVP-Saisons</span><span class="en">MVP seasons</span></span><span><i style="background:var(--primary)"></i>Purdy 2026</span></div>
+      <div class="m-plot" id="scat"><div class="m-tip"></div></div>
+      <p class="m-small"><span class="de">Rechts: mehr Punkte pro Play. Oben: häufiger erfolgreich. MVP-Punkte zeigen oder antippen.</span><span class="en">Right: more points per play. Up: succeeds more often. Hover or tap MVP dots.</span></p>
+      <h3 style="margin-top:8px"><span class="de">Purdys eigene Entwicklung</span><span class="en">Purdy's own progression</span></h3>
+      <div class="m-rank" id="own"></div>
+      <p class="m-small"><span class="de">2025* nicht qualifiziert (zu wenige Dropbacks).</span><span class="en">2025* did not qualify (too few dropbacks).</span></p>
     </div>
-    <div class="panel">
-      <div class="ctl"><div class="seg" id="hseg" role="group" aria-label="Metrik"><button type="button" data-h="epa" aria-pressed="true">EPA/Play</button><button type="button" data-h="sr" aria-pressed="false">Success Rate</button></div>
-        <span class="small hnote" hidden><span class="de">Achse beginnt bei 45 %</span><span class="en">Axis starts at 45%</span></span></div>
-      <div class="rank" id="mvp"></div>
-      <p class="small"><span class="de">Alle QB-MVP-Saisons seit 2001 im Vergleich zu Purdy 2026. Bei geteilten Titeln (2003) sind beide QBs enthalten. Quelle: QB-Passing-Dashboard (nextlevelstats.com). Dort steht Purdy 2026 bei 0,336 EPA/Play und 56,6 % Success Rate nach 341 Dropbacks. Diese Werte nutzen wir hier, damit alle Saisons aus derselben Quelle stammen.</span><span class="en">Every QB MVP season since 2001 compared with Purdy 2026. Shared awards (2003) include both QBs. Source: QB Passing dashboard (nextlevelstats.com). There, Purdy 2026 stands at 0.336 EPA/play and a 56.6% success rate after 341 dropbacks. We use those figures here so every season comes from the same source.</span></p></div>
-    <div class="panel"><div class="rank" id="own"></div>
-      <p class="small"><span class="de">Purdys eigene Entwicklung (gleiche Quelle). 2022 und 2025 nicht qualifiziert (zu wenige Dropbacks); 2025 ist zur Einordnung trotzdem gezeigt.</span><span class="en">Purdy's own progression (same source). 2022 and 2025 did not qualify (too few dropbacks); 2025 is still shown for context.</span></p></div>
-    <div class="panel">
-      <h3 style="font-size:24px;line-height:1.2"><span class="de">Effizienz und Konstanz: Purdy 2026 oben rechts</span><span class="en">Efficiency and consistency: Purdy 2026 in the top right</span></h3>
-      <div class="legend"><span><i style="background:#B9B4A8;border-color:#B9B4A8;border-radius:50%"></i><span class="de">alle 790 qualifizierten Saisons seit 2000</span><span class="en">all 790 qualified seasons since 2000</span></span><span><i style="background:#111;border-color:#111;border-radius:50%"></i><span class="de">QB-MVP-Saisons</span><span class="en">QB MVP seasons</span></span><span><i style="background:var(--primary);border-color:var(--primary);border-radius:50%"></i>Purdy 2026</span></div>
-      <div class="mchart" id="scat"><div class="tip"></div></div>
-      <p class="small"><span class="de">Je weiter rechts, desto mehr Punkte pro Play. Je weiter oben, desto häufiger ist ein Play erfolgreich. Fahr mit der Maus über einen MVP-Punkt oder tippe ihn an, dann siehst du Saison und Werte. Quelle: QB-Passing-Dashboard (nextlevelstats.com).</span><span class="en">Further right means more points per play. Higher up means plays succeed more often. Hover or tap an MVP dot to see the season and values. Source: QB Passing dashboard (nextlevelstats.com).</span></p></div>
-  </section>
+  </div>
+  <p class="m-small"><span class="de">Historische Werte aus dem QB-Passing-Dashboard (nextlevelstats.com). Dort steht Purdy 2026 bei 0,336 EPA/Play und 56,6 % Success Rate nach 341 Dropbacks; diese Werte nutzen wir hier, damit alle Saisons aus derselben Quelle stammen. Bei geteilten Titeln (2003) sind beide QBs enthalten.</span><span class="en">Historical values from the QB Passing dashboard (nextlevelstats.com). There, Purdy 2026 stands at 0.336 EPA/play and a 56.6% success rate after 341 dropbacks; we use those so every season comes from the same source. Shared awards (2003) include both QBs.</span></p>
+</div></section>
 
-</div>
-
-<section class="verdict" aria-labelledby="fazit"><div class="wrap">
-  <h2 id="fazit"><span class="de">Der effizienteste Quarterback der Saison, <span class="hl">mit Abstand.</span></span><span class="en">The most efficient quarterback of the season, <span class="hl">by a distance.</span></span></h2>
+<!-- ===== Fazit ===== -->
+<style>
+.m-verdict { margin-top: clamp(72px, 9vw, 112px); background: var(--primary); color: #fff; }
+.m-verdict .wrap { padding-block: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+@media (max-width: 860px) { .m-verdict .wrap { grid-template-columns: minmax(0, 1fr); } }
+.m-verdict h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.02em; }
+.m-verdict ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.m-verdict li { padding: 14px 0; border-top: 1px solid rgb(255 255 255 / .3); font-size: 17px; color: rgb(255 255 255 / .9); }
+.m-verdict li:first-child { border-top: 0; padding-top: 0; }
+.m-verdict li b { color: #fff; font-weight: 700; }
+details.m-src { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 6px; }
+details.m-src summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--primary); }
+details.m-src dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 14px; margin: 10px 0 0; }
+details.m-src dt { font-weight: 700; } details.m-src dd { margin: 0; color: var(--muted); }
+@media (max-width: 600px) { details.m-src dl { grid-template-columns: minmax(0, 1fr); } details.m-src dd { margin-bottom: 8px; } }
+</style>
+<section class="m-verdict" id="fazit" aria-labelledby="t-fazit"><div class="wrap">
+  <h2 id="t-fazit"><span class="de">Der effizienteste Quarterback der Saison, mit Abstand.</span><span class="en">The most efficient quarterback of the season, by a distance.</span></h2>
   <ul>
-    <li><span class="de"><b>Platz 1</b> in EPA/Play, Success Rate, Passer Rating, ANY/A, Y/A, Completion Rate und TD:INT</span><span class="en"><b>1st</b> in EPA/play, success rate, passer rating, ANY/A, Y/A, completion rate and TD:INT</span></li>
+    <li><span class="de"><b>Platz 1</b> in EPA/Play, Success Rate, Passer Rating, QBR, ANY/A, Y/A, Completion Rate und TD:INT</span><span class="en"><b>1st</b> in EPA/play, success rate, passer rating, QBR, ANY/A, Y/A, completion rate and TD:INT</span></li>
     <li><span class="de"><b>23 von 42</b> Situationsfiltern auf Platz 1 in EPA/Play, 29 in Success Rate</span><span class="en"><b>1st in 23 of 42</b> situational filters in EPA/play, 29 in success rate</span></li>
-    <li><span class="de"><b>Kein System-Produkt:</b> höchster Air-Yards-Anteil der Liga, Platz 1 ohne Play Action und gegen Top-10-Defenses</span><span class="en"><b>Not a system product:</b> league-high air-yards share, 1st without play action and against top-10 defenses</span></li>
+    <li><span class="de"><b>Kein System-Produkt:</b> höchster Air-Yards-Anteil, Platz 1 ohne Play Action und gegen Top-10-Defenses</span><span class="en"><b>Not a system product:</b> highest air-yards share, 1st without play action and against top-10 defenses</span></li>
     <li><span class="de"><b>Clutch:</b> Platz 1 im 4. Viertel knapper Spiele, in der Red Zone und auf Late Downs</span><span class="en"><b>Clutch:</b> 1st in the 4th quarter of close games, in the red zone and on late downs</span></li>
-    <li><span class="de"><b>11–1</b> in seinen Starts und eine Effizienz auf dem Niveau der besten MVP-Saisons seit 2000</span><span class="en"><b>11–1</b> in his starts, with efficiency on par with the best MVP seasons since 2000</span></li>
+    <li><span class="de"><b>11–1</b> in seinen Starts, mit einer Effizienz auf dem Niveau der besten MVP-Saisons seit 2000</span><span class="en"><b>11–1</b> in his starts, with efficiency on par with the best MVP seasons since 2000</span></li>
   </ul>
 </div></section>
 
 <div class="wrap">
-  <details class="src">
+  <details class="m-src">
     <summary><span class="de">Methodik und Quellen</span><span class="en">Method and sources</span></summary>
     <dl>
-      <dt>Sumer Brain</dt><dd><span class="de">Alle Werte für 2026 (Abschnitte 01 bis 06), abgefragt über SumerSports am 14.12.2026. Regular Season bis Week 14, Vergleichsgruppe 29 QBs mit mindestens 250 Dropbacks. Dropbacks = Pässe, Sacks und Scrambles mit EPA-Wert, ohne Special Teams und durch Strafen annullierte Plays. Success Rate = Anteil der Plays mit EPA über 0.</span><span class="en">All 2026 figures (sections 01 to 06), queried via SumerSports on Dec 14, 2026. Regular season through Week 14, pool of 29 QBs with at least 250 dropbacks. Dropbacks = passes, sacks and scrambles with an EPA value, excluding special teams and penalty-nullified plays. Success rate = share of plays with EPA above 0.</span></dd>
-      <dt><span class="de">Filter</span><span class="en">Filters</span></dt><dd><span class="de">Jeder Filter einzeln angewendet. Ränge beziehen sich auf alle QBs mit Plays im jeweiligen Filter. Filter unter 30 Plays sind gekennzeichnet.</span><span class="en">Each filter applied on its own. Ranks are among all QBs with plays in that filter. Filters under 30 plays are marked.</span></dd>
-      <dt><span class="de">Historie</span><span class="en">History</span></dt><dd><span class="de">Abschnitt 07 nutzt das <a href="https://niners-faithful-europe.github.io/de/stat-sheet/qb-passing/">QB-Passing-Dashboard</a> mit Daten von nextlevelstats.com (2000 bis 2026). Die EPA-Modelle von Sumer und nextlevelstats unterscheiden sich leicht, deshalb werden die Quellen nicht gemischt.</span><span class="en">Section 07 uses the <a href="https://niners-faithful-europe.github.io/en/stat-sheet/qb-passing/">QB Passing dashboard</a> with data from nextlevelstats.com (2000 to 2026). Sumer's and nextlevelstats' EPA models differ slightly, so the sources are not mixed.</span></dd>
-      <dt><span class="de">Nicht verfügbar</span><span class="en">Not available</span></dt><dd><span class="de">CPOE nach Sumer, Turnover-Worthy Plays, Big-Time Throws und Game-Winning Drives lagen in der Abfrage nicht vor.</span><span class="en">Sumer CPOE, turnover-worthy plays, big-time throws and game-winning drives were not available in the query.</span></dd>
+      <dt>Sumer Brain</dt><dd><span class="de">Alle Werte für 2026, abgefragt über SumerSports am 14.12.2026. Regular Season bis Week 14, Vergleichsgruppe 29 QBs mit mindestens 250 Dropbacks. Dropbacks = Pässe, Sacks und Scrambles mit EPA-Wert, ohne Special Teams und durch Strafen annullierte Plays. Success Rate = Anteil der Plays mit EPA über 0. Ligaschnitt = alle Plays der Vergleichsgruppe zusammen, Purdy eingeschlossen.</span><span class="en">All 2026 figures, queried via SumerSports on Dec 14, 2026. Regular season through Week 14, pool of 29 QBs with at least 250 dropbacks. Dropbacks = passes, sacks and scrambles with an EPA value, excluding special teams and penalty-nullified plays. Success rate = share of plays with EPA above 0. League average = all pool plays pooled, Purdy included.</span></dd>
+      <dt><span class="de">Kopfgrafik</span><span class="en">Top graphic</span></dt><dd><span class="de">Die gestrichelte Linie ist der einfache Schnitt der 29 QBs in der jeweiligen Kennzahl.</span><span class="en">The dashed line is the simple mean of the 29 QBs in that metric.</span></dd>
+      <dt><span class="de">Filter</span><span class="en">Filters</span></dt><dd><span class="de">Jeder Filter einzeln angewendet. Ränge beziehen sich auf alle QBs mit Plays im Filter. Filter unter 30 Plays sind gekennzeichnet.</span><span class="en">Each filter applied on its own. Ranks are among all QBs with plays in the filter. Filters under 30 plays are marked.</span></dd>
+      <dt>QBR</dt><dd><span class="de">ESPN QBR aus dem QB-Passing-Dashboard, anderer Datenstand.</span><span class="en">ESPN QBR from the QB Passing dashboard, different data cut.</span></dd>
+      <dt><span class="de">Historie</span><span class="en">History</span></dt><dd><span class="de"><a href="https://niners-faithful-europe.github.io/de/stat-sheet/qb-passing/">QB-Passing-Dashboard</a> mit Daten von nextlevelstats.com (2000 bis 2026). Die EPA-Modelle von Sumer und nextlevelstats unterscheiden sich leicht, deshalb werden die Quellen nicht gemischt.</span><span class="en"><a href="https://niners-faithful-europe.github.io/en/stat-sheet/qb-passing/">QB Passing dashboard</a> with data from nextlevelstats.com (2000 to 2026). Sumer's and nextlevelstats' EPA models differ slightly, so the sources are not mixed.</span></dd>
     </dl>
   </details>
 </div>
