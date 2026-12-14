@@ -1,0 +1,15 @@
+{
+  "id": "nfl-stats",
+  "status": "entwurf",
+  "date": "2026-12-14",
+  "title_de": "NFL Stats",
+  "title_en": "",
+  "teaser_de": "EPA-Statistiken zu Teams, Quarterbacks, Rushing, Receiving und Spielen seit 2018, mit Filtern nach Week, Down und Win Probability",
+  "teaser_en": "",
+  "link_de": "https://cp7.beer/projects/nfl-stats/",
+  "link_en": "",
+  "fmt": "grafik",
+  "rub": "spieler",
+  "aut": "CP",
+  "src": "cp7"
+}
