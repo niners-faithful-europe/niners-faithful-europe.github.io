@@ -12,6 +12,7 @@ P = os.environ.get('NFE_BASE', '').rstrip('/')
 
 PAGES = {'kickoff': '', 'playbook': 'playbook/', 'stats': 'stat-sheet/', 'lineup': 'line-up/', 'roster': 'roster/', 'plan': 'game-plan/'}
 QBP = 'stat-sheet/qb-passing/'  # interaktives QB-Passing-Dashboard
+MVP = 'stat-sheet/purdy-mvp/'   # Der MVP-Case für Brock Purdy 2026
 def url(lang, key): return f'{P}/{lang}/{PAGES[key]}'
 
 T = {
@@ -257,13 +258,13 @@ def stats(lang):
                  alt='Balkendiagramm: Brock Purdy führt mit 8,00 vor Patrick Mahomes (7,39), Lamar Jackson (7,32), Peyton Manning (7,17) und Aaron Rodgers (7,14).',
                  src='Quelle: Pro Football Reference  |  Datenstand: 20. Oktober 2026', note='Purdys Vorsprung von 0,61 auf Mahomes ist fast so groß wie der Abstand zwischen Mahomes auf Platz 2 und Russell Wilson auf Platz 16. Die 1.500er-Marke hat er aber erst im Oktober 2026 überschritten.',
                  credit='Beim Teilen bitte die Quelle nennen: Niners Faithful Europe, Chris Pracher, mit Link zu dieser Seite.', copy='Link kopieren', copied='Link kopiert', more='Zur Analyse', table='Daten als Tabelle', col='Quarterback',
-                 inter='Interaktive Grafiken', c0t='QB Passing 2000–2026', c0='Rating, QBR, EPA, CPOE und mehr für jede qualifizierte QB-Saison seit 2000: Saisons vergleichen, Epochen über den Saisonmedian einordnen, eigene Diagramme bauen.', c1='Karriere-QBR aller Quarterbacks mit mehr als 1.500 Pässen seit 2006, mit Streudiagramm und Saisonverlauf.', c2='Success Rate, Explosive Rate und EPA/Play als Index für alle 32 Teams, mit verstellbarer Gewichtung.', open='Öffnen'),
+                 inter='Interaktive Grafiken', cmt='Der MVP-Case für Brock Purdy', cm='EPA/Play, Success Rate, 42 Situationsfilter und der Vergleich mit allen MVP-Saisons seit 2001: Purdys Saison 2026 in Zahlen.', c0t='QB Passing 2000–2026', c0='Rating, QBR, EPA, CPOE und mehr für jede qualifizierte QB-Saison seit 2000: Saisons vergleichen, Epochen über den Saisonmedian einordnen, eigene Diagramme bauen.', c1='Karriere-QBR aller Quarterbacks mit mehr als 1.500 Pässen seit 2006, mit Streudiagramm und Saisonverlauf.', c2='Success Rate, Explosive Rate und EPA/Play als Index für alle 32 Teams, mit verstellbarer Gewichtung.', open='Öffnen'),
       'en': dict(title='Stat Sheet', intro='Stat graphics with a short explanation, made for sharing. Every graphic names its source and data date.',
                  ct='The all-time ANY/A leaderboard', cs='Adjusted net yards per pass attempt, career, minimum 1,500 attempts',
                  alt='Bar chart: Brock Purdy leads with 8.00 ahead of Patrick Mahomes (7.39), Lamar Jackson (7.32), Peyton Manning (7.17) and Aaron Rodgers (7.14).',
                  src='Source: Pro Football Reference  |  Data as of: October 20, 2026', note='Purdy’s margin of 0.61 over Mahomes is almost as large as the gap between Mahomes in second and Russell Wilson in 16th. He only passed the 1,500-attempt mark in October 2026, though.',
                  credit='When sharing, please credit Niners Faithful Europe, Chris Pracher, with a link to this page.', copy='Copy link', copied='Link copied', more='Read the analysis', table='Data as a table', col='Quarterback',
-                 inter='Interactive graphics', c0t='QB Passing 2000–2026', c0='Rating, QBR, EPA, CPOE and more for every qualified QB season since 2000: compare seasons, place eras against the season median, build your own charts.', c1='Career QBR of every quarterback with more than 1,500 passes since 2006, with scatter plot and season view.', c2='Success rate, explosive rate and EPA/play as an index for all 32 teams, with adjustable weights.', open='Open'),
+                 inter='Interactive graphics', cmt='The MVP case for Brock Purdy', cm='EPA/play, success rate, 42 situational filters and a comparison with every MVP season since 2001: Purdy’s 2026 season in numbers.', c0t='QB Passing 2000–2026', c0='Rating, QBR, EPA, CPOE and more for every qualified QB season since 2000: compare seasons, place eras against the season median, build your own charts.', c1='Career QBR of every quarterback with more than 1,500 passes since 2006, with scatter plot and season view.', c2='Success rate, explosive rate and EPA/play as an index for all 32 teams, with adjustable weights.', open='Open'),
     }[lang]
     body = f'''<main id="main" class="wrap page">
 <h1 class="page-title">{L['title']}</h1><p class="lead-text">{L['intro']}</p>
@@ -280,6 +281,7 @@ def stats(lang):
 </div>
 <section style="margin-top:88px"><div class="section-head"><h2>{L['inter']}</h2></div>
 <div class="cards">
+<a class="card spot" href="{P}/{lang}/{MVP}"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>{L['cmt']}</h3><p>{L['cm']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
 <a class="card spot" href="{P}/{lang}/{QBP}"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>{L['c0t']}</h3><p>{L['c0']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
 <a class="card spot" href="https://cp7.beer/projects/qbr-career-stats/" rel="noopener" target="_blank"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>QBR Career Stats</h3><p>{L['c1']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
 <a class="card spot" href="https://cp7.beer/projects/supplex-index-2026/" rel="noopener" target="_blank"><span class="meta"><b>{FMT['grafik'][i]}</b>  |  Chris Pracher, cp7</span><h3>SUPPLEX+ Index 2026</h3><p>{L['c2']}</p><span class="meta" style="color:var(--primary);font-weight:600">{L['open']} {ARROW}</span></a>
@@ -425,6 +427,15 @@ def qb_passing(lang):
             f'<script src="{P}/assets/qb-passing.js"></script>\n<script>window.NFL_START();</script>\n')
     return page(lang, 'stats', L[0], L[1], body, path=QBP)
 
+# ---------------- MVP-Case Brock Purdy ----------------
+MVP_DIR = os.path.join(HERE, 'purdy-mvp')
+def purdy_mvp(lang):
+    L = {'de': ('Der MVP-Case für Brock Purdy', 'Brock Purdy 2026: Platz 1 in EPA/Play, Success Rate, Passer Rating und ANY/A. Der MVP-Case in Zahlen.'),
+         'en': ('The MVP case for Brock Purdy', 'Brock Purdy 2026: 1st in EPA/play, success rate, passer rating and ANY/A. The MVP case in numbers.')}[lang]
+    html = open(os.path.join(MVP_DIR, 'body.html'), encoding='utf-8').read()
+    body = (f'<link rel="stylesheet" href="{P}/assets/purdy-mvp.css">\n' + html + f'<script src="{P}/assets/purdy-mvp.js"></script>\n')
+    return page(lang, 'stats', L[0], L[1], body, path=MVP)
+
 # ---------------- Ausgabe ----------------
 if os.path.isdir(OUT):
     for name in os.listdir(OUT):
@@ -438,6 +449,8 @@ shutil.copy(os.path.join(QBP_DIR, 'dashboard.css'), os.path.join(OUT, 'assets', 
 shutil.copy(os.path.join(QBP_DIR, 'runtime.js'), os.path.join(OUT, 'assets', 'qb-passing-runtime.js'))
 shutil.copy(os.path.join(QBP_DIR, 'dashboard.js'), os.path.join(OUT, 'assets', 'qb-passing.js'))
 open(os.path.join(OUT, 'assets', 'qb-passing-data.js'), 'w', encoding='utf-8').write(qb_passing_data())
+shutil.copy(os.path.join(MVP_DIR, 'mvp.css'), os.path.join(OUT, 'assets', 'purdy-mvp.css'))
+shutil.copy(os.path.join(MVP_DIR, 'mvp.js'), os.path.join(OUT, 'assets', 'purdy-mvp.js'))
 for lang in ('de', 'en'):
     for a in ART:
         if has_en(a) or (lang == 'de' and a.get('body_de') and not a['de']):
@@ -448,6 +461,8 @@ for lang in ('de', 'en'):
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn(lang))
     d = os.path.join(OUT, lang, QBP); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(qb_passing(lang))
+    d = os.path.join(OUT, lang, MVP); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(purdy_mvp(lang))
 # Redaktion: Sveltia CMS unter /admin/
 shutil.copytree(os.path.join(ROOT, 'admin'), os.path.join(OUT, 'admin'))
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(f'''<!doctype html>
