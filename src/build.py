@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import hashlib
 """Erzeugt das Provisorium von Niners Faithful Europe als statische Seiten (DE und EN)."""
 import json, os, re, shutil, sys
 from figs import fig
@@ -433,7 +434,8 @@ def purdy_mvp(lang):
     L = {'de': ('Der MVP-Case für Brock Purdy', 'Brock Purdy 2026: Platz 1 in EPA/Play, Success Rate, Passer Rating und ANY/A. Der MVP-Case in Zahlen.'),
          'en': ('The MVP case for Brock Purdy', 'Brock Purdy 2026: 1st in EPA/play, success rate, passer rating and ANY/A. The MVP case in numbers.')}[lang]
     html = open(os.path.join(MVP_DIR, 'body.html'), encoding='utf-8').read()
-    body = (f'<link rel="stylesheet" href="{P}/assets/purdy-mvp.css">\n' + html + f'<script src="{P}/assets/purdy-mvp.js"></script>\n')
+    v = hashlib.md5(b''.join(open(os.path.join(MVP_DIR, f), 'rb').read() for f in ('mvp.css', 'mvp.js'))).hexdigest()[:8]
+    body = (f'<link rel="stylesheet" href="{P}/assets/purdy-mvp.css?v={v}">\n' + html + f'<script src="{P}/assets/purdy-mvp.js?v={v}"></script>\n')
     return page(lang, 'stats', L[0], L[1], body, path=MVP)
 
 # ---------------- Ausgabe ----------------
