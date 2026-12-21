@@ -66,6 +66,7 @@
 .m-toc a.on { color: var(--fg); border-bottom-color: var(--primary); }
 </style>
 <nav class="m-toc" aria-label="Abschnitte / Sections"><div class="wrap">
+  <a href="#quellen"><span class="de">Quellen</span><span class="en">Sources</span></a>
   <a href="#duell"><span class="de">Duell</span><span class="en">Head to head</span></a>
   <a href="#situationen"><span class="de">Situationen</span><span class="en">Situations</span></a>
   <a href="#system"><span class="de">System-QB?</span><span class="en">System QB?</span></a>
@@ -86,6 +87,35 @@
 .m-panel { background: var(--tint); border-radius: var(--radius-2xl); padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .m-ctl { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 </style>
+
+<!-- ===== Quellen-Check ===== -->
+<style>
+.m-src4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: -24px; }
+@media (max-width: 900px) { .m-src4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .m-src4 { grid-template-columns: minmax(0, 1fr); } }
+.m-src4 > div { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.m-src4 > div + div { padding-left: 20px; border-left: 1px solid var(--border); }
+@media (max-width: 900px) { .m-src4 > div:nth-child(odd) { padding-left: 0; border-left: 0; } }
+@media (max-width: 460px) { .m-src4 > div { padding-left: 0 !important; border-left: 0 !important; } }
+.m-src4 .q { font-size: 14px; font-weight: 700; }
+.m-src4 .m { font-size: 13px; color: var(--muted); }
+.m-src4 .v { font-family: var(--serif); font-size: clamp(34px, 3.8vw, 44px); line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.m-src4 .g { font-size: 14px; }
+.m-src4 .g b { font-weight: 700; }
+</style>
+<section class="m-sec" id="quellen" aria-labelledby="t-quellen"><div class="wrap">
+  <div class="m-sh">
+    <h2 id="t-quellen"><span class="de">Vier Quellen, viermal Platz 1</span><span class="en">Four sources, four times No. 1</span></h2>
+    <p><span class="de">Jedes Statistik-Modell rechnet etwas anders. Purdy führt in allen vier, die wir geprüft haben, und zwar jeweils deutlich.</span><span class="en">Every stats model calculates a little differently. Purdy leads all four we checked, each time by a clear margin.</span></p>
+  </div>
+  <div class="m-src4">
+    <div><span class="q">Sumer Brain</span><span class="m">EPA/Play, Dropbacks</span><span class="v" data-n="0.356" data-d="3">0.356</span><span class="g"><span class="de"><b>+<span data-n="0.166" data-d="3"></span></b> vor Goff</span><span class="en"><b>+<span data-n="0.166" data-d="3"></span></b> ahead of Goff</span></span></div>
+    <div><span class="q">nextlevelstats</span><span class="m">EPA/Play, Dropbacks</span><span class="v" data-n="0.322" data-d="3">0.322</span><span class="g"><span class="de"><b>+<span data-n="0.133" data-d="3"></span></b> vor Goff</span><span class="en"><b>+<span data-n="0.133" data-d="3"></span></b> ahead of Goff</span></span></div>
+    <div><span class="q">RBSDM</span><span class="m"><span class="de">Adj. EPA/Play, alle QB-Plays</span><span class="en">Adj. EPA/play, all QB plays</span></span><span class="v" data-n="0.324" data-d="3">0.324</span><span class="g"><span class="de"><b>+<span data-n="0.108" data-d="3"></span></b> vor Prescott</span><span class="en"><b>+<span data-n="0.108" data-d="3"></span></b> ahead of Prescott</span></span></div>
+    <div><span class="q">ESPN</span><span class="m">Total QBR</span><span class="v" data-n="84.1" data-d="1">84.1</span><span class="g"><span class="de"><b>+<span data-n="3.1" data-d="1"></span></b> vor Prescott</span><span class="en"><b>+<span data-n="3.1" data-d="1"></span></b> ahead of Prescott</span></span></div>
+  </div>
+  <p class="m-small"><span class="de">Alle Werte Regular Season 2026 bis Week 15. Sumer und nextlevelstats zählen Dropbacks, RBSDM alle Plays des Quarterbacks inklusive Läufen (Purdy: 473 Plays, dort auch Platz 1 in Success Rate mit 59,4 %). ESPN QBR berücksichtigt zusätzlich die Stärke der Gegner.</span><span class="en">All values 2026 regular season through Week 15. Sumer and nextlevelstats count dropbacks, RBSDM counts all of the quarterback's plays including runs (Purdy: 473 plays, also 1st in success rate there at 59.4%). ESPN QBR also adjusts for opponent strength.</span></p>
+</div></section>
 
 <!-- ===== Duell ===== -->
 <style>
@@ -393,6 +423,7 @@ details.m-src dt { font-weight: 700; } details.m-src dd { margin: 0; color: var(
       <dt>Sumer Brain</dt><dd><span class="de">Alle Werte für 2026, abgefragt über SumerSports am 21.12.2026. Regular Season bis Week 15, Vergleichsgruppe 29 QBs mit mindestens 250 Dropbacks. Dropbacks = Pässe, Sacks und Scrambles mit EPA-Wert, ohne Special Teams und durch Strafen annullierte Plays. Success Rate = Anteil der Plays mit EPA über 0. Ligaschnitt = alle Plays der Vergleichsgruppe zusammen, Purdy eingeschlossen.</span><span class="en">All 2026 figures, queried via SumerSports on Dec 21, 2026. Regular season through Week 15, pool of 29 QBs with at least 250 dropbacks. Dropbacks = passes, sacks and scrambles with an EPA value, excluding special teams and penalty-nullified plays. Success rate = share of plays with EPA above 0. League average = all pool plays pooled, Purdy included.</span></dd>
       <dt><span class="de">Kopfgrafik</span><span class="en">Top graphic</span></dt><dd><span class="de">Die gestrichelte Linie ist der einfache Schnitt der 29 QBs in der jeweiligen Kennzahl.</span><span class="en">The dashed line is the simple mean of the 29 QBs in that metric.</span></dd>
       <dt><span class="de">Filter</span><span class="en">Filters</span></dt><dd><span class="de">Jeder Filter einzeln angewendet. Ränge beziehen sich auf alle QBs mit Plays im Filter. Filter unter 30 Plays sind gekennzeichnet.</span><span class="en">Each filter applied on its own. Ranks are among all QBs with plays in the filter. Filters under 30 plays are marked.</span></dd>
+      <dt>RBSDM</dt><dd><span class="de">rbsdm.com, Quarterbacks, Weeks 1–15, mindestens 240 Plays. Adj. EPA/Play inklusive Läufen.</span><span class="en">rbsdm.com, quarterbacks, Weeks 1–15, min. 240 plays. Adj. EPA/play including runs.</span></dd>
       <dt>QBR</dt><dd><span class="de">ESPN Total QBR (espn.com), Stand Week 15. Im System-Vergleich stammen die QBR-Werte früherer Saisons aus dem QB-Passing-Dashboard.</span><span class="en">ESPN Total QBR (espn.com) through Week 15. In the system comparison, QBR for earlier seasons comes from the QB Passing dashboard.</span></dd>
       <dt><span class="de">Historie</span><span class="en">History</span></dt><dd><span class="de"><a href="https://niners-faithful-europe.github.io/de/stat-sheet/qb-passing/">QB-Passing-Dashboard</a> mit Daten von nextlevelstats.com (2000 bis 2026). Die EPA-Modelle von Sumer und nextlevelstats unterscheiden sich leicht, deshalb werden die Quellen nicht gemischt.</span><span class="en"><a href="https://niners-faithful-europe.github.io/en/stat-sheet/qb-passing/">QB Passing dashboard</a> with data from nextlevelstats.com (2000 to 2026). Sumer's and nextlevelstats' EPA models differ slightly, so the sources are not mixed.</span></dd>
     </dl>
