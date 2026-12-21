@@ -48,18 +48,19 @@
 
   // Duell: key, de, en, Nachkommastellen, Prozent, niedriger besser
   const CAT = [
+    ['rec', 'Bilanz als Starter', 'Record as starter', 3, false, false],
     ['epa', 'EPA/Play', 'EPA/play', 3, false, false], ['sr', 'Success Rate', 'Success rate', 1, true, false], ['rtg', 'Passer Rating', 'Passer rating', 1, false, false],
     ['qbr', 'QBR*', 'QBR*', 1, false, false], ['anya', 'ANY/A', 'ANY/A', 2, false, false], ['ypa', 'Yards/Versuch', 'Yards/attempt', 2, false, false],
     ['cmp', 'Completion %', 'Completion %', 1, true, false], ['td', 'Touchdowns', 'Touchdowns', 0, false, false], ['int', 'Interceptions', 'Interceptions', 0, false, true],
     ['sack', 'Sack-%', 'Sack %', 1, true, true], ['yds', 'Passing Yards', 'Passing yards', 0, false, false], ['db', 'Dropbacks', 'Dropbacks', 0, false, false]
   ];
   const RIV = {
-    'Brock Purdy': { epa: [0.356, 1], sr: [58.0, 1], rtg: [120.4, 1], qbr: [84.1, 1], anya: [9.23, 1], ypa: [9.03, 1], cmp: [71.4, 1], td: [32, 1], int: [6, 5], sack: [4.9, 7], yds: [3476, 8], db: [433] },
-    'Jared Goff': { epa: [0.19, 2], sr: [50.7, 3], rtg: [106.3, 3], qbr: [64.1, 11], anya: [7.90, 2], ypa: [8.20, 3], cmp: [68.4, 3], td: [24, 8], int: [5, 3], sack: [5.6, 11], yds: [3740, 5], db: [495] },
-    'Joe Burrow': { epa: [0.173, 5], sr: [51.5, 2], rtg: [107.3, 2], qbr: [73.6, 4], anya: [7.58, 3], ypa: [7.83, 8], cmp: [70.0, 2], td: [32, 1], int: [8, 12], sack: [5.4, 9], yds: [4016, 1], db: [561] },
-    'Dak Prescott': { epa: [0.181, 4], sr: [49.2, 7], rtg: [99.1, 8], qbr: [81.0, 2], anya: [7.19, 7], ypa: [7.47, 14], cmp: [65.6, 9], td: [28, 5], int: [9, 15], sack: [4.4, 3], yds: [3714, 7], db: [553] },
-    'Josh Allen': { epa: [0.185, 3], sr: [50.0, 5], rtg: [94.6, 13], qbr: [74.8, 3], anya: [6.90, 12], ypa: [8.12, 5], cmp: [64.2, 15], td: [24, 8], int: [14, 27], sack: [5.9, 14], yds: [3377, 10], db: [480] },
-    'Patrick Mahomes': { epa: [0.163, 6], sr: [50.3, 4], rtg: [99.3, 7], qbr: [63.6, 12], anya: [7.54, 4], ypa: [7.77, 10], cmp: [65.2, 11], td: [24, 8], int: [8, 12], sack: [3.5, 1], yds: [3441, 9], db: [481] }
+    'Brock Purdy': { rec: [0.923, null, '12–1'], epa: [0.356, 1], sr: [58.0, 1], rtg: [120.4, 1], qbr: [84.1, 1], anya: [9.23, 1], ypa: [9.03, 1], cmp: [71.4, 1], td: [32, 1], int: [6, 5], sack: [4.9, 7], yds: [3476, 8], db: [433] },
+    'Jared Goff': { rec: [0.786, null, '11–3'], epa: [0.19, 2], sr: [50.7, 3], rtg: [106.3, 3], qbr: [64.1, 11], anya: [7.90, 2], ypa: [8.20, 3], cmp: [68.4, 3], td: [24, 8], int: [5, 3], sack: [5.6, 11], yds: [3740, 5], db: [495] },
+    'Joe Burrow': { rec: [0.643, null, '9–5'], epa: [0.173, 5], sr: [51.5, 2], rtg: [107.3, 2], qbr: [73.6, 4], anya: [7.58, 3], ypa: [7.83, 8], cmp: [70.0, 2], td: [32, 1], int: [8, 12], sack: [5.4, 9], yds: [4016, 1], db: [561] },
+    'Dak Prescott': { rec: [0.357, null, '5–9'], epa: [0.181, 4], sr: [49.2, 7], rtg: [99.1, 8], qbr: [81.0, 2], anya: [7.19, 7], ypa: [7.47, 14], cmp: [65.6, 9], td: [28, 5], int: [9, 15], sack: [4.4, 3], yds: [3714, 7], db: [553] },
+    'Josh Allen': { rec: [0.857, null, '12–2'], epa: [0.185, 3], sr: [50.0, 5], rtg: [94.6, 13], qbr: [74.8, 3], anya: [6.90, 12], ypa: [8.12, 5], cmp: [64.2, 15], td: [24, 8], int: [14, 27], sack: [5.9, 14], yds: [3377, 10], db: [480] },
+    'Patrick Mahomes': { rec: [0.692, null, '9–4'], epa: [0.163, 6], sr: [50.3, 4], rtg: [99.3, 7], qbr: [63.6, 12], anya: [7.54, 4], ypa: [7.77, 10], cmp: [65.2, 11], td: [24, 8], int: [8, 12], sack: [3.5, 1], yds: [3441, 9], db: [481] }
   };
   const RIVALS = ['Joe Burrow', 'Jared Goff', 'Josh Allen', 'Dak Prescott', 'Patrick Mahomes'];
 
@@ -215,7 +216,7 @@
 
   // ================= Duell =================
   let rival = 'Joe Burrow';
-  const num = (k, x, d, pct) => k === 'yds' || k === 'db' ? x.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-US') : fmt(x, d, pct);
+  const num = (k, x, d, pct, e) => k === 'rec' ? e : k === 'yds' || k === 'db' ? x.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-US') : fmt(x, d, pct);
   function duel(anim) {
     const P = RIV['Brock Purdy'], Q = RIV[rival];
     let sp = 0, sq = 0;
@@ -225,10 +226,10 @@
       const pw = !neutral && (low ? a < b : a > b), qw = !neutral && (low ? b < a : b > a);
       if (pw) sp++; if (qw) sq++;
       const mx = Math.max(a, b) || 1;
-      const v = (x, r, w) => `<span class="m-dval${w ? ' win' : ''}">${num(k, x, d, pct)}${r ? `<sup>${r}</sup>` : ''}</span>`;
-      return `<div class="m-drow"><div class="m-dside l">${v(a, P[k][1], pw)}<div class="m-dtrack"><i class="m-dbar${pw ? ' win' : ''}" data-s="${a / mx}"></i></div></div>` +
+      const v = (x, r, w, e) => `<span class="m-dval${w ? ' win' : ''}">${num(k, x, d, pct, e)}${r ? `<sup>${r}</sup>` : ''}</span>`;
+      return `<div class="m-drow"><div class="m-dside l">${v(a, P[k][1], pw, P[k][2])}<div class="m-dtrack"><i class="m-dbar${pw ? ' win' : ''}" data-s="${a / mx}"></i></div></div>` +
         `<div class="m-dlab">${T(de, en)}${low ? `<small>${T('weniger ist besser', 'lower is better')}</small>` : neutral ? `<small>${T('Volumen', 'volume')}</small>` : ''}</div>` +
-        `<div class="m-dside r"><div class="m-dtrack"><i class="m-dbar${qw ? ' win' : ''}" data-s="${b / mx}"></i></div>${v(b, Q[k][1], qw)}</div></div>`;
+        `<div class="m-dside r"><div class="m-dtrack"><i class="m-dbar${qw ? ' win' : ''}" data-s="${b / mx}"></i></div>${v(b, Q[k][1], qw, Q[k][2])}</div></div>`;
     }).join('');
     const bars = box.querySelectorAll('.m-dbar');
     if (anim && !RM) { bars.forEach((b) => { b.style.transform = 'scaleX(0)'; }); box.offsetWidth; }
@@ -241,7 +242,7 @@
     const cols = CAT.filter((c) => c[0] !== 'db'), names = ['Brock Purdy', ...RIVALS];
     const best = cols.map(([k, , , , , low]) => { const vs = names.map((n) => RIV[n][k][0]); return low ? Math.min(...vs) : Math.max(...vs); });
     document.getElementById('rivals').innerHTML = `<thead><tr><th>QB</th><th>Dropbacks</th>${cols.map((c) => `<th>${T(c[1], c[2])}</th>`).join('')}</tr></thead><tbody>` +
-      names.map((n, i) => `<tr${i === 0 ? ' class="me"' : ''}><td>${n}</td><td>${RIV[n].db[0]}</td>${cols.map(([k, , , d, pct], j) => { const [v, r] = RIV[n][k]; return `<td${v === best[j] ? ' class="best"' : ''}>${num(k, v, d, pct)}<sup>${r}</sup></td>`; }).join('')}</tr>`).join('') + '</tbody>';
+      names.map((n, i) => `<tr${i === 0 ? ' class="me"' : ''}><td>${n}</td><td>${RIV[n].db[0]}</td>${cols.map(([k, , , d, pct], j) => { const [v, r, e] = RIV[n][k]; return `<td${v === best[j] ? ' class="best"' : ''}>${num(k, v, d, pct, e)}${r ? `<sup>${r}</sup>` : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
   }
 
   // ================= Situationen =================
