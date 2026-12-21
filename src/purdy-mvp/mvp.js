@@ -387,6 +387,17 @@
     }).join('');
   }
   const CAREER = [['Peyton Manning', .252], ['Brock Purdy', .241, 1], ['Patrick Mahomes', .210], ['Tom Brady', .197], ['Drew Brees', .192], ['Aaron Rodgers', .176], ['Tony Romo', .173], ['Philip Rivers', .172], ['Josh Allen', .171], ['Jordan Love', .162]];
+  // Beste Saison je Top-QB (QB-Passing-Dashboard): Name, EPA/Play, Success %, QBR, Rating, Purdy
+  const BEST = [['Purdy 2026', .322, 56.8, 84.1, 120.4, 1], ['P. Manning 2004', .406, 57.1, null, 121.1], ['A. Rodgers 2011', .392, 54.4, 83.8, 122.5], ['T. Brady 2007', .373, 58.1, 87.0, 117.2], ['P. Mahomes 2018', .313, 52.0, 80.3, 113.8], ['D. Brees 2011', .306, 55.1, 82.3, 110.6], ['L. Jackson 2024', .304, 51.9, 74.8, 119.6], ['P. Rivers 2009', .296, 51.7, 77.2, 104.4], ['T. Romo 2014', .286, 52.2, 79.2, 113.2], ['M. Ryan 2016', .270, 53.4, 79.6, 117.1], ['J. Allen 2020', .247, 55.7, 76.6, 107.2]];
+  const BM = [['epa', 'EPA/Play', 'EPA/play', 1, 3, false, 0], ['sr', 'Success Rate', 'Success rate', 2, 1, true, 45], ['qbr', 'QBR', 'QBR', 3, 1, false, 0], ['rtg', 'Passer Rating', 'Passer rating', 4, 1, false, 90]];
+  let bm = 0;
+  function best() {
+    const [, de, en, k, d, pct, min] = BM[bm];
+    const data = BEST.filter((r) => r[k] !== null).map((r) => [r[0], r[k], r[5]]).sort((a, b) => b[1] - a[1]);
+    bars(document.getElementById('best'), data, { rank: true, d, pct, min: min || undefined });
+    const i = data.findIndex((r) => r[2]) + 1, n = data.length;
+    document.getElementById('bestClaim').innerHTML = T(`${de}: Purdy 2026 liegt auf <b>Platz ${i} von ${n}</b> unter den besten Saisons der größten Quarterbacks seit 2000.`, `${en}: Purdy 2026 ranks <b>${ord(i)} of ${n}</b> among the best seasons of the greatest quarterbacks since 2000.`);
+  }
   function hist() {
     const sr = hm === 'sr', k = sr ? 2 : 1, o = sr ? { d: 1, pct: true, min: 45 } : { d: 3 };
     bars(document.getElementById('mvp'), MVP.map((d) => [d[0], d[k], d[3]]).sort((a, b) => b[1] - a[1]), Object.assign({ rank: true }, o));
@@ -439,8 +450,9 @@
     chips(document.getElementById('splPick'), SP.map((x, i) => [String(i), T(x[1], x[2])]), String(spk), (k) => { spk = +k; splits(); });
     chips(document.getElementById('splMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], spm, (k) => { spm = k; splits(); });
     chips(document.getElementById('gameMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], gmm, (k) => { gmm = k; games(); });
+    chips(document.getElementById('bestMetric'), BM.map((m, i) => [String(i), T(m[1], m[2])]), String(bm), (k) => { bm = +k; best(); });
     chips(document.getElementById('histMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], hm, (k) => { hm = k; hist(); });
-    strip(); duel(false); rivalsTable(); tiles(); scheme(); splits(); profile(); games(); hist(); scatter(); bars(document.getElementById('career'), CAREER, { rank: true, d: 3 });
+    strip(); duel(false); rivalsTable(); tiles(); scheme(); splits(); profile(); games(); hist(); scatter(); bars(document.getElementById('career'), CAREER, { rank: true, d: 3 }); best();
   }
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.set; try { localStorage.setItem('nfe-lang', LANG); } catch (e) {} render(); }));
   render();
