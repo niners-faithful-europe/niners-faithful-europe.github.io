@@ -10,19 +10,38 @@
   const ord = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
   const rankTxt = (r, f) => T('Platz ' + r + ' von ' + f, ord(r) + ' of ' + f);
 
-  // ---------- Daten: Sumer Brain, 2026 bis Week 14 ----------
+  // ---------- Daten: Sumer Brain, 2026 bis Week 15 ----------
   // Name, EPA/Play, Success %, Rating, ANY/A, Y/A, Cmp %, QBR (ESPN, aus dem QB-Passing-Dashboard; null = nicht qualifiziert)
   const QB = [
-    ['Brock Purdy', .362, 58.1, 120.3, 9.22, 8.95, 71.3, 85.0], ['Jared Goff', .197, 51.1, 107.2, 8.02, 8.31, 68.1, 61.8], ['Joe Burrow', .191, 52.2, 108.9, 7.67, 7.90, 70.8, 76.0],
-    ['Dak Prescott', .185, 49.3, 100.0, 7.28, 7.49, 65.9, 80.8], ['Josh Allen', .165, 50.3, 92.1, 6.66, 7.94, 64.4, 68.5], ['Patrick Mahomes', .163, 50.3, 99.3, 7.54, 7.77, 65.2, 64.2],
-    ['Trevor Lawrence', .133, 48.9, 96.9, 7.12, 7.98, 63.7, 65.0], ['C.J. Stroud', .125, 45.9, 98.6, 7.05, 7.31, 63.8, 68.1], ['Caleb Williams', .113, 47.1, 97.7, 6.97, 7.88, 65.1, 70.3],
-    ['Jordan Love', .112, 44.3, 98.2, 7.26, 7.91, 63.3, 70.1], ['Drake Maye', .097, 49.7, 97.0, 7.04, 8.44, 65.6, 73.5], ['Bryce Young', .068, 44.5, 98.5, 6.92, 7.57, 63.0, 61.9],
-    ['Kirk Cousins', .060, 47.6, 91.8, 6.54, 7.33, 64.9, null], ['J.J. McCarthy', .044, 39.3, 82.1, 5.90, 7.72, 58.3, null], ['Geno Smith', .042, 46.4, 100.3, 6.79, 7.53, 66.0, 58.0],
-    ['Matthew Stafford', .038, 48.5, 88.8, 5.82, 6.93, 66.1, 61.5], ['Jayden Daniels', -.015, 45.2, 92.5, 6.06, 6.78, 64.9, 58.1], ['Bo Nix', -.017, 41.0, 84.4, 5.68, 6.33, 61.5, 50.8],
-    ['Sam Darnold', -.019, 44.7, 90.4, 5.70, 7.63, 63.0, 47.7], ['Tyler Shough', -.029, 45.2, 86.5, 5.21, 6.22, 64.8, 60.0], ['Deshaun Watson', -.037, 44.6, 89.9, 5.85, 7.33, 65.0, 42.6],
-    ['Cameron Ward', -.050, 43.2, 91.2, 5.85, 6.59, 66.7, 59.6], ['Jacoby Brissett', -.073, 41.9, 83.7, 5.52, 6.47, 63.3, null], ['Malik Willis', -.088, 42.4, 76.1, 4.84, 6.71, 58.2, 53.9],
-    ['Baker Mayfield', -.105, 43.8, 86.4, 5.10, 6.68, 64.7, 44.5], ['Aaron Rodgers', -.119, 40.0, 86.6, 5.19, 6.21, 60.9, 45.2], ['Michael Penix', -.138, 42.1, 79.8, 5.58, 7.22, 61.0, 47.9],
-    ['Justin Herbert', -.142, 40.5, 77.2, 4.44, 7.05, 62.8, 36.7], ['Daniel Jones', -.265, 38.6, 65.4, 3.58, 5.62, 58.4, 28.9]
+    ['Brock Purdy', 0.356, 58.0, 120.4, 9.23, 9.03, 71.4, 85.0],
+    ['Jared Goff', 0.19, 50.7, 106.3, 7.90, 8.20, 68.4, 61.8],
+    ['Josh Allen', 0.185, 50.0, 94.6, 6.90, 8.12, 64.2, 68.5],
+    ['Dak Prescott', 0.181, 49.2, 99.1, 7.19, 7.47, 65.6, 80.8],
+    ['Joe Burrow', 0.173, 51.5, 107.3, 7.58, 7.83, 70.0, 76.0],
+    ['Patrick Mahomes', 0.163, 50.3, 99.3, 7.54, 7.77, 65.2, 64.2],
+    ['Trevor Lawrence', 0.135, 49.0, 95.4, 7.00, 7.86, 63.5, 65.0],
+    ['Caleb Williams', 0.133, 47.9, 99.6, 7.19, 8.18, 65.8, 70.3],
+    ['Jordan Love', 0.127, 45.6, 98.9, 7.27, 7.85, 63.6, 70.1],
+    ['Bryce Young', 0.117, 45.4, 101.9, 7.30, 7.79, 63.7, 61.9],
+    ['Drake Maye', 0.102, 50.0, 97.0, 7.04, 8.44, 65.6, 73.5],
+    ['C.J. Stroud', 0.083, 45.2, 95.5, 6.72, 7.13, 63.5, 68.1],
+    ['J.J. McCarthy', 0.067, 39.6, 83.6, 6.03, 7.70, 58.5, null],
+    ['Matthew Stafford', 0.053, 48.4, 90.9, 5.93, 6.90, 67.2, 61.5],
+    ['Geno Smith', 0.051, 47.4, 101.5, 6.94, 7.73, 66.6, 58.0],
+    ['Kirk Cousins', 0.038, 48.1, 92.2, 6.25, 7.22, 66.1, null],
+    ['Sam Darnold', 0.015, 46.0, 93.3, 5.92, 7.65, 64.1, 47.7],
+    ['Bo Nix', 0.005, 42.6, 85.6, 5.80, 6.46, 62.4, 50.8],
+    ['Jayden Daniels', -0.006, 44.8, 92.2, 5.99, 6.91, 65.1, 58.1],
+    ['Tyler Shough', -0.028, 45.2, 86.5, 5.21, 6.22, 64.8, 60.0],
+    ['Cameron Ward', -0.035, 43.7, 92.2, 5.88, 6.60, 66.8, 59.6],
+    ['Deshaun Watson', -0.037, 45.1, 89.9, 5.85, 7.33, 65.0, 42.6],
+    ['Jacoby Brissett', -0.091, 41.6, 82.1, 5.32, 6.35, 63.2, null],
+    ['Malik Willis', -0.092, 41.3, 78.1, 4.87, 6.75, 58.3, 53.9],
+    ['Aaron Rodgers', -0.118, 40.3, 86.6, 5.19, 6.21, 60.9, 45.2],
+    ['Michael Penix', -0.138, 42.1, 79.8, 5.58, 7.22, 61.0, 47.9],
+    ['Justin Herbert', -0.145, 40.6, 79.6, 4.64, 6.98, 63.0, 36.7],
+    ['Baker Mayfield', -0.156, 42.6, 81.6, 4.75, 6.50, 63.2, 44.5],
+    ['Daniel Jones', -0.264, 38.6, 65.4, 3.58, 5.62, 58.4, 28.9]
   ];
   // Kennzahlen im Kopf: Spalte, Name de/en, Nachkommastellen, Prozent
   const GM = [[1, 'EPA/Play', 'EPA/play', 3, false], [2, 'Success Rate', 'Success rate', 1, true], [3, 'Passer Rating', 'Passer rating', 1, false], [4, 'ANY/A', 'ANY/A', 2, false], [5, 'Yards/Versuch', 'Yards/attempt', 2, false], [6, 'Completion %', 'Completion %', 1, true], [7, 'QBR', 'QBR', 1, false]];
@@ -35,68 +54,68 @@
     ['sack', 'Sack-%', 'Sack %', 1, true, true], ['yds', 'Passing Yards', 'Passing yards', 0, false, false], ['db', 'Dropbacks', 'Dropbacks', 0, false, false]
   ];
   const RIV = {
-    'Brock Purdy': { epa: [.362, 1], sr: [58.1, 1], rtg: [120.3, 1], qbr: [85.0, 1], anya: [9.22, 1], ypa: [8.95, 1], cmp: [71.3, 1], td: [29, 2], int: [5, 4], sack: [4.9, 6], yds: [3149, 9], db: [396] },
-    'Jared Goff': { epa: [.197, 2], sr: [51.1, 3], rtg: [107.2, 3], qbr: [61.8, 12], anya: [8.02, 2], ypa: [8.31, 3], cmp: [68.1, 3], td: [24, 8], int: [5, 4], sack: [5.7, 12], yds: [3573, 4], db: [468] },
-    'Joe Burrow': { epa: [.191, 3], sr: [52.2, 2], rtg: [108.9, 2], qbr: [76.0, 3], anya: [7.67, 3], ypa: [7.90, 7], cmp: [70.8, 2], td: [30, 1], int: [7, 11], sack: [5.6, 10], yds: [3759, 1], db: [523] },
-    'Dak Prescott': { epa: [.185, 4], sr: [49.3, 7], rtg: [100.0, 5], qbr: [80.8, 2], anya: [7.28, 5], ypa: [7.49, 14], cmp: [65.9, 7], td: [28, 3], int: [9, 17], sack: [4.1, 3], yds: [3533, 5], db: [521] },
-    'Josh Allen': { epa: [.165, 5], sr: [50.3, 4], rtg: [92.1, 14], qbr: [68.5, 7], anya: [6.66, 13], ypa: [7.94, 5], cmp: [64.4, 16], td: [20, 11], int: [13, 25], sack: [5.6, 11], yds: [3081, 11], db: [445] },
-    'Patrick Mahomes': { epa: [.163, 6], sr: [50.3, 5], rtg: [99.3, 6], qbr: [64.2, 10], anya: [7.54, 4], ypa: [7.77, 9], cmp: [65.2, 9], td: [24, 8], int: [8, 15], sack: [3.5, 1], yds: [3441, 8], db: [481] }
+    'Brock Purdy': { epa: [0.356, 1], sr: [58.0, 1], rtg: [120.4, 1], qbr: [85.0, 1], anya: [9.23, 1], ypa: [9.03, 1], cmp: [71.4, 1], td: [32, 1], int: [6, 5], sack: [4.9, 7], yds: [3476, 8], db: [433] },
+    'Jared Goff': { epa: [0.19, 2], sr: [50.7, 3], rtg: [106.3, 3], qbr: [61.8, 12], anya: [7.90, 2], ypa: [8.20, 3], cmp: [68.4, 3], td: [24, 8], int: [5, 3], sack: [5.6, 11], yds: [3740, 5], db: [495] },
+    'Joe Burrow': { epa: [0.173, 5], sr: [51.5, 2], rtg: [107.3, 2], qbr: [76.0, 3], anya: [7.58, 3], ypa: [7.83, 8], cmp: [70.0, 2], td: [32, 1], int: [8, 12], sack: [5.4, 9], yds: [4016, 1], db: [561] },
+    'Dak Prescott': { epa: [0.181, 4], sr: [49.2, 7], rtg: [99.1, 8], qbr: [80.8, 2], anya: [7.19, 7], ypa: [7.47, 14], cmp: [65.6, 9], td: [28, 5], int: [9, 15], sack: [4.4, 3], yds: [3714, 7], db: [553] },
+    'Josh Allen': { epa: [0.185, 3], sr: [50.0, 5], rtg: [94.6, 13], qbr: [68.5, 7], anya: [6.90, 12], ypa: [8.12, 5], cmp: [64.2, 15], td: [24, 8], int: [14, 27], sack: [5.9, 14], yds: [3377, 10], db: [480] },
+    'Patrick Mahomes': { epa: [0.163, 6], sr: [50.3, 4], rtg: [99.3, 7], qbr: [64.2, 10], anya: [7.54, 4], ypa: [7.77, 10], cmp: [65.2, 11], td: [24, 8], int: [8, 12], sack: [3.5, 1], yds: [3441, 9], db: [481] }
   };
-  const RIVALS = ['Joe Burrow', 'Jared Goff', 'Dak Prescott', 'Josh Allen', 'Patrick Mahomes'];
+  const RIVALS = ['Joe Burrow', 'Jared Goff', 'Josh Allen', 'Dak Prescott', 'Patrick Mahomes'];
 
   // Filter: de, en, Plays, EPA, EPA-Rang, Success %, SR-Rang, Feld, EPA Δ Liga, SR Δ Liga, EPA-Vorsprung, SR-Vorsprung
   const F = [
     ['Pass Plays', 'Pass plays', [
-      ['Pure Dropback', 'Pure dropback', 295, .450, 1, 58.3, 1, 29, .422, 13.5, ['Joe Burrow', .234], ['Joe Burrow', 5.8]],
-      ['No Blitz', 'No blitz', 272, .326, 1, 57.0, 1, 29, .264, 10.8, ['Josh Allen', .035], ['Joe Burrow', 3.2]],
-      ['vs. 5 Pass Rusher', 'vs. 5 pass rushers', 94, .365, 1, 60.6, 1, 29, .370, 14.5, ['Jayden Daniels', .046], ['Jayden Daniels', 6.4]],
-      ['vs. 6+ Pass Rusher', 'vs. 6+ pass rushers', 30, .675, 1, 60.0, 2, 29, .665, 15.7, ['Sam Darnold', .051], null],
-      ['Außerhalb der Pocket', 'Outside of pocket', 84, .121, 3, 48.8, 2, 29, .375, 14.8, null, null],
-      ['vs. Man Coverage', 'vs. man coverage', 91, .539, 1, 56.0, 1, 29, .499, 12.6, ['Josh Allen', .194], ['Joe Burrow', 1.6]],
-      ['vs. Zone Coverage', 'vs. zone coverage', 288, .294, 1, 59.0, 1, 29, .245, 11.7, ['Jared Goff', .057], ['Jared Goff', 6.2]],
-      ['Kurz (bis 9 Yds)', 'Short (up to 9 yds)', 226, .254, 1, 58.8, 1, 29, .234, 10.9, ['Patrick Mahomes', .096], ['Jared Goff', 5.2]],
-      ['Mittel (10–19 Yds)', 'Intermediate (10–19 yds)', 97, .574, 6, 61.9, 3, 29, .164, 6.2, null, null],
-      ['Tief (20+ Yds)', 'Deep (20+ yds)', 29, 1.299, 2, 58.6, 1, 29, .900, 21.9, null, ['Sam Darnold', 3.4]],
-      ['Play Action', 'Play action', 101, .105, 12, 57.4, 2, 29, .016, 7.7, null, null],
-      ['Unter Pressure', 'Pressured', 132, -.040, 1, 43.9, 1, 29, .315, 12.1, ['Caleb Williams', .001], ['Drake Maye', 1.2]],
-      ['Saubere Pocket', 'Clean pocket', 264, .563, 1, 65.2, 1, 29, .279, 10.6, ['Jared Goff', .132], ['Jared Goff', 5.1]],
-      ['Single-High', 'Single-high', 185, .409, 1, 59.5, 1, 29, .361, 13.5, ['Dak Prescott', .144], ['Kirk Cousins', 6.9]],
-      ['Two-High', 'Two-high', 209, .324, 1, 57.4, 1, 29, .284, 11.1, ['Caleb Williams', .047], ['Joe Burrow', 2.6]]]],
+      ['Pure Dropback', 'Pure dropback', 327, 0.45, 1, 58.4, 1, 29, null, null, ['Jared Goff', 0.247], ['Joe Burrow', 6.8]],
+      ['No Blitz', 'No blitz', 301, 0.353, 1, 57.5, 1, 29, 0.288, 11.1, ['Caleb Williams', 0.066], ['Caleb Williams', 4.1]],
+      ['vs. 5 Pass Rusher', 'vs. 5 pass rushers', 100, 0.357, 1, 60.0, 1, 29, 0.36, 13.9, ['Jayden Daniels', 0.042], ['Jordan Love', 6.1]],
+      ['vs. 6+ Pass Rusher', 'vs. 6+ pass rushers', 32, 0.381, 4, 56.3, 4, 29, 0.367, 11.6, null, null],
+      ['Außerhalb der Pocket', 'Outside of pocket', 90, 0.112, 3, 50.0, 2, 29, 0.358, 15.6, null, null],
+      ['vs. Man Coverage', 'vs. man coverage', 95, 0.544, 1, 55.8, 1, 29, 0.495, 11.8, ['Josh Allen', 0.158], ['Joe Burrow', 4.1]],
+      ['vs. Zone Coverage', 'vs. zone coverage', 316, 0.31, 1, 58.9, 1, 29, 0.261, 11.5, ['Jared Goff', 0.095], ['Trevor Lawrence', 6.5]],
+      ['Kurz (bis 9 Yds)', 'Short (up to 9 yds)', 248, 0.286, 1, 58.9, 1, 29, 0.261, 10.7, ['Patrick Mahomes', 0.128], ['Jared Goff', 5.8]],
+      ['Mittel (10–19 Yds)', 'Intermediate (10–19 yds)', 105, 0.52, 10, 61.0, 8, 29, 0.114, 5.1, null, null],
+      ['Tief (20+ Yds)', 'Deep (20+ yds)', 32, 1.326, 2, 59.4, 1, 29, 0.92, 22.6, null, ['Sam Darnold', 4.5]],
+      ['Play Action', 'Play action', 106, 0.064, 16, 56.6, 3, 29, -0.014, 7.1, null, null],
+      ['Unter Pressure', 'Pressured', 149, -0.114, 3, 42.3, 2, 29, 0.242, 10.3, null, null],
+      ['Saubere Pocket', 'Clean pocket', 284, 0.602, 1, 66.2, 1, 29, 0.315, 11.5, ['Sam Darnold', 0.158], ['Jared Goff', 6.8]],
+      ['Single-High', 'Single-high', 200, 0.391, 1, 59.0, 1, 29, 0.335, 12.7, ['Bryce Young', 0.151], ['Kirk Cousins', 5.3]],
+      ['Two-High', 'Two-high', 231, 0.33, 1, 57.6, 1, 29, 0.291, 11.3, ['Drake Maye', 0.075], ['Joe Burrow', 2.5]]]],
     ['Spielsituation', 'Game situation', [
-      ['In Führung', 'Leading', 223, .377, 2, 57.8, 1, 29, .278, 10.8, null, ['Michael Penix', 4.3]],
-      ['Im Rückstand', 'Trailing', 100, .347, 1, 58.0, 1, 29, .334, 12.8, ['Josh Allen', .020], ['Josh Allen', 3.0]],
-      ['Unentschieden', 'Tied', 73, .334, 2, 58.9, 1, 29, .298, 12.4, null, ['Caleb Williams', 4.0]],
-      ['1. Halbzeit', '1st half', 214, .422, 1, 59.8, 1, 29, .375, 14.3, ['C.J. Stroud', .193], ['Patrick Mahomes', 7.7]],
-      ['2. Halbzeit', '2nd half', 182, .291, 3, 56.0, 1, 29, .252, 9.5, null, ['Jared Goff', 0.0]],
-      ['Early Downs', 'Early downs', 296, .349, 1, 59.8, 1, 29, .273, 11.7, ['Jared Goff', .048], ['Jared Goff', 3.1]],
-      ['Late Downs', 'Late downs', 100, .398, 1, 53.0, 1, 29, .434, 12.1, ['Patrick Mahomes', .177], ['Josh Allen', 3.8]],
-      ['1st Down', '1st down', 164, .152, 13, 57.9, 1, 29, .043, 8.3, null, ['Jared Goff', 1.2]],
-      ['2nd Down', '2nd down', 132, .595, 1, 62.1, 1, 29, .554, 15.6, ['Jared Goff', .285], ['Jared Goff', 5.4]],
-      ['3rd Down', '3rd down', 96, .367, 1, 52.1, 1, 29, .407, 11.8, ['Kirk Cousins', .023], ['Josh Allen', 3.8]],
-      ['4th Down', '4th down', 4, 1.139, 5, 75.0, 2, 29, 1.129, 26.6, null, null],
-      ['No Huddle', 'No huddle', 11, -.308, 25, 18.2, 29, 29, -.329, -27.8, null, null],
-      ['Red Zone', 'Red zone', 67, .705, 1, 62.7, 1, 29, .646, 20.0, ['Caleb Williams', .286], ['Joe Burrow', 7.6]]]],
+      ['In Führung', 'Leading', 253, 0.333, 2, 57.7, 1, 29, 0.231, 10.3, null, ['Michael Penix', 4.2]],
+      ['Im Rückstand', 'Trailing', 100, 0.346, 1, 57.0, 1, 29, 0.332, 11.7, ['Josh Allen', 0.033], ['Jared Goff', 2.0]],
+      ['Unentschieden', 'Tied', 80, 0.438, 1, 60.0, 1, 29, 0.398, 13.4, ['Caleb Williams', 0.068], ['Caleb Williams', 4.0]],
+      ['1. Halbzeit', '1st half', 232, 0.447, 1, 59.9, 1, 29, 0.394, 14.1, ['Trevor Lawrence', 0.258], ['Patrick Mahomes', 7.8]],
+      ['2. Halbzeit', '2nd half', 201, 0.25, 3, 55.7, 1, 29, 0.215, 9.3, null, ['Jared Goff', 1.4]],
+      ['Early Downs', 'Early downs', 323, 0.348, 1, 59.8, 1, 29, 0.272, 11.5, ['Jared Goff', 0.059], ['Jared Goff', 3.5]],
+      ['Late Downs', 'Late downs', 110, 0.379, 1, 52.7, 1, 29, 0.407, 11.6, ['Josh Allen', 0.117], ['Josh Allen', 3.5]],
+      ['1st Down', '1st down', 174, 0.159, 10, 57.5, 1, 29, 0.051, 7.7, null, ['Patrick Mahomes', 0.9]],
+      ['2nd Down', '2nd down', 149, 0.568, 1, 62.4, 1, 29, 0.526, 15.8, ['Jared Goff', 0.278], ['Jared Goff', 6.5]],
+      ['3rd Down', '3rd down', 106, 0.35, 1, 51.9, 1, 29, 0.388, 11.4, ['Caleb Williams', 0.09], ['Josh Allen', 3.9]],
+      ['4th Down', '4th down', 4, 1.139, 6, 75.0, 2, 29, 1.05, 25.7, null, null],
+      ['No Huddle', 'No huddle', 12, -0.285, 25, 16.7, 29, 29, -0.33, -30.4, null, null],
+      ['Red Zone', 'Red zone', 73, 0.596, 1, 63.0, 1, 29, 0.529, 20.2, ['Caleb Williams', 0.201], ['Joe Burrow', 11.8]]]],
     ['Formation', 'Formation', [
-      ['≤ 6 in der Box', '≤ 6 in the box', 182, .479, 1, 57.7, 1, 29, .425, 12.9, ['Jared Goff', .107], ['Joe Burrow', 3.1]],
-      ['7 in der Box', '7 in the box', 138, .257, 2, 59.4, 1, 29, .263, 12.9, null, ['Patrick Mahomes', 4.0]],
-      ['8+ in der Box', '8+ in the box', 76, .272, 8, 56.6, 3, 29, .171, 6.8, null, null],
-      ['Base Defense', 'Base defense', 123, .463, 1, 65.9, 1, 29, .368, 15.0, ['Trevor Lawrence', .094], ['Drake Maye', 4.7]],
-      ['Nickel Defense', 'Nickel defense', 216, .364, 1, 56.5, 1, 29, .334, 10.8, ['Jared Goff', .132], ['Joe Burrow', 4.9]],
-      ['Dime Defense', 'Dime defense', 43, .139, 11, 48.8, 5, 29, .104, 8.9, null, null],
-      ['11 Personnel', '11 personnel', 182, .424, 1, 53.3, 1, 29, .408, 9.3, ['Jared Goff', .189], ['Joe Burrow', 2.0]],
-      ['12 Personnel', '12 personnel', 64, .340, 4, 59.4, 3, 29, .244, 10.1, null, null],
-      ['13 Personnel', '13 personnel', 8, -.135, 24, 37.5, 25, 27, -.220, -14.2, null, null],
-      ['21 Personnel', '21 personnel', 113, .215, 8, 67.3, 3, 24, .175, 17.6, null, null],
-      ['22 Personnel', '22 personnel', 25, .854, 6, 56.0, 11, 20, .535, 1.5, null, null],
-      ['Shotgun', 'Shotgun', 275, .388, 1, 55.3, 1, 29, .355, 10.4, ['Jared Goff', .156], ['Joe Burrow', 1.6]],
-      ['Under Center', 'Under center', 117, .283, 4, 64.1, 1, 29, .205, 14.1, null, ['Trevor Lawrence', 4.3]],
-      ['Pistol', 'Pistol', 4, .878, 2, 75.0, 5, 26, .781, 25.9, null, null]]]
+      ['≤ 6 in der Box', '≤ 6 in the box', 205, 0.517, 1, 59.0, 1, 29, 0.46, 14.0, ['Jared Goff', 0.167], ['Joe Burrow', 5.3]],
+      ['7 in der Box', '7 in the box', 146, 0.23, 3, 58.2, 1, 29, 0.229, 11.6, null, ['Josh Allen', 2.4]],
+      ['8+ in der Box', '8+ in the box', 82, 0.175, 8, 54.9, 6, 29, 0.088, 5.4, null, null],
+      ['Base Defense', 'Base defense', 125, 0.418, 1, 65.6, 1, 29, 0.331, 14.8, ['Trevor Lawrence', 0.052], ['Drake Maye', 4.5]],
+      ['Nickel Defense', 'Nickel defense', 241, 0.354, 1, 56.0, 1, 29, 0.318, 10.2, ['Josh Allen', 0.1], ['Joe Burrow', 5.0]],
+      ['Dime Defense', 'Dime defense', 53, 0.279, 8, 52.8, 4, 29, 0.244, 12.7, null, null],
+      ['11 Personnel', '11 personnel', 202, 0.446, 1, 54.0, 1, 29, 0.423, 9.6, ['Josh Allen', 0.207], ['Josh Allen', 3.3]],
+      ['12 Personnel', '12 personnel', 67, 0.312, 4, 58.2, 3, 29, 0.215, 9.0, null, null],
+      ['13 Personnel', '13 personnel', 8, -0.135, 24, 37.5, 26, 27, -0.2, -13.7, null, null],
+      ['21 Personnel', '21 personnel', 125, 0.223, 8, 66.4, 5, 25, 0.185, 16.5, null, null],
+      ['22 Personnel', '22 personnel', 27, 0.604, 9, 55.6, 11, 20, 0.375, 1.2, null, null],
+      ['Shotgun', 'Shotgun', 304, 0.402, 1, 56.3, 1, 29, 0.364, 11.1, ['Jared Goff', 0.174], ['Joe Burrow', 3.5]],
+      ['Under Center', 'Under center', 125, 0.225, 4, 61.6, 1, 29, 0.156, 11.7, null, ['Trevor Lawrence', 1.6]],
+      ['Pistol', 'Pistol', 4, 0.878, 2, 75.0, 5, 26, 0.786, 26.4, null, null]]]
   ];
 
   // Spiele: Woche, Gegner, Ergebnis de/en, Sieg, Dropbacks, EPA, SR
-  const GAMES = [[1, '@ LAR', '27:7', '27-7', 1, 36, .207, 58.3], [2, 'MIA', '35:13', '35-13', 1, 25, 1.019, 80.0], [3, 'ARI', '36:30', '36-30', 1, 28, .863, 57.1], [4, 'DEN', '24:14', '24-14', 1, 34, .266, 58.8],
+  const GAMES = [[1, '@ LAR', '27:7', '27-7', 1, 36, .230, 55.6], [2, 'MIA', '35:13', '35-13', 1, 25, 1.019, 80.0], [3, 'ARI', '36:30', '36-30', 1, 28, .863, 57.1], [4, 'DEN', '24:14', '24-14', 1, 34, .266, 58.8],
     [5, '@ SEA', '32:29', '32-29', 1, 34, -.188, 38.2], [6, 'WAS', '23:17', '23-17', 1, 34, .081, 50.0], [7, '@ ATL', '20:29', '20-29', 0, 42, -.059, 52.4], [9, 'LV', '38:17', '38-17', 1, 30, .402, 60.0],
-    [10, '@ DAL', '46:40', '46-40', 1, 35, .765, 65.7], [11, 'MIN', '35:10', '35-10', 1, 27, .667, 70.4], [13, '@ NYG', '33:23', '33-23', 1, 38, .431, 57.9], [14, 'LAR', '27:12', '27-12', 1, 33, .304, 57.6]];
+    [10, '@ DAL', '46:40', '46-40', 1, 35, .765, 65.7], [11, 'MIN', '35:10', '35-10', 1, 27, .667, 70.4], [13, '@ NYG', '33:23', '33-23', 1, 38, .431, 57.9], [14, 'LAR', '27:12', '27-12', 1, 33, .303, 57.6], [15, 'LAC', '31:21', '31-21', 1, 37, .270, 59.5]];
 
   // Historie (QB-Passing-Dashboard): Name, EPA/Play, Success %, Purdy
   const MVP = [['Purdy 2026', .336, 56.6, 1], ['Warner 2001', .257, 53.3], ['Gannon 2002', .185, 53.1], ['Manning 2003', .221, 50.3], ['McNair 2003', .234, 49.5], ['Manning 2004', .406, 57.1], ['Brady 2007', .373, 58.1], ['Manning 2008', .225, 52.2], ['Manning 2009', .270, 54.9], ['Brady 2010', .266, 49.9], ['Rodgers 2011', .392, 54.4], ['Manning 2013', .359, 55.2], ['Rodgers 2014', .284, 51.5], ['Newton 2015', .151, 47.7], ['Ryan 2016', .270, 53.4], ['Brady 2017', .195, 49.8], ['Mahomes 2018', .313, 52.0], ['Jackson 2019', .284, 49.1], ['Rodgers 2020', .300, 53.5], ['Rodgers 2021', .199, 50.3], ['Mahomes 2022', .237, 53.0], ['Jackson 2023', .101, 48.2], ['Allen 2024', .217, 49.1], ['Stafford 2025', .216, 53.7]];
@@ -232,7 +251,7 @@
     let n1 = 0, n5 = 0, nL = 0;
     document.getElementById('tiles').innerHTML = F.map(([gd, ge, list], gi) => `<div class="m-grp"><h3>${T(gd, ge)}</h3><div class="m-tiles">` + list.map((f, fi) => {
       const rk = ep ? f[4] : f[6];
-      if (rk === 1) n1++; if (rk <= 5) n5++; if ((ep ? f[8] : f[9]) > 0) nL++;
+      if (rk === 1) n1++; if (rk <= 5) n5++; if ((ep ? f[8] : f[9]) > 0 || (ep ? f[8] : f[9]) === null) nL++;
       const cls = rk === 1 ? 't1' : rk <= 5 ? 't2' : rk <= 10 ? 't3' : 't4', ss = f[2] < 30;
       return `<button type="button" class="m-tile ${cls}${ss ? ' ss' : ''}" data-g="${gi}" data-f="${fi}" aria-pressed="${sel[0] === gi && sel[1] === fi}"><span class="f">${T(f[0], f[1])}</span>${ss ? `<span class="w">${f[2]}</span>` : ''}<span class="v">${ep ? fmt(f[3], 3) : fmt(f[5], 1, true)}</span><span class="x">${rankTxt(rk, f[7])}</span></button>`;
     }).join('') + '</div></div>').join('');
@@ -253,14 +272,14 @@
     const v = ep ? f[3] : f[5], rk = ep ? f[4] : f[6], dl = ep ? f[8] : f[9], ld = ep ? f[10] : f[11], d = ep ? 3 : 1;
     const rows = [['Purdy', v, 'p']];
     if (ld) rows.push([ld[0].split(' ').pop() + T(' (2.)', ' (2nd)'), v - ld[1], '']);
-    rows.push([T('Ligaschnitt', 'League avg'), v - dl, '']);
+    if (dl !== null) rows.push([T('Ligaschnitt', 'League avg'), v - dl, '']);
     const lo = Math.min(0, ...rows.map((r) => r[1])), hi = Math.max(...rows.map((r) => r[1]));
     const sc = (x) => hi - lo ? (x - lo) / (hi - lo) : 0;
     document.getElementById('detail').innerHTML =
       `<span class="g">${T(gd, ge)}, ${ep ? 'EPA/Play' : 'Success Rate'}</span><h3>${T(f[0], f[1])}</h3>` +
       `<span class="big">${fmt(v, d, !ep)}</span><span class="rk${rk === 1 ? '' : ' soft'}">${rankTxt(rk, f[7])}</span>` +
       `<div class="cmp">${rows.map((r) => `<div class="cr"><span>${r[0]}</span><div class="ct"><i class="${r[2]}" style="transform:scaleX(${Math.max(.02, sc(r[1]))})"></i></div><b>${fmt(r[1], d, !ep)}</b></div>`).join('')}</div>` +
-      `<p class="lead">${ld ? T(`<b>${sign(ld[1], d, !ep)}</b> Vorsprung auf ${esc(ld[0])}. `, `<b>${sign(ld[1], d, !ep)}</b> ahead of ${esc(ld[0])}. `) : ''}${T(`${sign(dl, d, !ep)} zum Ligaschnitt, ${f[2]} Plays.`, `${sign(dl, d, !ep)} vs the league average, ${f[2]} plays.`)}</p>` +
+      `<p class="lead">${ld ? T(`<b>${sign(ld[1], d, !ep)}</b> Vorsprung auf ${esc(ld[0])}. `, `<b>${sign(ld[1], d, !ep)}</b> ahead of ${esc(ld[0])}. `) : ''}${dl === null ? T(`${f[2]} Plays.`, `${f[2]} plays.`) : T(`${sign(dl, d, !ep)} zum Ligaschnitt, ${f[2]} Plays.`, `${sign(dl, d, !ep)} vs the league average, ${f[2]} plays.`)}</p>` +
       (f[2] < 30 ? `<p class="warn">${T('Weniger als 30 Plays, nur bedingt aussagekräftig.', 'Fewer than 30 plays, read with caution.')}</p>` : '');
   }
 
@@ -288,25 +307,25 @@
     document.getElementById('schAxis').textContent = axMin !== null ? T(`Achse beginnt bei ${fmt(axMin, 0, pct)}`, `Axis starts at ${fmt(axMin, 0, pct)}`) : '';
   }
 
-  // ================= Splits im System (Sumer Brain, Weeks 1–14) =================
+  // ================= Splits im System (Sumer Brain; Purdy 2026 bis Week 15, Vergleichssaisons Weeks 1–14) =================
   const SS = [['Garoppolo', 2022, 31, 4, 1], ['Purdy', 2023, 28, 0, 1], ['Purdy', 2024, 31, 1, 1], ['Mac Jones', 2025, 29, 5, 1], ['Purdy', 2025, 30, 2, 0], ['Purdy', 2026, 29, 3, 1]]; // Name, Saison, Feld, Index in SP, qualifiziert
   // je Split: [Plays, EPA, EPA-Rang, Success %, SR-Rang] in der Reihenfolge Purdy 23, 24, 25, 26, Garoppolo 22, Jones 25
   const SP = [
-    ['all', 'Alle Dropbacks', 'All dropbacks', [[401, .301, 1, 54.1, 1], [412, .184, 5, 51.5, 5], [170, .087, 11, 50.0, 7], [396, .362, 1, 58.1, 1], [329, .154, 4, 49.8, 9], [313, .106, 10, 52.7, 2]]],
-    ['pd', 'Ohne Play Action', 'Pure dropback', [[306, .223, 2, 50.7, 2], [322, .139, 6, 51.6, 2], [123, .279, 1, 51.2, 3], [295, .450, 1, 58.3, 1], [256, .213, 3, 50.0, 5], [252, .097, 8, 50.8, 4]]],
-    ['pa', 'Play Action', 'Play action', [[94, .550, 1, 64.9, 1], [89, .355, 6, 51.7, 14], [47, -.417, 30, 46.8, 19], [101, .105, 12, 57.4, 2], [73, -.053, 27, 49.3, 17], [61, .140, 13, 60.7, 2]]],
-    ['clean', 'Saubere Pocket', 'Clean pocket', [[242, .677, 1, 65.3, 1], [236, .397, 4, 58.1, 6], [94, .432, 6, 63.8, 1], [264, .563, 1, 65.2, 1], [225, .396, 3, 56.4, 8], [213, .361, 7, 62.0, 5]]],
-    ['press', 'Unter Pressure', 'Pressured', [[159, -.273, 9, 37.1, 4], [176, -.101, 5, 42.6, 3], [76, -.340, 13, 32.9, 14], [132, -.040, 1, 43.9, 1], [104, -.369, 19, 35.6, 11], [100, -.438, 22, 33.0, 11]]],
-    ['man', 'vs. Man', 'vs. man', [[109, .432, 1, 52.3, 2], [113, .071, 12, 46.0, 11], [46, .246, 5, 50.0, 7], [91, .539, 1, 56.0, 1], [85, .147, 8, 48.2, 9], [60, .001, 18, 43.3, 20]]],
-    ['zone', 'vs. Zone', 'vs. zone', [[279, .256, 1, 55.2, 1], [268, .246, 2, 54.5, 4], [115, .052, 15, 51.3, 9], [288, .294, 1, 59.0, 1], [228, .144, 5, 50.9, 9], [241, .115, 11, 55.2, 1]]],
-    ['short', 'Kurz (bis 9 Yds)', 'Short (to 9 yds)', [[227, .253, 1, 56.8, 1], [217, .022, 17, 49.3, 17], [113, .218, 1, 48.7, 16], [226, .254, 1, 58.8, 1], [227, .245, 1, 54.6, 4], [199, .094, 7, 56.3, 1]]],
-    ['inter', 'Mittel (10–19)', 'Intermediate (10–19)', [[91, .544, 9, 59.3, 9], [96, .706, 3, 64.6, 4], [27, -.080, 30, 55.6, 14], [97, .574, 6, 61.9, 3], [50, .721, 2, 62.0, 5], [68, .737, 1, 66.2, 2]]],
-    ['deep', 'Tief (20+)', 'Deep (20+)', [[41, 1.320, 1, 58.5, 1], [36, .771, 2, 47.2, 2], [20, .086, 24, 50.0, 2], [29, 1.299, 2, 58.6, 1], [31, -.177, 29, 25.8, 29], [22, -.341, 29, 18.2, 29]]],
-    ['sg', 'Shotgun', 'Shotgun', [[316, .265, 1, 52.8, 1], [312, .103, 6, 49.4, 6], [122, .231, 2, 50.0, 7], [275, .388, 1, 55.3, 1], [278, .151, 4, 49.3, 7], [229, .076, 8, 51.1, 4]]],
-    ['uc', 'Under Center', 'Under center', [[78, .414, 2, 59.0, 3], [89, .402, 4, 59.6, 6], [47, -.297, 29, 48.9, 16], [117, .283, 4, 64.1, 1], [49, .082, 21, 51.0, 18], [81, .221, 9, 59.3, 1]]]
+    ['all', 'Alle Dropbacks', 'All dropbacks', [[401, .301, 1, 54.1, 1], [412, .184, 5, 51.5, 5], [170, .087, 11, 50.0, 7], [433, .356, 1, 58.0, 1], [329, .154, 4, 49.8, 9], [313, .106, 10, 52.7, 2]]],
+    ['pd', 'Ohne Play Action', 'Pure dropback', [[306, .223, 2, 50.7, 2], [322, .139, 6, 51.6, 2], [123, .279, 1, 51.2, 3], [327, .450, 1, 58.4, 1], [256, .213, 3, 50.0, 5], [252, .097, 8, 50.8, 4]]],
+    ['pa', 'Play Action', 'Play action', [[94, .550, 1, 64.9, 1], [89, .355, 6, 51.7, 14], [47, -.417, 30, 46.8, 19], [106, .064, 16, 56.6, 3], [73, -.053, 27, 49.3, 17], [61, .140, 13, 60.7, 2]]],
+    ['clean', 'Saubere Pocket', 'Clean pocket', [[242, .677, 1, 65.3, 1], [236, .397, 4, 58.1, 6], [94, .432, 6, 63.8, 1], [284, .602, 1, 66.2, 1], [225, .396, 3, 56.4, 8], [213, .361, 7, 62.0, 5]]],
+    ['press', 'Unter Pressure', 'Pressured', [[159, -.273, 9, 37.1, 4], [176, -.101, 5, 42.6, 3], [76, -.340, 13, 32.9, 14], [149, -.114, 3, 42.3, 2], [104, -.369, 19, 35.6, 11], [100, -.438, 22, 33.0, 11]]],
+    ['man', 'vs. Man', 'vs. man', [[109, .432, 1, 52.3, 2], [113, .071, 12, 46.0, 11], [46, .246, 5, 50.0, 7], [95, .544, 1, 55.8, 1], [85, .147, 8, 48.2, 9], [60, .001, 18, 43.3, 20]]],
+    ['zone', 'vs. Zone', 'vs. zone', [[279, .256, 1, 55.2, 1], [268, .246, 2, 54.5, 4], [115, .052, 15, 51.3, 9], [316, .310, 1, 58.9, 1], [228, .144, 5, 50.9, 9], [241, .115, 11, 55.2, 1]]],
+    ['short', 'Kurz (bis 9 Yds)', 'Short (to 9 yds)', [[227, .253, 1, 56.8, 1], [217, .022, 17, 49.3, 17], [113, .218, 1, 48.7, 16], [248, .286, 1, 58.9, 1], [227, .245, 1, 54.6, 4], [199, .094, 7, 56.3, 1]]],
+    ['inter', 'Mittel (10–19)', 'Intermediate (10–19)', [[91, .544, 9, 59.3, 9], [96, .706, 3, 64.6, 4], [27, -.080, 30, 55.6, 14], [105, .520, 10, 61.0, 8], [50, .721, 2, 62.0, 5], [68, .737, 1, 66.2, 2]]],
+    ['deep', 'Tief (20+)', 'Deep (20+)', [[41, 1.320, 1, 58.5, 1], [36, .771, 2, 47.2, 2], [20, .086, 24, 50.0, 2], [32, 1.326, 2, 59.4, 1], [31, -.177, 29, 25.8, 29], [22, -.341, 29, 18.2, 29]]],
+    ['sg', 'Shotgun', 'Shotgun', [[316, .265, 1, 52.8, 1], [312, .103, 6, 49.4, 6], [122, .231, 2, 50.0, 7], [304, .402, 1, 56.3, 1], [278, .151, 4, 49.3, 7], [229, .076, 8, 51.1, 4]]],
+    ['uc', 'Under Center', 'Under center', [[78, .414, 2, 59.0, 3], [89, .402, 4, 59.6, 6], [47, -.297, 29, 48.9, 16], [125, .225, 4, 61.6, 1], [49, .082, 21, 51.0, 18], [81, .221, 9, 59.3, 1]]]
   ];
   // Spielprofil: aDOT, Rang, TTT, Rang, Sack %, Rang, Air %, Rang (Reihenfolge wie SS)
-  const PROF = [[6.9, 26, 2.49, 23, 5.5, 11, 40.8, 31], [8.1, 9, 2.61, 16, 6.8, 19, 51.6, 19], [8.7, 6, 2.84, 4, 6.2, 14, 60.2, 3], [7.4, 22, 2.59, 24, 5.2, 9, 55.5, 11], [7.5, 21, 3.02, 2, 2.4, 1, 56.5, 9], [7.8, 14, 2.88, 4, 4.9, 6, 53.2, 14]];
+  const PROF = [[6.9, 26, 2.49, 23, 5.5, 11, 40.8, 31], [8.1, 9, 2.61, 16, 6.8, 19, 51.6, 19], [8.7, 6, 2.84, 4, 6.2, 14, 60.2, 3], [7.4, 22, 2.59, 24, 5.2, 9, 55.5, 11], [7.5, 21, 3.02, 2, 2.4, 1, 56.5, 9], [7.8, 12, 2.88, 4, 4.9, 7, 53.3, 13]];
   let spk = 1, spm = 'epa';
   function splits() {
     const ep = spm === 'epa', [, de, en, vals] = SP[spk], d = ep ? 3 : 1, pct = !ep;
@@ -332,7 +351,7 @@
   let gmm = 'epa';
   function games() {
     const box = document.getElementById('games'), tip = box.querySelector('.m-tip');
-    const ep = gmm === 'epa', k = ep ? 6 : 7, avg = ep ? .362 : 58.1;
+    const ep = gmm === 'epa', k = ep ? 6 : 7, avg = ep ? .356 : 58.0;
     const W = Math.max(300, Math.round(box.clientWidth || 760)), nar = W < 560, H = nar ? 250 : 300, m = { l: 44, r: 8, t: 14, b: nar ? 30 : 48 };
     const lo = ep ? -.3 : 30, hi = ep ? 1.1 : 85, base = ep ? 0 : 30;
     const y = (v) => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
