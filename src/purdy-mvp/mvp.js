@@ -386,6 +386,7 @@
       return `<div class="r${d[2] ? ' me' : ''}"><span class="p">${o.rank ? i + 1 : ''}</span><span class="nm">${esc(d[0])}</span><div class="bt"><i style="width:${w}%;${RM ? '' : `animation-delay:${i * 16}ms`}"></i><b style="left:calc(${w}% + 6px)">${fmt(d[1], o.d, o.pct)}</b></div></div>`;
     }).join('');
   }
+  const CAREER = [['Peyton Manning', .252], ['Brock Purdy', .241, 1], ['Patrick Mahomes', .210], ['Tom Brady', .197], ['Drew Brees', .192], ['Aaron Rodgers', .176], ['Tony Romo', .173], ['Philip Rivers', .172], ['Josh Allen', .171], ['Jordan Love', .162]];
   function hist() {
     const sr = hm === 'sr', k = sr ? 2 : 1, o = sr ? { d: 1, pct: true, min: 45 } : { d: 3 };
     bars(document.getElementById('mvp'), MVP.map((d) => [d[0], d[k], d[3]]).sort((a, b) => b[1] - a[1]), Object.assign({ rank: true }, o));
@@ -439,7 +440,7 @@
     chips(document.getElementById('splMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], spm, (k) => { spm = k; splits(); });
     chips(document.getElementById('gameMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], gmm, (k) => { gmm = k; games(); });
     chips(document.getElementById('histMetric'), [['epa', 'EPA/Play'], ['sr', 'Success Rate']], hm, (k) => { hm = k; hist(); });
-    strip(); duel(false); rivalsTable(); tiles(); scheme(); splits(); profile(); games(); hist(); scatter();
+    strip(); duel(false); rivalsTable(); tiles(); scheme(); splits(); profile(); games(); hist(); scatter(); bars(document.getElementById('career'), CAREER, { rank: true, d: 3 });
   }
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.set; try { localStorage.setItem('nfe-lang', LANG); } catch (e) {} render(); }));
   render();
